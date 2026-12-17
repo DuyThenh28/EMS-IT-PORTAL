@@ -1,0 +1,627 @@
+
+==============================================================================
+CẤU TRÚC DỮ LIỆU WORKDAY — mẫu 100 nhân viên
+An toàn để chia sẻ: mọi giá trị cá nhân đã bị che.
+==============================================================================
+
+─── PHẦN A: CÁC THẺ *_Reference VÀ LOẠI ID KHẢ DỤNG ───
+(đây là chỗ lấy Giới tính / Location / Cấp bậc / Loại NV)
+
+Worker_Reference   (xuất hiện 5156×, có Descriptor: 0×)
+      ID type = WID                                     5156×   vd: 846a55d30d0d10011028c30402640000
+      ID type = Employee_ID                             5156×   vd: 000023
+
+Organization_Role_Reference   (xuất hiện 2806×, có Descriptor: 0×)
+      ID type = WID                                     2806×   vd: d859b030f3cb100126c928dcb1390000
+      ID type = Organization_Role_ID                    2806×   vd: ASSIGNABLE_ROLE-6-185
+
+Country_Reference   (xuất hiện 707×, có Descriptor: 0×)
+      ID type = WID                                      707×   vd: db69e8c8446c11de98360015c5e6daf6
+      ID type = ISO_3166-1_Alpha-2_Code                  707×   vd: VN
+      ID type = ISO_3166-1_Alpha-3_Code                  707×   vd: VNM
+      ID type = OPM_Country_Code                         707×   vd: VM
+      ID type = ISO_3166-1_Numeric-3_Code                707×   vd: 704
+
+Type_Reference   (xuất hiện 700×, có Descriptor: 0×)
+      ID type = WID                                      700×   vd: 1f27f250dfaa4724ab1e1617174281e4
+      ID type = Communication_Usage_Type_ID              700×   vd: WORK
+
+Organization_Reference   (xuất hiện 600×, có Descriptor: 0×)
+      ID type = WID                                      600×   vd: 2a24fef0fb5e1001641a2ac343c00000
+      ID type = Organization_Reference_ID                600×   vd: 10001210
+      ID type = Cost_Center_Reference_ID                 200×   vd: 10001210
+      ID type = Company_Reference_ID                     200×   vd: CTDGROUP_0001
+
+Organization_Type_Reference   (xuất hiện 600×, có Descriptor: 0×)
+      ID type = WID                                      600×   vd: a9b9da5efb12100212f6767ab6d40000
+      ID type = Organization_Type_ID                     600×   vd: Cost_Center
+
+Organization_Subtype_Reference   (xuất hiện 600×, có Descriptor: 0×)
+      ID type = WID                                      600×   vd: 2a24fef0fb5e10012c7cbd64667d0000
+      ID type = Organization_Subtype_ID                  600×   vd: Cost_Center
+
+Country_Region_Reference   (xuất hiện 300×, có Descriptor: 0×)
+      ID type = WID                                      300×   vd: 0d2948816a92477fad023c84b4fd5a6f
+      ID type = Country_Region_ID                        300×   vd: VNM-SG
+      ID type = ISO_3166-2_Code                          300×   vd: SG
+      ID type = ISO_3166-2_Country-Region_Code           300×   vd: VN-SG
+
+Address_Reference   (xuất hiện 300×, có Descriptor: 0×)
+      ID type = WID                                      300×   vd: 846a55d30d0d1000df6bc4023a540000
+      ID type = Address_ID                               300×   vd: ADDRESS_REFERENCE-6-400
+
+ID_Type_Reference   (xuất hiện 207×, có Descriptor: 0×)
+      ID type = WID                                      207×   vd: 2336db56a63f4ebf91a7e93e2fa7fcac
+      ID type = National_ID_Type_Code                    100×   vd: VNM-CMND
+      ID type = Custom_ID_Type_ID                        100×   vd: CUSTOM_ID_TYPE-6-3
+      ID type = Passport_ID_Type_ID                        7×   vd: Ordinary_Passport
+
+Phone_Device_Type_Reference   (xuất hiện 200×, có Descriptor: 0×)
+      ID type = WID                                      200×   vd: 9ae48f870ced1000ba89f2167b410000
+      ID type = Phone_Device_Type_ID                     200×   vd: Mobile
+
+Phone_Reference   (xuất hiện 200×, có Descriptor: 0×)
+      ID type = WID                                      200×   vd: 4a691cee2490100119869f450f980000
+      ID type = Phone_ID                                 200×   vd: PHONE_REFERENCE-6-3904
+
+Email_Reference   (xuất hiện 200×, có Descriptor: 0×)
+      ID type = WID                                      200×   vd: 4a691cee249010011986a111fbe40001
+      ID type = Email_ID                                 200×   vd: EMAIL_REFERENCE-6-16293
+
+Position_Reference   (xuất hiện 200×, có Descriptor: 0×)
+      ID type = WID                                      200×   vd: 954fd1f4973910010aad62fc993e0000
+      ID type = Position_ID                              200×   vd: POS000001
+
+Primary_Business_Site_Reference   (xuất hiện 200×, có Descriptor: 0×)
+      ID type = WID                                      200×   vd: 9f4372df6c7b1000da151cb6b3040000
+      ID type = Location_ID                              200×   vd: SO
+
+Manager_as_of_last_detected_manager_change_Reference   (xuất hiện 102×, có Descriptor: 0×)
+      ID type = WID                                      102×   vd: 846a55d30d0d10011028c30402640000
+      ID type = Employee_ID                              102×   vd: 000023
+
+Gender_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: 846a55d30d0d10017a7d3fd477ba0001
+      ID type = Gender_Code                              100×   vd: Male
+
+Country_of_Birth_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: db69e8c8446c11de98360015c5e6daf6
+      ID type = ISO_3166-1_Alpha-2_Code                  100×   vd: VN
+      ID type = ISO_3166-1_Alpha-3_Code                  100×   vd: VNM
+      ID type = OPM_Country_Code                         100×   vd: VM
+      ID type = ISO_3166-1_Numeric-3_Code                100×   vd: 704
+
+Primary_Nationality_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: db69e8c8446c11de98360015c5e6daf6
+      ID type = ISO_3166-1_Alpha-2_Code                  100×   vd: VN
+      ID type = ISO_3166-1_Alpha-3_Code                  100×   vd: VNM
+      ID type = OPM_Country_Code                         100×   vd: VM
+      ID type = ISO_3166-1_Numeric-3_Code                100×   vd: 704
+
+National_ID_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = IID                                      100×   vd: **$**
+
+National_ID_Shared_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: 4a691cee2490100117fdcb05ce060000
+      ID type = National_Identifier_Reference_ID         100×   vd: NATIONAL_IDENTIFIER_REFERENCE-6-4001
+
+Custom_ID_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = IID                                      100×   vd: **$**
+
+Custom_ID_Shared_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: c12c68a2a4c810011f0accb1ed090000
+      ID type = Custom_Identifier_Reference_ID           100×   vd: CUSTOM_IDENTIFIER_REFERENCE-6-7985
+
+Worker_Type_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: c7d5c4fb5dc1100126ef46b6580a0000
+      ID type = Employee_Type_ID                         100×   vd: Regular
+
+Position_Time_Type_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: a9b9da5efb12100212f68b7fa2ee0000
+      ID type = Position_Time_Type_ID                    100×   vd: Full_time
+
+Job_Profile_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: 9f4372df6c7b1002132052179f5b0000
+      ID type = Job_Profile_ID                           100×   vd: JPR-00002
+
+Management_Level_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: c7d5c4fb5dc1100085d1881c95b30000
+      ID type = Management_Level_ID                      100×   vd: 8_L8
+
+Job_Family_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: 9f4372df6c7b100213be7aa4458a0000
+      ID type = Job_Family_ID                            100×   vd: JF_00002
+
+Location_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: 9f4372df6c7b1000da151cb6b3040000
+      ID type = Location_ID                              100×   vd: SO
+
+Location_Type_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: c7d5c4fb5dc1100116238a4fe0300000
+      ID type = Location_Type_ID                         100×   vd: Corporate_Office
+
+Local_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: ea1f258df62b4749b243101465b2e89b
+      ID type = Locale_ID                                100×   vd: vi_VN
+
+Display_Language_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: d1f6a7cb9f5c4de4b670fae1a9df0a2a
+      ID type = User_Language_ID                         100×   vd: vi_VN
+
+Time_Profile_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: 9f4372df6c7b1000c81bf7996a3f0001
+      ID type = Time_Profile_ID                          100×   vd: Back Office_Standard Hours_44
+
+Frequency_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: a9b9da5efb12100212f68de6c1880000
+      ID type = Frequency_ID                             100×   vd: Monthly
+
+Hire_Reason_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: c7d5c4fb5dc110013694e176e3ff0000
+      ID type = Event_Classification_Subcategory_ID      100×   vd: GENERAL_EVENT_SUBCATEGORY-6-30
+      ID type = General_Event_Subcategory_ID             100×   vd: GENERAL_EVENT_SUBCATEGORY-6-30
+
+Contract_Status_Reference   (xuất hiện 100×, có Descriptor: 0×)
+      ID type = WID                                      100×   vd: c7d5c4fb5dc110015ca634fe16990000
+      ID type = Employee_Contract_Status_ID              100×   vd: Open
+
+Employee_Contract_Reason_Reference   (xuất hiện 99×, có Descriptor: 0×)
+      ID type = WID                                       99×   vd: c7d5c4fb5dc110012738adba550a0000
+      ID type = Employee_Contract_Reason_ID               99×   vd: EMPLOYEE_CONTRACT_REASON-6-3
+
+Contract_Type_Reference   (xuất hiện 99×, có Descriptor: 0×)
+      ID type = WID                                       99×   vd: 9ae48f870ced100107005eb26d500000
+      ID type = Employee_Contract_Type_ID                 99×   vd: EMPLOYEE_CONTRACT_TYPE-6-8
+
+Marital_Status_Reference   (xuất hiện 98×, có Descriptor: 0×)
+      ID type = Marital_Status_Code                      490×   vd: GL_Married
+      ID type = WID                                       98×   vd: c7d5c4fb5dc1100122103c9914490000
+      ID type = Marital_Status_ID                         98×   vd: GL_Married
+
+Employee_Probation_Period_Event_Reference   (xuất hiện 65×, có Descriptor: 0×)
+      ID type = WID                                       65×   vd: 08c7c6333c6e1000c277b3efbabe0000
+
+Employee_Probation_Period_Reference   (xuất hiện 65×, có Descriptor: 0×)
+      ID type = WID                                       65×   vd: 08c7c6333c6e1000c277b6efbf160000
+      ID type = Probation_Period_ID                       65×   vd: EMPLOYEE_PROBATION_PERIOD-6-22
+
+Leave_Request_Event_Reference   (xuất hiện 20×, có Descriptor: 0×)
+      ID type = WID                                       20×   vd: 4a691cee249010011eb71a4b98490000
+      ID type = Request_Leave_of_Absence_ID               20×   vd: LEAVE_REQUEST_EVENT-6-100
+
+Leave_of_Absence_Type_Reference   (xuất hiện 20×, có Descriptor: 0×)
+      ID type = WID                                       20×   vd: 9ae48f870ced100163b0dd18b0a80000
+      ID type = Event_Classification_Subcategory_ID       20×   vd: VNM_Unpaid_Leave_(>=30_days)
+      ID type = Leave_of_Absence_Type_ID                  20×   vd: VNM_Unpaid_Leave_(>=30_days)
+
+Leave_Return_Event_Reference   (xuất hiện 17×, có Descriptor: 0×)
+      ID type = WID                                       17×   vd: 954fd1f497391001fcab04f52ce60000
+
+Passport_ID_Reference   (xuất hiện 7×, có Descriptor: 0×)
+      ID type = IID                                        7×   vd: **$**
+
+Passport_ID_Shared_Reference   (xuất hiện 7×, có Descriptor: 0×)
+      ID type = WID                                        7×   vd: 9b6e0cffc79b10010eb5e913d59e0001
+      ID type = Passport_Identifier_Reference_ID           7×   vd: PASSPORT_IDENTIFIER_REFERENCE-6-43
+
+Leave_Type_Reason_Reference   (xuất hiện 7×, có Descriptor: 0×)
+      ID type = WID                                        7×   vd: 9ae48f870ced100162144c48e50d0002
+      ID type = Leave_Reason_ID                            7×   vd: Single_Delivery
+
+Use_For_Reference   (xuất hiện 3×, có Descriptor: 0×)
+      ID type = WID                                        3×   vd: 7a232f5736a840a393b8ab43df7becd5
+      ID type = Communication_Usage_Behavior_ID            3×   vd: BILLING
+
+Use_For_Tenanted_Reference   (xuất hiện 3×, có Descriptor: 0×)
+      ID type = WID                                        3×   vd: c7d5c4fb5dc1100172469179db1b0000
+      ID type = Communication_Usage_Behavior_Tenanted_ID     3×   vd: Billing
+
+End_Employment_Reason_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: c7d5c4fb5dc11001382dcdbf8bdf0000
+      ID type = Event_Classification_Subcategory_ID        1×   vd: TERMINATION_SUBCATEGORY-6-1
+      ID type = Termination_Subcategory_ID                 1×   vd: TERMINATION_SUBCATEGORY-6-1
+
+Primary_Termination_Reason_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: c7d5c4fb5dc11001382dcdbf8bdf0000
+      ID type = Event_Classification_Subcategory_ID        1×   vd: TERMINATION_SUBCATEGORY-6-1
+      ID type = Termination_Subcategory_ID                 1×   vd: TERMINATION_SUBCATEGORY-6-1
+
+Primary_Termination_Category_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: c7d5c4fb5dc11001382dcbf2b0210000
+      ID type = Termination_Category_ID                    1×   vd: TERMINATION_CATEGORY-6-1
+
+Eligible_for_Hire_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: 4127b964dc25100009bf034124870059
+      ID type = Yes_No_Type_ID                             1×   vd: Yes
+
+Eligible_for_Rehire_on_Latest_Termination_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: 4127b964dc25100009bf034124870059
+      ID type = Yes_No_Type_ID                             1×   vd: Yes
+
+Religion_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: c7d5c4fb5dc11001227f99f242d70000
+      ID type = Religion_ID                                1×   vd: VNM_Protestantism
+
+Ethnicity_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: c7d5c4fb5dc110011db3e7364deb0000
+      ID type = Ethnicity_ID                               1×   vd: VNM_co
+
+Country_Region_of_Birth_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: 814ea36b0f6c455fab69a7f2edbae7eb
+      ID type = Country_Region_ID                          1×   vd: VNM-55
+      ID type = ISO_3166-2_Code                            1×   vd: 55
+      ID type = ISO_3166-2_Country-Region_Code             1×   vd: VN-55
+
+Pay_Rate_Type_Reference   (xuất hiện 1×, có Descriptor: 0×)
+      ID type = WID                                        1×   vd: c7d5c4fb5dc1100127201da5419a0000
+      ID type = Pay_Rate_Type_ID                           1×   vd: Salaried
+
+
+─── PHẦN B: MỌI THẺ CÓ GIÁ TRỊ (đường dẫn đầy đủ) ───
+
+  2528×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Support_Role_Data/Organization_Support_Role/Organization_Role_Data/Assignment_From
+          vd: Được kế thừa
+  2528×  Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Organization_Support_Role_Data/Organization_Support_Role/Organization_Role_Data/Assignment_From
+          vd: Được kế thừa
+   300×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Reference_ID
+          vd: 10001210
+   300×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Name
+          vd: Bidding For Overseas Projects - Ctd
+   300×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Used_in_Change_Organization_Assignments
+          vd: 1
+   300×  Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Organization_Reference_ID
+          vd: 10001210
+   300×  Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Organization_Name
+          vd: Bidding For Overseas Projects - Ctd
+   300×  Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Used_in_Change_Organization_Assignments
+          vd: 1
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Address_Data/Last_Modified
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Address_Data/Address_Line_Data
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Address_Data/Country_Region_Descriptor
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Address_Data/Number_of_Days
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Address_Data/Address_ID
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Phone_Data/Country_ISO_Code
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Phone_Data/International_Phone_Code
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Phone_Data/Phone_Number
+          vd: <đã che>
+   200×  Worker/Worker_Data/Personal_Data/Contact_Data/Email_Address_Data/Email_Address
+          vd: <đã che>
+   200×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Code
+          vd: 10001210
+   200×  Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Organization_Code
+          vd: 10001210
+   102×  Worker/Worker_Data/Personal_Data/Contact_Data/Address_Data/Postal_Code
+          vd: <đã che>
+   100×  Worker/Worker_Descriptor
+          vd: <đã che>
+   100×  Worker/Worker_Data/Worker_ID
+          vd: 000023
+   100×  Worker/Worker_Data/User_ID
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Legal_Name_Data/Name_Detail_Data/First_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Legal_Name_Data/Name_Detail_Data/Last_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Legal_Name_Data/Name_Detail_Data/Local_Name_Detail_Data/First_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Legal_Name_Data/Name_Detail_Data/Local_Name_Detail_Data/Last_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Preferred_Name_Data/Name_Detail_Data/First_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Preferred_Name_Data/Name_Detail_Data/Last_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Preferred_Name_Data/Name_Detail_Data/Local_Name_Detail_Data/First_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Name_Data/Preferred_Name_Data/Name_Detail_Data/Local_Name_Detail_Data/Last_Name
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Personal_Information_Data/Birth_Date
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Identification_Data/National_ID/National_ID_Data/Issued_Date
+          vd: <đã che>
+   100×  Worker/Worker_Data/Personal_Data/Tobacco_Use
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Position_ID
+          vd: POS000001
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Position_Title
+          vd: Giám đốc Điều hành, MEP
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Title
+          vd: Managing Director, MEP
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Start_Date
+          vd: 2003-01-25
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Exempt
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Scheduled_Weekly_Hours
+          vd: 44
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Default_Weekly_Hours
+          vd: 44
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Working_Time_Value
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Full_Time_Equivalent_Percentage
+          vd: 100
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Specify_Paid_FTE
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Paid_FTE
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Specify_Working_FTE
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Working_FTE
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Exclude_from_Headcount
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Job_Exempt
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Job_Profile_Name
+          vd: Giám đốc Điều hành, MEP
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Work_Shift_Required
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Critical_Job
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Name
+          vd: Southern Region - Ho Chi Minh City
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Scheduled_Weekly_Hours
+          vd: 44
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Last_Modified
+          vd: 2026-05-18T04:30:02.245-07:00
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Address_Line_Data
+          vd: <đã che>
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Country_Region_Descriptor
+          vd: <đã che>
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Number_of_Days
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Address_ID
+          vd: ADDRESS_REFERENCE-6-400
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Active
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Active_Status_Date
+          vd: 2026-09-01
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Hire_Date
+          vd: 2003-01-25
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Original_Hire_Date
+          vd: 2003-01-25
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Continuous_Service_Date
+          vd: 2003-03-26
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/First_Day_of_Work
+          vd: 2003-01-25
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Retired
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Seniority_Date
+          vd: 2003-01-25
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Time_Off_Service_Date
+          vd: 2003-01-25
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Days_Unemployed
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Months_Continuous_Prior_Employment
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Terminated
+          vd: 1
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Regrettable_Termination
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Hire_Rescinded
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Not_Returning
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Return_Unknown
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Rehire
+          vd: 0
+   100×  Worker/Worker_Data/Employment_Data/International_Assignment_Summary_Data/Has_International_Assignment
+          vd: 0
+   100×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Employee_Contract_ID
+          vd: EMPLOYEE_CONTRACT-6-5558
+   100×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Effective_Date
+          vd: 2010-01-02
+   100×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_ID
+          vd: Không có số HĐ
+   100×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_Start_Date
+          vd: 2010-01-02
+   100×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Maximum_Weekly_Hours
+          vd: 0
+   100×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Minimum_Weekly_Hours
+          vd: 0
+    99×  Worker/Worker_Data/Personal_Data/Name_Data/Legal_Name_Data/Name_Detail_Data/Middle_Name
+          vd: <đã che>
+    99×  Worker/Worker_Data/Personal_Data/Name_Data/Legal_Name_Data/Name_Detail_Data/Local_Name_Detail_Data/Middle_Name
+          vd: <đã che>
+    99×  Worker/Worker_Data/Personal_Data/Name_Data/Preferred_Name_Data/Name_Detail_Data/Middle_Name
+          vd: <đã che>
+    99×  Worker/Worker_Data/Personal_Data/Name_Data/Preferred_Name_Data/Name_Detail_Data/Local_Name_Detail_Data/Middle_Name
+          vd: <đã che>
+    99×  Worker/Worker_Data/Personal_Data/Contact_Data/Address_Data/Municipality
+          vd: <đã che>
+    99×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Municipality
+          vd: <đã che>
+    99×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Benefits_Service_Date
+          vd: 2003-01-25
+    99×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Company_Service_Date
+          vd: 2003-01-25
+    99×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Date_Employee_Signed
+          vd: 2010-01-02
+    65×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Effective_Date
+          vd: 2003-01-25
+    65×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Start_Date
+          vd: 2003-01-25
+    65×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/End_Date
+          vd: 2003-03-24
+    64×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Probation_Start_Date
+          vd: 2003-01-25
+    64×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Probation_End_Date
+          vd: 2003-03-25
+    33×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Extended_End_Date
+          vd: 2003-03-25
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Leave_Request_Description
+          vd: Xin nghỉ: Le Thi Thu Cuc (Lê Thị Thu Cúc)
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/On_Leave
+          vd: 0
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Leave_Start_Date
+          vd: 2026-03-17
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Estimated_Leave_End_Date
+          vd: 2026-05-03
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Leave_Last_Day_of_Work
+          vd: 2026-03-16
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Benefits_Effect
+          vd: 0
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Payroll_Effect
+          vd: 1
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Paid_Time_Off_Accrual_Effect
+          vd: 1
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Continuous_Service_Accrual_Effect
+          vd: 0
+    20×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Stock_Vesting_Effect
+          vd: 0
+    17×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Leave_End_Date
+          vd: 2026-05-03
+     7×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/Leave_Request_Additional_Fields/Child_Disability_Indicator
+          vd: 0
+     6×  Worker/Worker_Data/Personal_Data/Identification_Data/Passport_ID/Passport_ID_Data/Issued_Date
+          vd: 2019-06-18
+     6×  Worker/Worker_Data/Personal_Data/Identification_Data/Passport_ID/Passport_ID_Data/Expiration_Date
+          vd: 2019-06-18
+     2×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Leave_Status_Data/First_Day_Of_Work
+          vd: 2026-06-01
+     2×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Postal_Code
+          vd: <đã che>
+     2×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_End_Date
+          vd: 2026-06-16
+     1×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/End_Date
+          vd: 2026-08-31
+     1×  Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Pay_Through_Date
+          vd: 2026-08-31
+     1×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Termination_Date
+          vd: 2026-08-31
+     1×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Pay_Through_Date
+          vd: 2026-08-31
+     1×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Notice_Period_Start_Date
+          vd: 2026-07-31
+     1×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Termination_Involuntary
+          vd: 0
+     1×  Worker/Worker_Data/Employment_Data/Worker_Status_Data/Termination_Last_Day_of_Work
+          vd: 2026-08-31
+     1×  Worker/Worker_Data/Personal_Data/Personal_Information_Data/Region_of_Birth_Descriptor
+          vd: <đã che>
+     1×  Worker/Worker_Data/Personal_Data/Personal_Information_Data/City_of_Birth
+          vd: *****
+     1×  Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Employee_Contract_Review_Data/Contract_Review_Date
+          vd: 2027-11-30
+
+─── PHẦN C: TÌM THEO TỪ KHOÁ ───
+
+  [location]
+     Location_Reference
+     Location_Type_Reference
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Location_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Location_Type_Reference/ID
+
+  [gender]
+     Gender_Reference
+     Worker/Worker_Data/Personal_Data/Personal_Information_Data/Personal_Information_For_Country_Data/Country_Personal_Information_Data/Gender_Reference/ID
+
+  [employee_type]
+     (không tìm thấy)
+
+  [worker_type]
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Worker_Type_Reference/ID
+     Worker_Type_Reference
+
+  [contract]
+     Contract_Status_Reference
+     Contract_Type_Reference
+     Employee_Contract_Reason_Reference
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_End_Date
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_ID
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_Start_Date
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_Status_Reference/ID
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Contract_Type_Reference/ID
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Date_Employee_Signed
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Effective_Date
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Employee_Contract_ID
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Employee_Contract_Reason_Reference/ID
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Employee_Contract_Review_Data/Contract_Review_Date
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Maximum_Weekly_Hours
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Minimum_Weekly_Hours
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Position_Reference/ID
+
+  [management_level]
+     Management_Level_Reference
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Management_Level_Reference/ID
+
+  [company]
+     Worker/Worker_Data/Employment_Data/Worker_Status_Data/Company_Service_Date
+
+  [position]
+     Position_Reference
+     Position_Time_Type_Reference
+     Worker/Worker_Data/Employee_Contracts_Data/Employee_Contract_Data/Position_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Address_ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Address_Line_Data
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Address_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Country_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Country_Region_Descriptor
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Country_Region_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Last_Modified
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Municipality
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Number_of_Days
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Postal_Code
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Usage_Data/Type_Data/Type_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Usage_Data/Use_For_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Address_Data/Usage_Data/Use_For_Tenanted_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Display_Language_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Local_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Location_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Business_Site_Summary_Data/Location_Type_Reference/ID
+
+  [probation]
+     Employee_Probation_Period_Event_Reference
+     Employee_Probation_Period_Reference
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Effective_Date
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Employee_Probation_Period_Event_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Employee_Probation_Period_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/End_Date
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Extended_End_Date
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Employee_Probation_Period_Summary_Data/Employee_Probation_Period_Detail_Data/Start_Date
+     Worker/Worker_Data/Employment_Data/Worker_Status_Data/Probation_End_Date
+     Worker/Worker_Data/Employment_Data/Worker_Status_Data/Probation_Start_Date
+
+  [organization]
+     Organization_Reference
+     Organization_Role_Reference
+     Organization_Subtype_Reference
+     Organization_Type_Reference
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Integration_ID_Data/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Code
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Name
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Reference_ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Subtype_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Support_Role_Data/Organization_Support_Role/Organization_Role_Data/Assignment_From
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Support_Role_Data/Organization_Support_Role/Organization_Role_Data/Worker_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Support_Role_Data/Organization_Support_Role/Organization_Role_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Organization_Type_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Primary_Business_Site_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Data/Used_in_Change_Organization_Assignments
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Organizations_Data/Position_Organization_Data/Organization_Reference/ID
+     Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Integration_ID_Data/ID
+     Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Organization_Code
+     Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Organization_Name
+     Worker/Worker_Data/Organization_Data/Worker_Organization_Data/Organization_Data/Organization_Reference_ID
+
+  [job_profile]
+     Job_Profile_Reference
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Critical_Job
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Job_Exempt
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Job_Family_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Job_Profile_Name
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Job_Profile_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Management_Level_Reference/ID
+     Worker/Worker_Data/Employment_Data/Worker_Job_Data/Position_Data/Job_Profile_Summary_Data/Work_Shift_Required
+
+  [seniority]
+     Worker/Worker_Data/Employment_Data/Worker_Status_Data/Seniority_Date
+
+  [tenure]
+     (không tìm thấy)

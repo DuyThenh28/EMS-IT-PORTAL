@@ -1,0 +1,137 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# pnpm
+.pnpm-debug.log*
+
+# testing
+/coverage
+
+# next.js
+.next/
+/out/
+
+# build output
+dist/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files — .env.example is the only env file that should be committed
+.env
+.env*.local
+.env.dev
+.env.production
+.env.staging
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/src/generated/prisma
+
+# SQLite database files — never commit real data
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+
+# Playwright test artifacts
+/playwright-report/
+/test-results/
+packages/web/playwright-report/
+packages/web/test-results/
+nginx/certs/key.pem
+
+# Production env files (contain secrets)
+packages/api/.env.production
+packages/web/.env.production
+
+# Docker secrets — never commit
+secrets/*.txt
+backups/
+
+# Real SSL cert/key material (wildcard coteccons.vn cert, PFX password) —
+# never commit, deploy directly to nginx/certs/ on each VM instead
+coteccons.vn/
+*.pfx
+*.p12
+
+# CD SSH keypair — never commit, added to VM authorized_keys + GitLab CI/CD
+# Variables directly instead
+cd-key/
+
+# Uploaded files — never commit real user uploads
+packages/api/uploads/
+
+# Dev logs and runtime artifacts
+*.log
+*.err
+api-dev.log
+web-dev.log
+
+# Dev/test scripts
+pf.js
+pf.log
+smoke-test*.mjs
+dashboard-test.mjs
+start-api.bat
+start-web.bat
+start-dev.ps1
+skills-lock.json
+shot_*.png
+tmp-*.png
+
+# PM2 ecosystem config
+ecosystem.config.js
+
+# Agent harness
+.agents/
+.Codex/
+.harness_lessons.db
+.harness_lessons.jsonl
+.harness_lessons.jsonl.lock
+
+# Debug screenshots
+tmp-sidebar-*.png
+tmp-dark-*.png
+
+# docker compose config output — machine-generated, contains absolute local paths
+docker-compose.validated.yml
+
+# okf-scan context receipts
+.harness/metrics/context-receipts.jsonl
+harness/metrics/cost-by-session.json
+
+# mem-rank local memory store
+.harness/metrics/memory.jsonl
+
+# Claude Code - ghi de ca nhan, khong commit
+.claude/settings.local.json
+
+# Văn bản chính sách đồng phục HC tải lên (tài liệu nội bộ, không commit)
+packages/api/storage/
+
+# Dữ liệu lớn / Export từ SharePoint & Power Apps (tránh lỗi payload too large khi push)
+*.csv
+Docs_BusinessTrip/Code/MH_Form.yaml
+
+# Dữ liệu xuất từ PowerApps (chứa PII) — chỉ dùng local cho script db:sync-stationery
+/Stationery Management/

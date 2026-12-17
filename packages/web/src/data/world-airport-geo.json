@@ -1,0 +1,2882 @@
+{
+  "SIN": {
+    "lat": 1.35019,
+    "lng": 103.994003,
+    "timeZone": "Asia/Singapore"
+  },
+  "BKK": {
+    "lat": 13.681099891662598,
+    "lng": 100.74700164794922,
+    "timeZone": "Asia/Bangkok"
+  },
+  "DMK": {
+    "lat": 13.9125995636,
+    "lng": 100.607002258,
+    "timeZone": "Asia/Bangkok"
+  },
+  "HKT": {
+    "lat": 8.1132,
+    "lng": 98.316902,
+    "timeZone": "Asia/Bangkok"
+  },
+  "CNX": {
+    "lat": 18.766799926799997,
+    "lng": 98.962600708,
+    "timeZone": "Asia/Bangkok"
+  },
+  "UBP": {
+    "lat": 15.2513,
+    "lng": 104.8702,
+    "timeZone": "Asia/Bangkok"
+  },
+  "UTB": {
+    "lat": 17.3864,
+    "lng": 102.788,
+    "timeZone": "Asia/Bangkok"
+  },
+  "KBV": {
+    "lat": 8.09912014008,
+    "lng": 98.9861984253,
+    "timeZone": "Asia/Bangkok"
+  },
+  "HDY": {
+    "lat": 6.93320989609,
+    "lng": 100.392997742,
+    "timeZone": "Asia/Bangkok"
+  },
+  "TDX": {
+    "lat": 12.274600029,
+    "lng": 102.319000244,
+    "timeZone": "Asia/Bangkok"
+  },
+  "UTP": {
+    "lat": 12.6799,
+    "lng": 101.005,
+    "timeZone": "Asia/Bangkok"
+  },
+  "PHS": {
+    "lat": 16.782899856567383,
+    "lng": 100.27899932861328,
+    "timeZone": "Asia/Bangkok"
+  },
+  "HGN": {
+    "lat": 19.302,
+    "lng": 97.975,
+    "timeZone": "Asia/Bangkok"
+  },
+  "CJM": {
+    "lat": 10.7112,
+    "lng": 99.3617,
+    "timeZone": "Asia/Bangkok"
+  },
+  "KUL": {
+    "lat": 2.745579957962,
+    "lng": 101.70999908447,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "LGK": {
+    "lat": 6.329730033874512,
+    "lng": 99.72869873046875,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "PEN": {
+    "lat": 5.297140121459961,
+    "lng": 100.2770004272461,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "BKI": {
+    "lat": 5.9372100830078125,
+    "lng": 116.0510025024414,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "JHB": {
+    "lat": 1.64131,
+    "lng": 103.669998,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "KCH": {
+    "lat": 1.4846999645233154,
+    "lng": 110.34700012207031,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "SZB": {
+    "lat": 3.130579948425293,
+    "lng": 101.54900360107422,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "MYY": {
+    "lat": 4.322010040283203,
+    "lng": 113.98699951171875,
+    "timeZone": "Asia/Kuala_Lumpur"
+  },
+  "CGK": {
+    "lat": -6.1255698204,
+    "lng": 106.65599823,
+    "timeZone": "Asia/Jakarta"
+  },
+  "DPS": {
+    "lat": -8.7481698989868,
+    "lng": 115.16699981689,
+    "timeZone": "Asia/Makassar"
+  },
+  "JOG": {
+    "lat": -7.788179874420166,
+    "lng": 110.43199920654297,
+    "timeZone": "Asia/Jakarta"
+  },
+  "SUB": {
+    "lat": -7.3798298835754395,
+    "lng": 112.78700256347656,
+    "timeZone": "Asia/Jakarta"
+  },
+  "UPG": {
+    "lat": -5.061629772186279,
+    "lng": 119.55400085449219,
+    "timeZone": "Asia/Makassar"
+  },
+  "LOP": {
+    "lat": -8.757322,
+    "lng": 116.276675,
+    "timeZone": "Asia/Makassar"
+  },
+  "SRG": {
+    "lat": -6.97273,
+    "lng": 110.375,
+    "timeZone": "Asia/Jakarta"
+  },
+  "BPN": {
+    "lat": -1.26827001572,
+    "lng": 116.893997192,
+    "timeZone": "Asia/Makassar"
+  },
+  "BTH": {
+    "lat": 1.12102997303,
+    "lng": 104.119003296,
+    "timeZone": "Asia/Jakarta"
+  },
+  "BIK": {
+    "lat": -1.19,
+    "lng": 136.108,
+    "timeZone": "Asia/Jayapura"
+  },
+  "PLM": {
+    "lat": -2.8982501029968,
+    "lng": 104.69999694824,
+    "timeZone": "Asia/Jakarta"
+  },
+  "MDC": {
+    "lat": 1.5492600202560425,
+    "lng": 124.9260025024414,
+    "timeZone": "Asia/Makassar"
+  },
+  "PDG": {
+    "lat": -0.786917,
+    "lng": 100.280998,
+    "timeZone": "Asia/Jakarta"
+  },
+  "KNO": {
+    "lat": 3.642222,
+    "lng": 98.885278,
+    "timeZone": "Asia/Jakarta"
+  },
+  "MNL": {
+    "lat": 14.5086,
+    "lng": 121.019997,
+    "timeZone": "Asia/Manila"
+  },
+  "CEB": {
+    "lat": 10.307499885559,
+    "lng": 123.97899627686,
+    "timeZone": "Asia/Manila"
+  },
+  "CRK": {
+    "lat": 15.186,
+    "lng": 120.559998,
+    "timeZone": "Asia/Manila"
+  },
+  "DVO": {
+    "lat": 7.1255202293396,
+    "lng": 125.64600372314453,
+    "timeZone": "Asia/Manila"
+  },
+  "MPH": {
+    "lat": 11.9245,
+    "lng": 121.954002,
+    "timeZone": "Asia/Manila"
+  },
+  "PPS": {
+    "lat": 9.7421,
+    "lng": 118.7588,
+    "timeZone": "Asia/Manila"
+  },
+  "ZAM": {
+    "lat": 6.922420024871826,
+    "lng": 122.05999755859375,
+    "timeZone": "Asia/Manila"
+  },
+  "ILO": {
+    "lat": 10.833017,
+    "lng": 122.493358,
+    "timeZone": "Asia/Manila"
+  },
+  "BCD": {
+    "lat": 10.7764,
+    "lng": 123.0147,
+    "timeZone": "Asia/Manila"
+  },
+  "TAC": {
+    "lat": 11.2276,
+    "lng": 125.0278,
+    "timeZone": "Asia/Manila"
+  },
+  "CGY": {
+    "lat": 8.6122,
+    "lng": 124.4565,
+    "timeZone": "Asia/Manila"
+  },
+  "PNH": {
+    "lat": 11.546600341796875,
+    "lng": 104.84400177001953,
+    "timeZone": "Asia/Phnom_Penh"
+  },
+  "SAI": {
+    "lat": 13.3697,
+    "lng": 104.2238,
+    "timeZone": "Asia/Phnom_Penh"
+  },
+  "KOS": {
+    "lat": 10.57970047,
+    "lng": 103.637001038,
+    "timeZone": "Asia/Phnom_Penh"
+  },
+  "VTE": {
+    "lat": 17.988300323500003,
+    "lng": 102.56300354,
+    "timeZone": "Asia/Vientiane"
+  },
+  "LPQ": {
+    "lat": 19.897300720214844,
+    "lng": 102.16100311279297,
+    "timeZone": "Asia/Vientiane"
+  },
+  "RGN": {
+    "lat": 16.907300949099998,
+    "lng": 96.1332015991,
+    "timeZone": "Asia/Rangoon"
+  },
+  "MDL": {
+    "lat": 21.702199935913086,
+    "lng": 95.97789764404297,
+    "timeZone": "Asia/Rangoon"
+  },
+  "NYT": {
+    "lat": 19.623501,
+    "lng": 96.200996,
+    "timeZone": "Asia/Rangoon"
+  },
+  "HEH": {
+    "lat": 20.746999740600586,
+    "lng": 96.79199981689453,
+    "timeZone": "Asia/Rangoon"
+  },
+  "BWN": {
+    "lat": 4.944200038909912,
+    "lng": 114.9280014038086,
+    "timeZone": "Asia/Brunei"
+  },
+  "DIL": {
+    "lat": -8.54640007019,
+    "lng": 125.526000977,
+    "timeZone": "Asia/Dili"
+  },
+  "UBN": {
+    "lat": 47.6469,
+    "lng": 106.8198,
+    "timeZone": "Asia/Ulaanbaatar"
+  },
+  "ULN": {
+    "lat": 47.843102,
+    "lng": 106.766998,
+    "timeZone": "Asia/Ulaanbaatar"
+  },
+  "ICN": {
+    "lat": 37.46910095214844,
+    "lng": 126.45099639892578,
+    "timeZone": "Asia/Seoul"
+  },
+  "GMP": {
+    "lat": 37.5583,
+    "lng": 126.791,
+    "timeZone": "Asia/Seoul"
+  },
+  "PUS": {
+    "lat": 35.1795005798,
+    "lng": 128.93800354,
+    "timeZone": "Asia/Seoul"
+  },
+  "CJU": {
+    "lat": 33.51129913330078,
+    "lng": 126.49299621582031,
+    "timeZone": "Asia/Seoul"
+  },
+  "TAE": {
+    "lat": 35.896872,
+    "lng": 128.65531,
+    "timeZone": "Asia/Seoul"
+  },
+  "CJJ": {
+    "lat": 36.717008,
+    "lng": 127.498741,
+    "timeZone": "Asia/Seoul"
+  },
+  "MWX": {
+    "lat": 34.991406,
+    "lng": 126.382814,
+    "timeZone": "Asia/Seoul"
+  },
+  "RSU": {
+    "lat": 34.84230041503906,
+    "lng": 127.61699676513672,
+    "timeZone": "Asia/Seoul"
+  },
+  "NRT": {
+    "lat": 35.7647018433,
+    "lng": 140.386001587,
+    "timeZone": "Asia/Tokyo"
+  },
+  "HND": {
+    "lat": 35.552299,
+    "lng": 139.779999,
+    "timeZone": "Asia/Tokyo"
+  },
+  "KIX": {
+    "lat": 34.42729949951172,
+    "lng": 135.24400329589844,
+    "timeZone": "Asia/Tokyo"
+  },
+  "ITM": {
+    "lat": 34.785499572753906,
+    "lng": 135.43800354003906,
+    "timeZone": "Asia/Tokyo"
+  },
+  "CTS": {
+    "lat": 42.77519989013672,
+    "lng": 141.69200134277344,
+    "timeZone": "Asia/Tokyo"
+  },
+  "FUK": {
+    "lat": 33.585899353027344,
+    "lng": 130.4510040283203,
+    "timeZone": "Asia/Tokyo"
+  },
+  "OKA": {
+    "lat": 26.1958007812,
+    "lng": 127.646003723,
+    "timeZone": "Asia/Tokyo"
+  },
+  "HIJ": {
+    "lat": 34.4361000061,
+    "lng": 132.919006348,
+    "timeZone": "Asia/Tokyo"
+  },
+  "NGO": {
+    "lat": 34.8583984375,
+    "lng": 136.80499267578125,
+    "timeZone": "Asia/Tokyo"
+  },
+  "SDJ": {
+    "lat": 38.1397018433,
+    "lng": 140.917007446,
+    "timeZone": "Asia/Tokyo"
+  },
+  "KMQ": {
+    "lat": 36.39459991455078,
+    "lng": 136.40699768066406,
+    "timeZone": "Asia/Tokyo"
+  },
+  "KOJ": {
+    "lat": 31.80340003967285,
+    "lng": 130.718994140625,
+    "timeZone": "Asia/Tokyo"
+  },
+  "PEK": {
+    "lat": 40.080101013183594,
+    "lng": 116.58499908447266,
+    "timeZone": "Asia/Shanghai"
+  },
+  "PKX": {
+    "lat": 39.5013,
+    "lng": 116.414,
+    "timeZone": "Asia/Shanghai"
+  },
+  "PVG": {
+    "lat": 31.143400192260742,
+    "lng": 121.80500030517578,
+    "timeZone": "Asia/Shanghai"
+  },
+  "SHA": {
+    "lat": 31.197900772094727,
+    "lng": 121.33599853515625,
+    "timeZone": "Asia/Shanghai"
+  },
+  "CAN": {
+    "lat": 23.39240074157715,
+    "lng": 113.29900360107422,
+    "timeZone": "Asia/Shanghai"
+  },
+  "SZX": {
+    "lat": 22.639299392700195,
+    "lng": 113.81099700927734,
+    "timeZone": "Asia/Shanghai"
+  },
+  "CTU": {
+    "lat": 30.578500747680664,
+    "lng": 103.9469985961914,
+    "timeZone": "Asia/Shanghai"
+  },
+  "TFU": {
+    "lat": 30.3125,
+    "lng": 104.4413,
+    "timeZone": "Asia/Shanghai"
+  },
+  "KMG": {
+    "lat": 25.1019444,
+    "lng": 102.9291667,
+    "timeZone": "Asia/Shanghai"
+  },
+  "XIY": {
+    "lat": 34.447102,
+    "lng": 108.751999,
+    "timeZone": "Asia/Shanghai"
+  },
+  "HGH": {
+    "lat": 30.22949981689453,
+    "lng": 120.43399810791016,
+    "timeZone": "Asia/Shanghai"
+  },
+  "NKG": {
+    "lat": 31.742000579833984,
+    "lng": 118.86199951171875,
+    "timeZone": "Asia/Shanghai"
+  },
+  "CSX": {
+    "lat": 28.189199447599997,
+    "lng": 113.220001221,
+    "timeZone": "Asia/Shanghai"
+  },
+  "WUH": {
+    "lat": 30.7838,
+    "lng": 114.208,
+    "timeZone": "Asia/Shanghai"
+  },
+  "CKG": {
+    "lat": 29.719200134277344,
+    "lng": 106.64199829101562,
+    "timeZone": "Asia/Shanghai"
+  },
+  "TSN": {
+    "lat": 39.124401092499994,
+    "lng": 117.346000671,
+    "timeZone": "Asia/Shanghai"
+  },
+  "DLC": {
+    "lat": 38.9656982421875,
+    "lng": 121.53900146484375,
+    "timeZone": "Asia/Shanghai"
+  },
+  "SHE": {
+    "lat": 41.639801025390625,
+    "lng": 123.48300170898438,
+    "timeZone": "Asia/Shanghai"
+  },
+  "HRB": {
+    "lat": 45.6234016418457,
+    "lng": 126.25,
+    "timeZone": "Asia/Shanghai"
+  },
+  "URC": {
+    "lat": 43.907100677490234,
+    "lng": 87.47419738769531,
+    "timeZone": "Asia/Shanghai"
+  },
+  "LXA": {
+    "lat": 29.2978000641,
+    "lng": 90.91190338130001,
+    "timeZone": "Asia/Shanghai"
+  },
+  "HAK": {
+    "lat": 19.934900283813477,
+    "lng": 110.45899963378906,
+    "timeZone": "Asia/Shanghai"
+  },
+  "SWA": {
+    "lat": 23.552,
+    "lng": 116.5033,
+    "timeZone": "Asia/Shanghai"
+  },
+  "LHW": {
+    "lat": 36.5152015686,
+    "lng": 103.620002747,
+    "timeZone": "Asia/Shanghai"
+  },
+  "SYX": {
+    "lat": 18.302900314331055,
+    "lng": 109.41200256347656,
+    "timeZone": "Asia/Shanghai"
+  },
+  "HKG": {
+    "lat": 22.308901,
+    "lng": 113.915001,
+    "timeZone": "Asia/Hong_Kong"
+  },
+  "MFM": {
+    "lat": 22.149599,
+    "lng": 113.592003,
+    "timeZone": "Asia/Macau"
+  },
+  "TPE": {
+    "lat": 25.0777,
+    "lng": 121.233002,
+    "timeZone": "Asia/Taipei"
+  },
+  "TSA": {
+    "lat": 25.069400787353516,
+    "lng": 121.552001953125,
+    "timeZone": "Asia/Taipei"
+  },
+  "KHH": {
+    "lat": 22.57710075378418,
+    "lng": 120.3499984741211,
+    "timeZone": "Asia/Taipei"
+  },
+  "DEL": {
+    "lat": 28.5665,
+    "lng": 77.103104,
+    "timeZone": "Asia/Calcutta"
+  },
+  "BOM": {
+    "lat": 19.0886993408,
+    "lng": 72.8678970337,
+    "timeZone": "Asia/Calcutta"
+  },
+  "BLR": {
+    "lat": 13.1979,
+    "lng": 77.706299,
+    "timeZone": "Asia/Calcutta"
+  },
+  "MAA": {
+    "lat": 12.990005493164062,
+    "lng": 80.16929626464844,
+    "timeZone": "Asia/Calcutta"
+  },
+  "HYD": {
+    "lat": 17.2313,
+    "lng": 78.4299,
+    "timeZone": "Asia/Kolkata"
+  },
+  "CCU": {
+    "lat": 22.654699325561523,
+    "lng": 88.44670104980469,
+    "timeZone": "Asia/Calcutta"
+  },
+  "COK": {
+    "lat": 10.152,
+    "lng": 76.401901,
+    "timeZone": "Asia/Calcutta"
+  },
+  "AMD": {
+    "lat": 23.0771999359,
+    "lng": 72.63469696039999,
+    "timeZone": "Asia/Calcutta"
+  },
+  "GOI": {
+    "lat": 15.3808002472,
+    "lng": 73.8313980103,
+    "timeZone": "Asia/Calcutta"
+  },
+  "GOX": {
+    "lat": 15.7443,
+    "lng": 73.8606,
+    "timeZone": "Asia/Kolkata"
+  },
+  "JAI": {
+    "lat": 26.8242,
+    "lng": 75.812202,
+    "timeZone": "Asia/Calcutta"
+  },
+  "TRV": {
+    "lat": 8.48211956024,
+    "lng": 76.9200973511,
+    "timeZone": "Asia/Calcutta"
+  },
+  "IXC": {
+    "lat": 30.673500061035156,
+    "lng": 76.78849792480469,
+    "timeZone": "Asia/Calcutta"
+  },
+  "PNQ": {
+    "lat": 18.58209991455078,
+    "lng": 73.9197006225586,
+    "timeZone": "Asia/Calcutta"
+  },
+  "GAU": {
+    "lat": 26.10610008239746,
+    "lng": 91.58589935302734,
+    "timeZone": "Asia/Calcutta"
+  },
+  "IMF": {
+    "lat": 24.7600002289,
+    "lng": 93.896697998,
+    "timeZone": "Asia/Calcutta"
+  },
+  "PAT": {
+    "lat": 25.591299057,
+    "lng": 85.0879974365,
+    "timeZone": "Asia/Calcutta"
+  },
+  "IXA": {
+    "lat": 23.8869991302,
+    "lng": 91.24040222170001,
+    "timeZone": "Asia/Calcutta"
+  },
+  "IDR": {
+    "lat": 22.7217998505,
+    "lng": 75.8011016846,
+    "timeZone": "Asia/Calcutta"
+  },
+  "LKO": {
+    "lat": 26.7605991364,
+    "lng": 80.8892974854,
+    "timeZone": "Asia/Calcutta"
+  },
+  "VNS": {
+    "lat": 25.4524002075,
+    "lng": 82.8592987061,
+    "timeZone": "Asia/Calcutta"
+  },
+  "VTZ": {
+    "lat": 17.721200943,
+    "lng": 83.2245025635,
+    "timeZone": "Asia/Calcutta"
+  },
+  "BBI": {
+    "lat": 20.244400024399997,
+    "lng": 85.8178024292,
+    "timeZone": "Asia/Calcutta"
+  },
+  "IXR": {
+    "lat": 23.314300537100003,
+    "lng": 85.3217010498,
+    "timeZone": "Asia/Calcutta"
+  },
+  "CJB": {
+    "lat": 11.029999733,
+    "lng": 77.0434036255,
+    "timeZone": "Asia/Calcutta"
+  },
+  "DAC": {
+    "lat": 23.843347,
+    "lng": 90.397783,
+    "timeZone": "Asia/Dhaka"
+  },
+  "CGP": {
+    "lat": 22.24959945678711,
+    "lng": 91.81330108642578,
+    "timeZone": "Asia/Dhaka"
+  },
+  "ZYL": {
+    "lat": 24.9632,
+    "lng": 91.8668,
+    "timeZone": "Asia/Dhaka"
+  },
+  "KHI": {
+    "lat": 24.9065,
+    "lng": 67.160797,
+    "timeZone": "Asia/Karachi"
+  },
+  "LHE": {
+    "lat": 31.5216007232666,
+    "lng": 74.40360260009766,
+    "timeZone": "Asia/Karachi"
+  },
+  "ISB": {
+    "lat": 33.549,
+    "lng": 72.8257,
+    "timeZone": "Asia/Karachi"
+  },
+  "PEW": {
+    "lat": 33.993900299072266,
+    "lng": 71.51460266113281,
+    "timeZone": "Asia/Karachi"
+  },
+  "MUX": {
+    "lat": 30.20319938659668,
+    "lng": 71.41909790039062,
+    "timeZone": "Asia/Karachi"
+  },
+  "SKZ": {
+    "lat": 27.722000122070312,
+    "lng": 68.79170227050781,
+    "timeZone": "Asia/Karachi"
+  },
+  "CMB": {
+    "lat": 7.180759906768799,
+    "lng": 79.88410186767578,
+    "timeZone": "Asia/Colombo"
+  },
+  "KTM": {
+    "lat": 27.6966,
+    "lng": 85.3591,
+    "timeZone": "Asia/Katmandu"
+  },
+  "PBH": {
+    "lat": 27.403200149499998,
+    "lng": 89.42459869380001,
+    "timeZone": "Asia/Thimphu"
+  },
+  "MLE": {
+    "lat": 4.191830158233643,
+    "lng": 73.52909851074219,
+    "timeZone": "Indian/Maldives"
+  },
+  "IKA": {
+    "lat": 35.416099548339844,
+    "lng": 51.152198791503906,
+    "timeZone": "Asia/Tehran"
+  },
+  "THR": {
+    "lat": 35.68920135498047,
+    "lng": 51.31340026855469,
+    "timeZone": "Asia/Tehran"
+  },
+  "MHD": {
+    "lat": 36.235198974609375,
+    "lng": 59.64099884033203,
+    "timeZone": "Asia/Tehran"
+  },
+  "SYZ": {
+    "lat": 29.5392,
+    "lng": 52.5898,
+    "timeZone": "Asia/Tehran"
+  },
+  "TBZ": {
+    "lat": 38.1338996887207,
+    "lng": 46.23500061035156,
+    "timeZone": "Asia/Tehran"
+  },
+  "KBL": {
+    "lat": 34.565899,
+    "lng": 69.212303,
+    "timeZone": "Asia/Kabul"
+  },
+  "BSR": {
+    "lat": 30.549100875854492,
+    "lng": 47.66210174560547,
+    "timeZone": "Asia/Baghdad"
+  },
+  "EBL": {
+    "lat": 36.23759841918945,
+    "lng": 43.963199615478516,
+    "timeZone": "Asia/Baghdad"
+  },
+  "BGW": {
+    "lat": 33.262500762900004,
+    "lng": 44.2346000671,
+    "timeZone": "Asia/Baghdad"
+  },
+  "KWI": {
+    "lat": 29.226600646972656,
+    "lng": 47.96889877319336,
+    "timeZone": "Asia/Kuwait"
+  },
+  "JED": {
+    "lat": 21.6796,
+    "lng": 39.156502,
+    "timeZone": "Asia/Riyadh"
+  },
+  "RUH": {
+    "lat": 24.957599639892578,
+    "lng": 46.69879913330078,
+    "timeZone": "Asia/Riyadh"
+  },
+  "DMM": {
+    "lat": 26.471200942993164,
+    "lng": 49.79790115356445,
+    "timeZone": "Asia/Riyadh"
+  },
+  "MED": {
+    "lat": 24.5534,
+    "lng": 39.705101,
+    "timeZone": "Asia/Riyadh"
+  },
+  "AHQ": {
+    "lat": 25.2853,
+    "lng": 49.4852,
+    "timeZone": "Asia/Riyadh"
+  },
+  "TUU": {
+    "lat": 28.3654,
+    "lng": 36.6189,
+    "timeZone": "Asia/Riyadh"
+  },
+  "ELQ": {
+    "lat": 26.302799224853516,
+    "lng": 43.77439880371094,
+    "timeZone": "Asia/Riyadh"
+  },
+  "ULH": {
+    "lat": 26.48,
+    "lng": 38.1288888889,
+    "timeZone": "Asia/Riyadh"
+  },
+  "GIZ": {
+    "lat": 16.901100158691406,
+    "lng": 42.58580017089844,
+    "timeZone": "Asia/Riyadh"
+  },
+  "DXB": {
+    "lat": 25.2527999878,
+    "lng": 55.3643989563,
+    "timeZone": "Asia/Dubai"
+  },
+  "AUH": {
+    "lat": 24.433000564575195,
+    "lng": 54.651100158691406,
+    "timeZone": "Asia/Dubai"
+  },
+  "SHJ": {
+    "lat": 25.32859992980957,
+    "lng": 55.5172004699707,
+    "timeZone": "Asia/Dubai"
+  },
+  "DWC": {
+    "lat": 24.896356,
+    "lng": 55.161389,
+    "timeZone": "Asia/Dubai"
+  },
+  "RKT": {
+    "lat": 25.613500595092773,
+    "lng": 55.93880081176758,
+    "timeZone": "Asia/Dubai"
+  },
+  "DOH": {
+    "lat": 25.2731,
+    "lng": 51.6081,
+    "timeZone": "Asia/Qatar"
+  },
+  "BAH": {
+    "lat": 26.27079963684082,
+    "lng": 50.63359832763672,
+    "timeZone": "Asia/Bahrain"
+  },
+  "MCT": {
+    "lat": 23.593299865722656,
+    "lng": 58.284400939941406,
+    "timeZone": "Asia/Muscat"
+  },
+  "SLL": {
+    "lat": 17.038700103759766,
+    "lng": 54.09130096435547,
+    "timeZone": "Asia/Muscat"
+  },
+  "OOH": {
+    "lat": 26.171,
+    "lng": 56.2406,
+    "timeZone": "Asia/Muscat"
+  },
+  "AMM": {
+    "lat": 31.7226009369,
+    "lng": 35.9931983948,
+    "timeZone": "Asia/Amman"
+  },
+  "QAJ": {
+    "lat": 29.6116,
+    "lng": 35.0181,
+    "timeZone": "Asia/Amman"
+  },
+  "BEY": {
+    "lat": 33.820899963378906,
+    "lng": 35.488399505615234,
+    "timeZone": "Asia/Beirut"
+  },
+  "TLV": {
+    "lat": 32.01139831542969,
+    "lng": 34.88669967651367,
+    "timeZone": "Asia/Jerusalem"
+  },
+  "ETM": {
+    "lat": 29.727,
+    "lng": 35.0141,
+    "timeZone": "Asia/Jerusalem"
+  },
+  "LHR": {
+    "lat": 51.4706,
+    "lng": -0.461941,
+    "timeZone": "Europe/London"
+  },
+  "LGW": {
+    "lat": 51.148102,
+    "lng": -0.190278,
+    "timeZone": "Europe/London"
+  },
+  "STN": {
+    "lat": 51.8849983215,
+    "lng": 0.234999999404,
+    "timeZone": "Europe/London"
+  },
+  "LTN": {
+    "lat": 51.874698638916016,
+    "lng": -0.36833301186561584,
+    "timeZone": "Europe/London"
+  },
+  "LCY": {
+    "lat": 51.505299,
+    "lng": 0.055278,
+    "timeZone": "Europe/London"
+  },
+  "MAN": {
+    "lat": 53.35369873046875,
+    "lng": -2.2749500274658203,
+    "timeZone": "Europe/London"
+  },
+  "EDI": {
+    "lat": 55.95000076293945,
+    "lng": -3.372499942779541,
+    "timeZone": "Europe/London"
+  },
+  "GLA": {
+    "lat": 55.8718986511,
+    "lng": -4.43306016922,
+    "timeZone": "Europe/London"
+  },
+  "BRS": {
+    "lat": 51.382702,
+    "lng": -2.71909,
+    "timeZone": "Europe/London"
+  },
+  "NCL": {
+    "lat": 55.037498474121094,
+    "lng": -1.6916699409484863,
+    "timeZone": "Europe/London"
+  },
+  "BFS": {
+    "lat": 54.6575012207,
+    "lng": -6.2158298492399995,
+    "timeZone": "Europe/London"
+  },
+  "BHX": {
+    "lat": 52.453899383499994,
+    "lng": -1.74802994728,
+    "timeZone": "Europe/London"
+  },
+  "LPL": {
+    "lat": 53.33359909057617,
+    "lng": -2.849720001220703,
+    "timeZone": "Europe/London"
+  },
+  "CDG": {
+    "lat": 49.012798,
+    "lng": 2.55,
+    "timeZone": "Europe/Paris"
+  },
+  "ORY": {
+    "lat": 48.7233333,
+    "lng": 2.3794444,
+    "timeZone": "Europe/Paris"
+  },
+  "NCE": {
+    "lat": 43.6584014893,
+    "lng": 7.215869903560001,
+    "timeZone": "Europe/Paris"
+  },
+  "LYS": {
+    "lat": 45.725556,
+    "lng": 5.081111,
+    "timeZone": "Europe/Paris"
+  },
+  "MRS": {
+    "lat": 43.439271922,
+    "lng": 5.22142410278,
+    "timeZone": "Europe/Paris"
+  },
+  "TLS": {
+    "lat": 43.629101,
+    "lng": 1.36382,
+    "timeZone": "Europe/Paris"
+  },
+  "NTE": {
+    "lat": 47.153198242200006,
+    "lng": -1.61073005199,
+    "timeZone": "Europe/Paris"
+  },
+  "BOD": {
+    "lat": 44.828300476100004,
+    "lng": -0.715556025505,
+    "timeZone": "Europe/Paris"
+  },
+  "MAD": {
+    "lat": 40.471926,
+    "lng": -3.56264,
+    "timeZone": "Europe/Madrid"
+  },
+  "BCN": {
+    "lat": 41.2971,
+    "lng": 2.07846,
+    "timeZone": "Europe/Madrid"
+  },
+  "AGP": {
+    "lat": 36.67490005493164,
+    "lng": -4.499110221862793,
+    "timeZone": "Europe/Madrid"
+  },
+  "PMI": {
+    "lat": 39.551700592,
+    "lng": 2.73881006241,
+    "timeZone": "Europe/Madrid"
+  },
+  "VLC": {
+    "lat": 39.4893,
+    "lng": -0.481625,
+    "timeZone": "Europe/Madrid"
+  },
+  "SVQ": {
+    "lat": 37.417999267578125,
+    "lng": -5.8931097984313965,
+    "timeZone": "Europe/Madrid"
+  },
+  "IBZ": {
+    "lat": 38.872898101800004,
+    "lng": 1.3731199502899998,
+    "timeZone": "Europe/Madrid"
+  },
+  "TFS": {
+    "lat": 28.044500351,
+    "lng": -16.5725002289,
+    "timeZone": "Atlantic/Canary"
+  },
+  "LPA": {
+    "lat": 27.931900024414062,
+    "lng": -15.38659954071045,
+    "timeZone": "Atlantic/Canary"
+  },
+  "ALC": {
+    "lat": 38.28219985961914,
+    "lng": -0.5581560134887695,
+    "timeZone": "Europe/Madrid"
+  },
+  "LIS": {
+    "lat": 38.7813,
+    "lng": -9.13592,
+    "timeZone": "Europe/Lisbon"
+  },
+  "OPO": {
+    "lat": 41.2481002808,
+    "lng": -8.68138980865,
+    "timeZone": "Europe/Lisbon"
+  },
+  "FAO": {
+    "lat": 37.0144004822,
+    "lng": -7.96590995789,
+    "timeZone": "Europe/Lisbon"
+  },
+  "FNC": {
+    "lat": 32.697899,
+    "lng": -16.7745,
+    "timeZone": "Europe/Lisbon"
+  },
+  "FRA": {
+    "lat": 50.033333,
+    "lng": 8.570556,
+    "timeZone": "Europe/Berlin"
+  },
+  "MUC": {
+    "lat": 48.353802,
+    "lng": 11.7861,
+    "timeZone": "Europe/Berlin"
+  },
+  "BER": {
+    "lat": 52.3617,
+    "lng": 13.5023,
+    "timeZone": "Europe/Berlin"
+  },
+  "DUS": {
+    "lat": 51.289501,
+    "lng": 6.76678,
+    "timeZone": "Europe/Berlin"
+  },
+  "HHN": {
+    "lat": 49.9487,
+    "lng": 7.26389,
+    "timeZone": "Europe/Berlin"
+  },
+  "STR": {
+    "lat": 48.689899444599995,
+    "lng": 9.22196006775,
+    "timeZone": "Europe/Berlin"
+  },
+  "CGN": {
+    "lat": 50.8658981323,
+    "lng": 7.1427397728,
+    "timeZone": "Europe/Berlin"
+  },
+  "HAJ": {
+    "lat": 52.461101532,
+    "lng": 9.685079574580001,
+    "timeZone": "Europe/Berlin"
+  },
+  "NUE": {
+    "lat": 49.498699,
+    "lng": 11.078056,
+    "timeZone": "Europe/Berlin"
+  },
+  "LEJ": {
+    "lat": 51.423889,
+    "lng": 12.236389,
+    "timeZone": "Europe/Berlin"
+  },
+  "FMO": {
+    "lat": 52.134601593,
+    "lng": 7.68483018875,
+    "timeZone": "Europe/Berlin"
+  },
+  "FCO": {
+    "lat": 41.8002778,
+    "lng": 12.2388889,
+    "timeZone": "Europe/Rome"
+  },
+  "MXP": {
+    "lat": 45.6306,
+    "lng": 8.72811,
+    "timeZone": "Europe/Rome"
+  },
+  "LIN": {
+    "lat": 45.445099,
+    "lng": 9.27674,
+    "timeZone": "Europe/Rome"
+  },
+  "BGY": {
+    "lat": 45.673901,
+    "lng": 9.70417,
+    "timeZone": "Europe/Rome"
+  },
+  "VCE": {
+    "lat": 45.505299,
+    "lng": 12.3519,
+    "timeZone": "Europe/Rome"
+  },
+  "BLQ": {
+    "lat": 44.5354,
+    "lng": 11.2887,
+    "timeZone": "Europe/Rome"
+  },
+  "NAP": {
+    "lat": 40.886002,
+    "lng": 14.2908,
+    "timeZone": "Europe/Rome"
+  },
+  "CTA": {
+    "lat": 37.466801,
+    "lng": 15.0664,
+    "timeZone": "Europe/Rome"
+  },
+  "PMO": {
+    "lat": 38.175999,
+    "lng": 13.091,
+    "timeZone": "Europe/Rome"
+  },
+  "FLR": {
+    "lat": 43.810001,
+    "lng": 11.2051,
+    "timeZone": "Europe/Rome"
+  },
+  "VRN": {
+    "lat": 45.395699,
+    "lng": 10.8885,
+    "timeZone": "Europe/Rome"
+  },
+  "TRN": {
+    "lat": 45.200802,
+    "lng": 7.64963,
+    "timeZone": "Europe/Rome"
+  },
+  "ZRH": {
+    "lat": 47.464699,
+    "lng": 8.54917,
+    "timeZone": "Europe/Zurich"
+  },
+  "GVA": {
+    "lat": 46.23809814453125,
+    "lng": 6.108950138092041,
+    "timeZone": "Europe/Paris"
+  },
+  "BSL": {
+    "lat": 47.59,
+    "lng": 7.5299,
+    "timeZone": "Europe/Zurich"
+  },
+  "VIE": {
+    "lat": 48.110298156738,
+    "lng": 16.569700241089,
+    "timeZone": "Europe/Vienna"
+  },
+  "SZG": {
+    "lat": 47.793300628699996,
+    "lng": 13.0043001175,
+    "timeZone": "Europe/Vienna"
+  },
+  "INN": {
+    "lat": 47.260201,
+    "lng": 11.344,
+    "timeZone": "Europe/Vienna"
+  },
+  "AMS": {
+    "lat": 52.308601,
+    "lng": 4.76389,
+    "timeZone": "Europe/Amsterdam"
+  },
+  "EIN": {
+    "lat": 51.4500999451,
+    "lng": 5.37452983856,
+    "timeZone": "Europe/Amsterdam"
+  },
+  "RTM": {
+    "lat": 51.956902,
+    "lng": 4.43722,
+    "timeZone": "Europe/Amsterdam"
+  },
+  "BRU": {
+    "lat": 50.901401519800004,
+    "lng": 4.48443984985,
+    "timeZone": "Europe/Brussels"
+  },
+  "CRL": {
+    "lat": 50.459202,
+    "lng": 4.45382,
+    "timeZone": "Europe/Brussels"
+  },
+  "LUX": {
+    "lat": 49.6233333,
+    "lng": 6.2044444,
+    "timeZone": "Europe/Luxembourg"
+  },
+  "CPH": {
+    "lat": 55.617900848389,
+    "lng": 12.656000137329,
+    "timeZone": "Europe/Copenhagen"
+  },
+  "BLL": {
+    "lat": 55.7402992249,
+    "lng": 9.15178012848,
+    "timeZone": "Europe/Copenhagen"
+  },
+  "AAL": {
+    "lat": 57.0927589138,
+    "lng": 9.84924316406,
+    "timeZone": "Europe/Copenhagen"
+  },
+  "OSL": {
+    "lat": 60.121,
+    "lng": 11.0502,
+    "timeZone": "Europe/Oslo"
+  },
+  "BGO": {
+    "lat": 60.29339981,
+    "lng": 5.218140125,
+    "timeZone": "Europe/Oslo"
+  },
+  "TRD": {
+    "lat": 63.4578018,
+    "lng": 10.9239998,
+    "timeZone": "Europe/Oslo"
+  },
+  "SVG": {
+    "lat": 58.876701354,
+    "lng": 5.6377801895,
+    "timeZone": "Europe/Oslo"
+  },
+  "TOS": {
+    "lat": 69.68329620361328,
+    "lng": 18.918899536132812,
+    "timeZone": "Europe/Oslo"
+  },
+  "BOO": {
+    "lat": 67.26920318603516,
+    "lng": 14.365300178527832,
+    "timeZone": "Europe/Oslo"
+  },
+  "ARN": {
+    "lat": 59.651901245117,
+    "lng": 17.918600082397,
+    "timeZone": "Europe/Stockholm"
+  },
+  "NYO": {
+    "lat": 58.78860092163086,
+    "lng": 16.912200927734375,
+    "timeZone": "Europe/Stockholm"
+  },
+  "GOT": {
+    "lat": 57.662799835205,
+    "lng": 12.279800415039,
+    "timeZone": "Europe/Stockholm"
+  },
+  "BMA": {
+    "lat": 59.354400634765625,
+    "lng": 17.941699981689453,
+    "timeZone": "Europe/Stockholm"
+  },
+  "HEL": {
+    "lat": 60.317199707031,
+    "lng": 24.963300704956,
+    "timeZone": "Europe/Helsinki"
+  },
+  "OUL": {
+    "lat": 64.930099487305,
+    "lng": 25.354600906372,
+    "timeZone": "Europe/Helsinki"
+  },
+  "RVN": {
+    "lat": 66.564796447754,
+    "lng": 25.830400466919,
+    "timeZone": "Europe/Helsinki"
+  },
+  "KEF": {
+    "lat": 63.985000610352,
+    "lng": -22.605600357056,
+    "timeZone": "Atlantic/Reykjavik"
+  },
+  "DUB": {
+    "lat": 53.421299,
+    "lng": -6.27007,
+    "timeZone": "Europe/Dublin"
+  },
+  "SNN": {
+    "lat": 52.702,
+    "lng": -8.92482,
+    "timeZone": "Europe/Dublin"
+  },
+  "WAW": {
+    "lat": 52.1656990051,
+    "lng": 20.967100143399996,
+    "timeZone": "Europe/Warsaw"
+  },
+  "KRK": {
+    "lat": 50.077702,
+    "lng": 19.7848,
+    "timeZone": "Europe/Warsaw"
+  },
+  "GDA": {
+    "lat": 54.3776,
+    "lng": 18.4662,
+    "timeZone": "Europe/Warsaw"
+  },
+  "WRO": {
+    "lat": 51.1026992798,
+    "lng": 16.885799408,
+    "timeZone": "Europe/Warsaw"
+  },
+  "KTW": {
+    "lat": 50.4743,
+    "lng": 19.08,
+    "timeZone": "Europe/Warsaw"
+  },
+  "PRG": {
+    "lat": 50.1008,
+    "lng": 14.26,
+    "timeZone": "Europe/Prague"
+  },
+  "BTS": {
+    "lat": 48.17020034790039,
+    "lng": 17.21269989013672,
+    "timeZone": "Europe/Bratislava"
+  },
+  "BUD": {
+    "lat": 47.42976,
+    "lng": 19.261093,
+    "timeZone": "Europe/Budapest"
+  },
+  "DEB": {
+    "lat": 47.48889923095703,
+    "lng": 21.615299224853516,
+    "timeZone": "Europe/Budapest"
+  },
+  "OTP": {
+    "lat": 44.5711111,
+    "lng": 26.085,
+    "timeZone": "Europe/Bucharest"
+  },
+  "CLJ": {
+    "lat": 46.78519821166992,
+    "lng": 23.686199188232422,
+    "timeZone": "Europe/Bucharest"
+  },
+  "TSR": {
+    "lat": 45.809898376464844,
+    "lng": 21.337900161743164,
+    "timeZone": "Europe/Bucharest"
+  },
+  "IAS": {
+    "lat": 47.17850112915039,
+    "lng": 27.6205997467041,
+    "timeZone": "Europe/Bucharest"
+  },
+  "SBZ": {
+    "lat": 45.78559875488281,
+    "lng": 24.091299057006836,
+    "timeZone": "Europe/Bucharest"
+  },
+  "SOF": {
+    "lat": 42.696693420410156,
+    "lng": 23.411436080932617,
+    "timeZone": "Europe/Sofia"
+  },
+  "VAR": {
+    "lat": 43.232101,
+    "lng": 27.8251,
+    "timeZone": "Europe/Sofia"
+  },
+  "ATH": {
+    "lat": 37.9364013672,
+    "lng": 23.9444999695,
+    "timeZone": "Europe/Athens"
+  },
+  "SKG": {
+    "lat": 40.51969909667969,
+    "lng": 22.97089958190918,
+    "timeZone": "Europe/Athens"
+  },
+  "HER": {
+    "lat": 35.3396987915,
+    "lng": 25.180299758900002,
+    "timeZone": "Europe/Athens"
+  },
+  "CHQ": {
+    "lat": 35.531700134277344,
+    "lng": 24.149700164794922,
+    "timeZone": "Europe/Athens"
+  },
+  "RHO": {
+    "lat": 36.405399322509766,
+    "lng": 28.086200714111328,
+    "timeZone": "Europe/Athens"
+  },
+  "CFU": {
+    "lat": 39.601898193359375,
+    "lng": 19.911699295043945,
+    "timeZone": "Europe/Athens"
+  },
+  "JTR": {
+    "lat": 36.399200439453125,
+    "lng": 25.479299545288086,
+    "timeZone": "Europe/Athens"
+  },
+  "JMK": {
+    "lat": 37.43510055541992,
+    "lng": 25.348100662231445,
+    "timeZone": "Europe/Athens"
+  },
+  "KLX": {
+    "lat": 37.06829833984375,
+    "lng": 22.02549934387207,
+    "timeZone": "Europe/Athens"
+  },
+  "PKL": {
+    "lat": 38.9255,
+    "lng": 20.7653,
+    "timeZone": "Europe/Athens"
+  },
+  "ZAG": {
+    "lat": 45.7429008484,
+    "lng": 16.0687999725,
+    "timeZone": "Europe/Zagreb"
+  },
+  "DBV": {
+    "lat": 42.5614013671875,
+    "lng": 18.268199920654297,
+    "timeZone": "Europe/Zagreb"
+  },
+  "SPU": {
+    "lat": 43.53889846801758,
+    "lng": 16.29800033569336,
+    "timeZone": "Europe/Zagreb"
+  },
+  "LJU": {
+    "lat": 46.223701,
+    "lng": 14.4576,
+    "timeZone": "Europe/Ljubljana"
+  },
+  "BEG": {
+    "lat": 44.8184013367,
+    "lng": 20.3090991974,
+    "timeZone": "Europe/Belgrade"
+  },
+  "TGD": {
+    "lat": 42.359402,
+    "lng": 19.2519,
+    "timeZone": "Europe/Podgorica"
+  },
+  "SKP": {
+    "lat": 41.961601,
+    "lng": 21.621401,
+    "timeZone": "Europe/Skopje"
+  },
+  "TIA": {
+    "lat": 41.4146995544,
+    "lng": 19.7206001282,
+    "timeZone": "Europe/Tirane"
+  },
+  "SJJ": {
+    "lat": 43.82460021972656,
+    "lng": 18.331499099731445,
+    "timeZone": "Europe/Sarajevo"
+  },
+  "KIV": {
+    "lat": 46.92770004272461,
+    "lng": 28.930999755859375,
+    "timeZone": "Europe/Chisinau"
+  },
+  "KBP": {
+    "lat": 50.345001220703125,
+    "lng": 30.894699096679688,
+    "timeZone": "Europe/Kiev"
+  },
+  "ODS": {
+    "lat": 46.42679977416992,
+    "lng": 30.67650032043457,
+    "timeZone": "Europe/Kiev"
+  },
+  "IEV": {
+    "lat": 50.40194,
+    "lng": 30.45194,
+    "timeZone": "Europe/Kiev"
+  },
+  "LWO": {
+    "lat": 49.8125,
+    "lng": 23.956100463867188,
+    "timeZone": "Europe/Kiev"
+  },
+  "SVO": {
+    "lat": 55.972599,
+    "lng": 37.4146,
+    "timeZone": "Europe/Moscow"
+  },
+  "DME": {
+    "lat": 55.40879821777344,
+    "lng": 37.90629959106445,
+    "timeZone": "Europe/Moscow"
+  },
+  "VKO": {
+    "lat": 55.5914993286,
+    "lng": 37.2615013123,
+    "timeZone": "Europe/Moscow"
+  },
+  "LED": {
+    "lat": 59.80030059814453,
+    "lng": 30.262500762939453,
+    "timeZone": "Europe/Moscow"
+  },
+  "AER": {
+    "lat": 43.449902,
+    "lng": 39.9566,
+    "timeZone": "Europe/Moscow"
+  },
+  "OVB": {
+    "lat": 55.012599945068,
+    "lng": 82.650703430176,
+    "timeZone": "Asia/Krasnoyarsk"
+  },
+  "KZN": {
+    "lat": 55.606201171875,
+    "lng": 49.278701782227,
+    "timeZone": "Europe/Moscow"
+  },
+  "SVX": {
+    "lat": 56.743099212646,
+    "lng": 60.802700042725,
+    "timeZone": "Asia/Yekaterinburg"
+  },
+  "ROV": {
+    "lat": 47.493888,
+    "lng": 39.924722,
+    "timeZone": "Europe/Moscow"
+  },
+  "MRV": {
+    "lat": 44.225101470947266,
+    "lng": 43.08190155029297,
+    "timeZone": "Europe/Moscow"
+  },
+  "UFA": {
+    "lat": 54.557498931885,
+    "lng": 55.874401092529,
+    "timeZone": "Asia/Yekaterinburg"
+  },
+  "VVO": {
+    "lat": 43.39899826049805,
+    "lng": 132.1479949951172,
+    "timeZone": "Asia/Vladivostok"
+  },
+  "GDX": {
+    "lat": 59.9109992980957,
+    "lng": 150.72000122070312,
+    "timeZone": "Asia/Srednekolymsk"
+  },
+  "IKT": {
+    "lat": 52.268001556396,
+    "lng": 104.38899993896,
+    "timeZone": "Asia/Irkutsk"
+  },
+  "MSQ": {
+    "lat": 53.882499694824,
+    "lng": 28.030700683594,
+    "timeZone": "Europe/Minsk"
+  },
+  "IST": {
+    "lat": 41.2749,
+    "lng": 28.7321,
+    "timeZone": "Europe/Istanbul"
+  },
+  "SAW": {
+    "lat": 40.898601532,
+    "lng": 29.3092002869,
+    "timeZone": "Europe/Istanbul"
+  },
+  "AYT": {
+    "lat": 36.898701,
+    "lng": 30.800501,
+    "timeZone": "Europe/Istanbul"
+  },
+  "ESB": {
+    "lat": 40.128101348899996,
+    "lng": 32.995098114,
+    "timeZone": "Europe/Istanbul"
+  },
+  "ADB": {
+    "lat": 38.2924003601,
+    "lng": 27.156999588,
+    "timeZone": "Europe/Istanbul"
+  },
+  "DLM": {
+    "lat": 36.7131004333,
+    "lng": 28.7924995422,
+    "timeZone": "Europe/Istanbul"
+  },
+  "BJV": {
+    "lat": 37.25059890749999,
+    "lng": 27.6643009186,
+    "timeZone": "Europe/Istanbul"
+  },
+  "IZM": {
+    "lat": 38.2924,
+    "lng": 27.157,
+    "timeZone": "Europe/Istanbul"
+  },
+  "DIY": {
+    "lat": 37.893901825,
+    "lng": 40.201000213600004,
+    "timeZone": "Europe/Istanbul"
+  },
+  "MQM": {
+    "lat": 37.223300933800004,
+    "lng": 40.6316986084,
+    "timeZone": "Europe/Istanbul"
+  },
+  "TZX": {
+    "lat": 40.99509811401367,
+    "lng": 39.78969955444336,
+    "timeZone": "Europe/Istanbul"
+  },
+  "VAN": {
+    "lat": 38.46820068359375,
+    "lng": 43.332298278808594,
+    "timeZone": "Europe/Istanbul"
+  },
+  "TBS": {
+    "lat": 41.6692008972,
+    "lng": 44.95470047,
+    "timeZone": "Asia/Tbilisi"
+  },
+  "BUS": {
+    "lat": 41.6102981567,
+    "lng": 41.5997009277,
+    "timeZone": "Asia/Tbilisi"
+  },
+  "KUT": {
+    "lat": 42.176700592,
+    "lng": 42.4826011658,
+    "timeZone": "Asia/Tbilisi"
+  },
+  "EVN": {
+    "lat": 40.1473007202,
+    "lng": 44.3959007263,
+    "timeZone": "Asia/Yerevan"
+  },
+  "GYD": {
+    "lat": 40.467498779296875,
+    "lng": 50.04669952392578,
+    "timeZone": "Asia/Baku"
+  },
+  "BAK": {
+    "lat": 40.4675,
+    "lng": 50.0467,
+    "timeZone": "Asia/Baku"
+  },
+  "ALA": {
+    "lat": 43.35210037231445,
+    "lng": 77.04049682617188,
+    "timeZone": "Asia/Qyzylorda"
+  },
+  "NQZ": {
+    "lat": 51.027,
+    "lng": 71.4671,
+    "timeZone": "Asia/Almaty"
+  },
+  "TSE": {
+    "lat": 51.02220153808594,
+    "lng": 71.46690368652344,
+    "timeZone": "Asia/Qyzylorda"
+  },
+  "LCA": {
+    "lat": 34.875099182128906,
+    "lng": 33.624900817871094,
+    "timeZone": "Asia/Nicosia"
+  },
+  "PFO": {
+    "lat": 34.71799850463867,
+    "lng": 32.48569869995117,
+    "timeZone": "Asia/Nicosia"
+  },
+  "MLA": {
+    "lat": 35.857498,
+    "lng": 14.4775,
+    "timeZone": "Europe/Malta"
+  },
+  "CAI": {
+    "lat": 30.12190055847168,
+    "lng": 31.40559959411621,
+    "timeZone": "Africa/Cairo"
+  },
+  "HRG": {
+    "lat": 27.178300857543945,
+    "lng": 33.799400329589844,
+    "timeZone": "Africa/Cairo"
+  },
+  "SSH": {
+    "lat": 27.9773006439,
+    "lng": 34.3950004578,
+    "timeZone": "Africa/Cairo"
+  },
+  "LXR": {
+    "lat": 25.671,
+    "lng": 32.7066,
+    "timeZone": "Africa/Cairo"
+  },
+  "ASW": {
+    "lat": 23.9643993378,
+    "lng": 32.8199996948,
+    "timeZone": "Africa/Cairo"
+  },
+  "CMN": {
+    "lat": 33.36750030517578,
+    "lng": -7.589970111846924,
+    "timeZone": "Africa/Casablanca"
+  },
+  "RBA": {
+    "lat": 34.051498,
+    "lng": -6.75152,
+    "timeZone": "Africa/Casablanca"
+  },
+  "AGA": {
+    "lat": 30.325000762939453,
+    "lng": -9.413069725036621,
+    "timeZone": "Africa/Casablanca"
+  },
+  "FEZ": {
+    "lat": 33.9272994995,
+    "lng": -4.977960109709999,
+    "timeZone": "Africa/Casablanca"
+  },
+  "RAK": {
+    "lat": 31.606899261499997,
+    "lng": -8.03629970551,
+    "timeZone": "Africa/Casablanca"
+  },
+  "TNG": {
+    "lat": 35.726898193400004,
+    "lng": -5.91689014435,
+    "timeZone": "Africa/Casablanca"
+  },
+  "ALG": {
+    "lat": 36.691001892089844,
+    "lng": 3.215409994125366,
+    "timeZone": "Africa/Algiers"
+  },
+  "ORN": {
+    "lat": 35.6239013672,
+    "lng": -0.6211829781529999,
+    "timeZone": "Africa/Algiers"
+  },
+  "TUN": {
+    "lat": 36.85100173950195,
+    "lng": 10.22719955444336,
+    "timeZone": "Africa/Tunis"
+  },
+  "DJE": {
+    "lat": 33.875,
+    "lng": 10.775500297546387,
+    "timeZone": "Africa/Tunis"
+  },
+  "MIR": {
+    "lat": 35.75809860229492,
+    "lng": 10.75469970703125,
+    "timeZone": "Africa/Tunis"
+  },
+  "TIP": {
+    "lat": 32.6635017395,
+    "lng": 13.1590003967,
+    "timeZone": "Africa/Tripoli"
+  },
+  "KRT": {
+    "lat": 15.589500427246094,
+    "lng": 32.553199768066406,
+    "timeZone": "Africa/Khartoum"
+  },
+  "ADD": {
+    "lat": 8.97789001465,
+    "lng": 38.799301147499996,
+    "timeZone": "Africa/Addis_Ababa"
+  },
+  "DIR": {
+    "lat": 9.624699592590332,
+    "lng": 41.85419845581055,
+    "timeZone": "Africa/Addis_Ababa"
+  },
+  "JIB": {
+    "lat": 11.547300338745117,
+    "lng": 43.15950012207031,
+    "timeZone": "Africa/Djibouti"
+  },
+  "NBO": {
+    "lat": -1.31923997402,
+    "lng": 36.9277992249,
+    "timeZone": "Africa/Nairobi"
+  },
+  "MBA": {
+    "lat": -4.034830093383789,
+    "lng": 39.594200134277344,
+    "timeZone": "Africa/Nairobi"
+  },
+  "EBB": {
+    "lat": 0.042386,
+    "lng": 32.443501,
+    "timeZone": "Africa/Kampala"
+  },
+  "DAR": {
+    "lat": -6.87811,
+    "lng": 39.202599,
+    "timeZone": "Africa/Dar_es_Salaam"
+  },
+  "JRO": {
+    "lat": -3.42940998077,
+    "lng": 37.0745010376,
+    "timeZone": "Africa/Dar_es_Salaam"
+  },
+  "ZNZ": {
+    "lat": -6.22202,
+    "lng": 39.224899,
+    "timeZone": "Africa/Dar_es_Salaam"
+  },
+  "KGL": {
+    "lat": -1.96863,
+    "lng": 30.1395,
+    "timeZone": "Africa/Kigali"
+  },
+  "MGQ": {
+    "lat": 2.0144400596618652,
+    "lng": 45.3046989440918,
+    "timeZone": "Africa/Mogadishu"
+  },
+  "JNB": {
+    "lat": -26.1392,
+    "lng": 28.246,
+    "timeZone": "Africa/Johannesburg"
+  },
+  "CPT": {
+    "lat": -33.9648017883,
+    "lng": 18.6016998291,
+    "timeZone": "Africa/Johannesburg"
+  },
+  "DUR": {
+    "lat": -29.6144444444,
+    "lng": 31.1197222222,
+    "timeZone": "Africa/Johannesburg"
+  },
+  "PLZ": {
+    "lat": -33.9849014282,
+    "lng": 25.6173000336,
+    "timeZone": "Africa/Johannesburg"
+  },
+  "GRJ": {
+    "lat": -34.0056,
+    "lng": 22.378902,
+    "timeZone": "Africa/Johannesburg"
+  },
+  "WDH": {
+    "lat": -22.4799,
+    "lng": 17.4709,
+    "timeZone": "Africa/Windhoek"
+  },
+  "GBE": {
+    "lat": -24.555201,
+    "lng": 25.9182,
+    "timeZone": "Africa/Gaborone"
+  },
+  "MUB": {
+    "lat": -19.97260093688965,
+    "lng": 23.431100845336914,
+    "timeZone": "Africa/Gaborone"
+  },
+  "HRE": {
+    "lat": -17.931801,
+    "lng": 31.0928,
+    "timeZone": "Africa/Harare"
+  },
+  "VFA": {
+    "lat": -18.09589958190918,
+    "lng": 25.839000701904297,
+    "timeZone": "Africa/Harare"
+  },
+  "LUN": {
+    "lat": -15.3308000565,
+    "lng": 28.4526004791,
+    "timeZone": "Africa/Lusaka"
+  },
+  "LVI": {
+    "lat": -17.821800231933594,
+    "lng": 25.82270050048828,
+    "timeZone": "Africa/Lusaka"
+  },
+  "MPM": {
+    "lat": -25.920799,
+    "lng": 32.572601,
+    "timeZone": "Africa/Maputo"
+  },
+  "LLW": {
+    "lat": -13.7894,
+    "lng": 33.781,
+    "timeZone": "Africa/Blantyre"
+  },
+  "LAD": {
+    "lat": -8.85837,
+    "lng": 13.2312,
+    "timeZone": "Africa/Luanda"
+  },
+  "LOS": {
+    "lat": 6.5773701667785645,
+    "lng": 3.321160078048706,
+    "timeZone": "Africa/Lagos"
+  },
+  "ABV": {
+    "lat": 9.006790161132812,
+    "lng": 7.263169765472412,
+    "timeZone": "Africa/Lagos"
+  },
+  "ENU": {
+    "lat": 6.474269866943359,
+    "lng": 7.561960220336914,
+    "timeZone": "Africa/Lagos"
+  },
+  "ACC": {
+    "lat": 5.605189800262451,
+    "lng": -0.16678600013256073,
+    "timeZone": "Africa/Accra"
+  },
+  "ABJ": {
+    "lat": 5.261390209197998,
+    "lng": -3.9262900352478027,
+    "timeZone": "Africa/Abidjan"
+  },
+  "DSS": {
+    "lat": 14.6709,
+    "lng": -17.0728,
+    "timeZone": "Africa/Dakar"
+  },
+  "BKO": {
+    "lat": 12.5335,
+    "lng": -7.94994,
+    "timeZone": "Africa/Bamako"
+  },
+  "NIM": {
+    "lat": 13.4815,
+    "lng": 2.18361,
+    "timeZone": "Africa/Niamey"
+  },
+  "DLA": {
+    "lat": 4.0060801506,
+    "lng": 9.719479560849999,
+    "timeZone": "Africa/Douala"
+  },
+  "NSI": {
+    "lat": 3.722559928894043,
+    "lng": 11.553299903869629,
+    "timeZone": "Africa/Douala"
+  },
+  "LBV": {
+    "lat": 0.458600014448,
+    "lng": 9.412280082699999,
+    "timeZone": "Africa/Libreville"
+  },
+  "FIH": {
+    "lat": -4.38575,
+    "lng": 15.4446,
+    "timeZone": "Africa/Kinshasa"
+  },
+  "LFW": {
+    "lat": 6.165609836578369,
+    "lng": 1.2545100450515747,
+    "timeZone": "Africa/Lome"
+  },
+  "COO": {
+    "lat": 6.357230186462402,
+    "lng": 2.384350061416626,
+    "timeZone": "Africa/Porto-Novo"
+  },
+  "SID": {
+    "lat": 16.7414,
+    "lng": -22.9494,
+    "timeZone": "Atlantic/Cape_Verde"
+  },
+  "ROB": {
+    "lat": 6.23379,
+    "lng": -10.3623,
+    "timeZone": "Africa/Monrovia"
+  },
+  "FNA": {
+    "lat": 8.61644,
+    "lng": -13.1955,
+    "timeZone": "Africa/Freetown"
+  },
+  "JFK": {
+    "lat": 40.63980103,
+    "lng": -73.77890015,
+    "timeZone": "America/New_York"
+  },
+  "LGA": {
+    "lat": 40.77719879,
+    "lng": -73.87259674,
+    "timeZone": "America/New_York"
+  },
+  "EWR": {
+    "lat": 40.692501068115234,
+    "lng": -74.168701171875,
+    "timeZone": "America/New_York"
+  },
+  "BOS": {
+    "lat": 42.36429977,
+    "lng": -71.00520325,
+    "timeZone": "America/New_York"
+  },
+  "ATL": {
+    "lat": 33.6367,
+    "lng": -84.428101,
+    "timeZone": "America/New_York"
+  },
+  "ORD": {
+    "lat": 41.9786,
+    "lng": -87.9048,
+    "timeZone": "America/Chicago"
+  },
+  "MDW": {
+    "lat": 41.785999,
+    "lng": -87.752403,
+    "timeZone": "America/Chicago"
+  },
+  "MIA": {
+    "lat": 25.79319953918457,
+    "lng": -80.29060363769531,
+    "timeZone": "America/New_York"
+  },
+  "MCO": {
+    "lat": 28.429399490356445,
+    "lng": -81.30899810791016,
+    "timeZone": "America/New_York"
+  },
+  "IAH": {
+    "lat": 29.984399795532227,
+    "lng": -95.34140014648438,
+    "timeZone": "America/Chicago"
+  },
+  "DFW": {
+    "lat": 32.896801,
+    "lng": -97.038002,
+    "timeZone": "America/Chicago"
+  },
+  "LAX": {
+    "lat": 33.94250107,
+    "lng": -118.4079971,
+    "timeZone": "America/Los_Angeles"
+  },
+  "SFO": {
+    "lat": 37.61899948120117,
+    "lng": -122.375,
+    "timeZone": "America/Los_Angeles"
+  },
+  "SAN": {
+    "lat": 32.7336006165,
+    "lng": -117.190002441,
+    "timeZone": "America/Los_Angeles"
+  },
+  "LAS": {
+    "lat": 36.08010101,
+    "lng": -115.1520004,
+    "timeZone": "America/Los_Angeles"
+  },
+  "PHX": {
+    "lat": 33.43429946899414,
+    "lng": -112.01200103759766,
+    "timeZone": "America/Phoenix"
+  },
+  "SEA": {
+    "lat": 47.449001,
+    "lng": -122.308998,
+    "timeZone": "America/Los_Angeles"
+  },
+  "PDX": {
+    "lat": 45.58869934,
+    "lng": -122.5979996,
+    "timeZone": "America/Los_Angeles"
+  },
+  "DEN": {
+    "lat": 39.861698150635,
+    "lng": -104.672996521,
+    "timeZone": "America/Denver"
+  },
+  "MSP": {
+    "lat": 44.882,
+    "lng": -93.221802,
+    "timeZone": "America/Chicago"
+  },
+  "DTW": {
+    "lat": 42.212398529052734,
+    "lng": -83.35340118408203,
+    "timeZone": "America/New_York"
+  },
+  "PHL": {
+    "lat": 39.87189865112305,
+    "lng": -75.24109649658203,
+    "timeZone": "America/New_York"
+  },
+  "PIT": {
+    "lat": 40.49150085,
+    "lng": -80.23290253,
+    "timeZone": "America/New_York"
+  },
+  "CMH": {
+    "lat": 39.998001,
+    "lng": -82.891899,
+    "timeZone": "America/New_York"
+  },
+  "IND": {
+    "lat": 39.7173,
+    "lng": -86.294403,
+    "timeZone": "America/New_York"
+  },
+  "MSY": {
+    "lat": 29.99340057373047,
+    "lng": -90.25800323486328,
+    "timeZone": "America/Chicago"
+  },
+  "CLT": {
+    "lat": 35.2140007019043,
+    "lng": -80.94309997558594,
+    "timeZone": "America/New_York"
+  },
+  "BNA": {
+    "lat": 36.1245002746582,
+    "lng": -86.6781997680664,
+    "timeZone": "America/Chicago"
+  },
+  "STL": {
+    "lat": 38.748697,
+    "lng": -90.370003,
+    "timeZone": "America/Chicago"
+  },
+  "MCI": {
+    "lat": 39.2976,
+    "lng": -94.713898,
+    "timeZone": "America/Chicago"
+  },
+  "OAK": {
+    "lat": 37.721298,
+    "lng": -122.221001,
+    "timeZone": "America/Los_Angeles"
+  },
+  "SJC": {
+    "lat": 37.362598,
+    "lng": -121.929001,
+    "timeZone": "America/Los_Angeles"
+  },
+  "SNA": {
+    "lat": 33.67570114,
+    "lng": -117.8679962,
+    "timeZone": "America/Los_Angeles"
+  },
+  "SMF": {
+    "lat": 38.69540023803711,
+    "lng": -121.59100341796875,
+    "timeZone": "America/Los_Angeles"
+  },
+  "TPA": {
+    "lat": 27.975500106811523,
+    "lng": -82.533203125,
+    "timeZone": "America/New_York"
+  },
+  "FLL": {
+    "lat": 26.072599,
+    "lng": -80.152702,
+    "timeZone": "America/New_York"
+  },
+  "RSW": {
+    "lat": 26.53619956970215,
+    "lng": -81.75520324707031,
+    "timeZone": "America/New_York"
+  },
+  "BUF": {
+    "lat": 42.94049835,
+    "lng": -78.73220062,
+    "timeZone": "America/New_York"
+  },
+  "ROC": {
+    "lat": 43.118900299072266,
+    "lng": -77.67240142822266,
+    "timeZone": "America/New_York"
+  },
+  "ALB": {
+    "lat": 42.74829864501953,
+    "lng": -73.80169677734375,
+    "timeZone": "America/New_York"
+  },
+  "BTV": {
+    "lat": 44.471900939899996,
+    "lng": -73.15329742429999,
+    "timeZone": "America/New_York"
+  },
+  "BGR": {
+    "lat": 44.80739974975586,
+    "lng": -68.8281021118164,
+    "timeZone": "America/New_York"
+  },
+  "ABQ": {
+    "lat": 35.040199,
+    "lng": -106.609001,
+    "timeZone": "America/Denver"
+  },
+  "TUS": {
+    "lat": 32.1161003112793,
+    "lng": -110.94100189208984,
+    "timeZone": "America/Phoenix"
+  },
+  "BOI": {
+    "lat": 43.5644,
+    "lng": -116.223,
+    "timeZone": "America/Denver"
+  },
+  "GEG": {
+    "lat": 47.61989974975586,
+    "lng": -117.53399658203125,
+    "timeZone": "America/Los_Angeles"
+  },
+  "PSC": {
+    "lat": 46.26470184326172,
+    "lng": -119.11900329589844,
+    "timeZone": "America/Los_Angeles"
+  },
+  "ANC": {
+    "lat": 61.174400329589844,
+    "lng": -149.99600219726562,
+    "timeZone": "America/Anchorage"
+  },
+  "FAI": {
+    "lat": 64.81510162,
+    "lng": -147.8560028,
+    "timeZone": "America/Anchorage"
+  },
+  "JNU": {
+    "lat": 58.35499954223633,
+    "lng": -134.5760040283203,
+    "timeZone": "America/Anchorage"
+  },
+  "OGG": {
+    "lat": 20.8986,
+    "lng": -156.429993,
+    "timeZone": "Pacific/Honolulu"
+  },
+  "PSP": {
+    "lat": 33.8297004699707,
+    "lng": -116.50700378417969,
+    "timeZone": "America/Los_Angeles"
+  },
+  "SJU": {
+    "lat": 18.4393997192,
+    "lng": -66.0018005371,
+    "timeZone": "America/Puerto_Rico"
+  },
+  "BQN": {
+    "lat": 18.4949,
+    "lng": -67.1294,
+    "timeZone": "America/Puerto_Rico"
+  },
+  "YYZ": {
+    "lat": 43.6772003174,
+    "lng": -79.63059997559999,
+    "timeZone": "America/Toronto"
+  },
+  "YUL": {
+    "lat": 45.4706001282,
+    "lng": -73.7407989502,
+    "timeZone": "America/Toronto"
+  },
+  "YVR": {
+    "lat": 49.193901062,
+    "lng": -123.183998108,
+    "timeZone": "America/Vancouver"
+  },
+  "YYC": {
+    "lat": 51.113899231,
+    "lng": -114.019996643,
+    "timeZone": "America/Edmonton"
+  },
+  "YOW": {
+    "lat": 45.3224983215332,
+    "lng": -75.66919708251953,
+    "timeZone": "America/Toronto"
+  },
+  "YWG": {
+    "lat": 49.909999847399995,
+    "lng": -97.2398986816,
+    "timeZone": "America/Winnipeg"
+  },
+  "YEG": {
+    "lat": 53.309700012200004,
+    "lng": -113.580001831,
+    "timeZone": "America/Edmonton"
+  },
+  "YHZ": {
+    "lat": 44.8807983398,
+    "lng": -63.5085983276,
+    "timeZone": "America/Halifax"
+  },
+  "YQB": {
+    "lat": 46.7911,
+    "lng": -71.393303,
+    "timeZone": "America/Toronto"
+  },
+  "YXE": {
+    "lat": 52.170799255371094,
+    "lng": -106.69999694824219,
+    "timeZone": "America/Regina"
+  },
+  "YTZ": {
+    "lat": 43.627499,
+    "lng": -79.396202,
+    "timeZone": "America/Toronto"
+  },
+  "MEX": {
+    "lat": 19.4363,
+    "lng": -99.072098,
+    "timeZone": "America/Mexico_City"
+  },
+  "CUN": {
+    "lat": 21.036500930800003,
+    "lng": -86.8770980835,
+    "timeZone": "America/Cancun"
+  },
+  "GDL": {
+    "lat": 20.521799087524414,
+    "lng": -103.31099700927734,
+    "timeZone": "America/Mexico_City"
+  },
+  "MTY": {
+    "lat": 25.7784996033,
+    "lng": -100.107002258,
+    "timeZone": "America/Mexico_City"
+  },
+  "SJD": {
+    "lat": 23.15180015563965,
+    "lng": -109.72100067138672,
+    "timeZone": "America/Mazatlan"
+  },
+  "PVR": {
+    "lat": 20.680099487304688,
+    "lng": -105.25399780273438,
+    "timeZone": "America/Mexico_City"
+  },
+  "TIJ": {
+    "lat": 32.541099548339844,
+    "lng": -116.97000122070312,
+    "timeZone": "America/Tijuana"
+  },
+  "MID": {
+    "lat": 20.937000274699997,
+    "lng": -89.657699585,
+    "timeZone": "America/Mexico_City"
+  },
+  "SJO": {
+    "lat": 9.993860244750977,
+    "lng": -84.20880126953125,
+    "timeZone": "America/Costa_Rica"
+  },
+  "PTY": {
+    "lat": 9.0713596344,
+    "lng": -79.3834991455,
+    "timeZone": "America/Panama"
+  },
+  "GUA": {
+    "lat": 14.5833,
+    "lng": -90.527496,
+    "timeZone": "America/Guatemala"
+  },
+  "SAP": {
+    "lat": 15.4526,
+    "lng": -87.923599,
+    "timeZone": "America/Tegucigalpa"
+  },
+  "TGU": {
+    "lat": 14.06089973449707,
+    "lng": -87.21720123291016,
+    "timeZone": "America/Tegucigalpa"
+  },
+  "SAL": {
+    "lat": 13.4409,
+    "lng": -89.055702,
+    "timeZone": "America/El_Salvador"
+  },
+  "MGA": {
+    "lat": 12.141500473022461,
+    "lng": -86.16819763183594,
+    "timeZone": "America/Managua"
+  },
+  "BZE": {
+    "lat": 17.539100646972656,
+    "lng": -88.30819702148438,
+    "timeZone": "America/Belize"
+  },
+  "HAV": {
+    "lat": 22.989200592041016,
+    "lng": -82.40910339355469,
+    "timeZone": "America/Havana"
+  },
+  "VRA": {
+    "lat": 23.034400939941406,
+    "lng": -81.435302734375,
+    "timeZone": "America/Havana"
+  },
+  "MBJ": {
+    "lat": 18.503700256347656,
+    "lng": -77.91339874267578,
+    "timeZone": "America/Jamaica"
+  },
+  "KIN": {
+    "lat": 17.935699462890625,
+    "lng": -76.7874984741211,
+    "timeZone": "America/Jamaica"
+  },
+  "STI": {
+    "lat": 19.406099319458008,
+    "lng": -70.60469818115234,
+    "timeZone": "America/Santo_Domingo"
+  },
+  "PUJ": {
+    "lat": 18.567399978599997,
+    "lng": -68.36340332030001,
+    "timeZone": "America/Santo_Domingo"
+  },
+  "NAS": {
+    "lat": 25.0389995575,
+    "lng": -77.46620178219999,
+    "timeZone": "America/Nassau"
+  },
+  "BDA": {
+    "lat": 32.36399841308594,
+    "lng": -64.67870330810547,
+    "timeZone": "Atlantic/Bermuda"
+  },
+  "BGI": {
+    "lat": 13.0746,
+    "lng": -59.4925,
+    "timeZone": "America/Barbados"
+  },
+  "POS": {
+    "lat": 10.595399856567383,
+    "lng": -61.33720016479492,
+    "timeZone": "America/Port_of_Spain"
+  },
+  "AUA": {
+    "lat": 12.5014,
+    "lng": -70.015198,
+    "timeZone": "America/Aruba"
+  },
+  "CUR": {
+    "lat": 12.1889,
+    "lng": -68.959801,
+    "timeZone": "America/Curacao"
+  },
+  "GRU": {
+    "lat": -23.435556411743164,
+    "lng": -46.47305679321289,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "GIG": {
+    "lat": -22.8099994659,
+    "lng": -43.2505569458,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "CGH": {
+    "lat": -23.626110076904297,
+    "lng": -46.65638732910156,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "BSB": {
+    "lat": -15.86916732788086,
+    "lng": -47.920833587646484,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "CNF": {
+    "lat": -19.62444305419922,
+    "lng": -43.97194290161133,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "POA": {
+    "lat": -29.994400024414062,
+    "lng": -51.1713981628418,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "CWB": {
+    "lat": -25.5284996033,
+    "lng": -49.1758003235,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "REC": {
+    "lat": -8.126489639282227,
+    "lng": -34.92359924316406,
+    "timeZone": "America/Fortaleza"
+  },
+  "FOR": {
+    "lat": -3.776279926300049,
+    "lng": -38.53260040283203,
+    "timeZone": "America/Fortaleza"
+  },
+  "SSA": {
+    "lat": -12.9086112976,
+    "lng": -38.3224983215,
+    "timeZone": "America/Fortaleza"
+  },
+  "VCP": {
+    "lat": -23.0074005127,
+    "lng": -47.1344985962,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "MAO": {
+    "lat": -3.0386099815368652,
+    "lng": -60.04970169067383,
+    "timeZone": "America/Boa_Vista"
+  },
+  "FLN": {
+    "lat": -27.670278549194336,
+    "lng": -48.5525016784668,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "IGU": {
+    "lat": -25.600278854370117,
+    "lng": -54.48500061035156,
+    "timeZone": "America/Sao_Paulo"
+  },
+  "EZE": {
+    "lat": -34.8222,
+    "lng": -58.5358,
+    "timeZone": "America/Buenos_Aires"
+  },
+  "AEP": {
+    "lat": -34.5592,
+    "lng": -58.4156,
+    "timeZone": "America/Buenos_Aires"
+  },
+  "COR": {
+    "lat": -31.323601,
+    "lng": -64.208,
+    "timeZone": "America/Cordoba"
+  },
+  "MDZ": {
+    "lat": -32.8316993713,
+    "lng": -68.7929000854,
+    "timeZone": "America/Mendoza"
+  },
+  "IGR": {
+    "lat": -25.737301,
+    "lng": -54.4734,
+    "timeZone": "America/Cordoba"
+  },
+  "MVD": {
+    "lat": -34.838402,
+    "lng": -56.0308,
+    "timeZone": "America/Montevideo"
+  },
+  "USH": {
+    "lat": -54.8433,
+    "lng": -68.2958,
+    "timeZone": "America/Argentina/Ushuaia"
+  },
+  "SCL": {
+    "lat": -33.393001556396484,
+    "lng": -70.78579711914062,
+    "timeZone": "America/Santiago"
+  },
+  "IPC": {
+    "lat": -27.1648006439,
+    "lng": -109.42199707,
+    "timeZone": "Pacific/Easter"
+  },
+  "PMC": {
+    "lat": -41.438899993896484,
+    "lng": -73.09400177001953,
+    "timeZone": "America/Santiago"
+  },
+  "CJC": {
+    "lat": -22.498199462890625,
+    "lng": -68.90360260009766,
+    "timeZone": "America/Santiago"
+  },
+  "BOG": {
+    "lat": 4.70159,
+    "lng": -74.1469,
+    "timeZone": "America/Bogota"
+  },
+  "MDE": {
+    "lat": 6.16454,
+    "lng": -75.4231,
+    "timeZone": "America/Bogota"
+  },
+  "CLO": {
+    "lat": 3.54322,
+    "lng": -76.3816,
+    "timeZone": "America/Bogota"
+  },
+  "CTG": {
+    "lat": 10.4424,
+    "lng": -75.513,
+    "timeZone": "America/Bogota"
+  },
+  "BAQ": {
+    "lat": 10.8896,
+    "lng": -74.7808,
+    "timeZone": "America/Bogota"
+  },
+  "PSO": {
+    "lat": 1.39625,
+    "lng": -77.2915,
+    "timeZone": "America/Bogota"
+  },
+  "LET": {
+    "lat": -4.19355,
+    "lng": -69.9432,
+    "timeZone": "America/Bogota"
+  },
+  "LIM": {
+    "lat": -12.0219,
+    "lng": -77.114305,
+    "timeZone": "America/Lima"
+  },
+  "CUZ": {
+    "lat": -13.535699844400002,
+    "lng": -71.9387969971,
+    "timeZone": "America/Lima"
+  },
+  "AQP": {
+    "lat": -16.3411006927,
+    "lng": -71.5830993652,
+    "timeZone": "America/Lima"
+  },
+  "UIO": {
+    "lat": -0.129166666667,
+    "lng": -78.3575,
+    "timeZone": "America/Guayaquil"
+  },
+  "GYE": {
+    "lat": -2.1574199199699997,
+    "lng": -79.88359832760001,
+    "timeZone": "America/Guayaquil"
+  },
+  "VVI": {
+    "lat": -17.6448,
+    "lng": -63.135399,
+    "timeZone": "America/La_Paz"
+  },
+  "LPB": {
+    "lat": -16.5132999420166,
+    "lng": -68.19229888916016,
+    "timeZone": "America/La_Paz"
+  },
+  "ASU": {
+    "lat": -25.239999771118164,
+    "lng": -57.52000045776367,
+    "timeZone": "America/Asuncion"
+  },
+  "CCS": {
+    "lat": 10.601194,
+    "lng": -66.991222,
+    "timeZone": "America/Caracas"
+  },
+  "SYD": {
+    "lat": -33.94609832763672,
+    "lng": 151.177001953125,
+    "timeZone": "Australia/Sydney"
+  },
+  "MEL": {
+    "lat": -37.669,
+    "lng": 144.841,
+    "timeZone": "Australia/Melbourne"
+  },
+  "BNE": {
+    "lat": -27.384199142456055,
+    "lng": 153.11700439453125,
+    "timeZone": "Australia/Brisbane"
+  },
+  "PER": {
+    "lat": -31.94029998779297,
+    "lng": 115.96700286865234,
+    "timeZone": "Australia/Perth"
+  },
+  "ADL": {
+    "lat": -34.945,
+    "lng": 138.531006,
+    "timeZone": "Australia/Adelaide"
+  },
+  "CBR": {
+    "lat": -35.30690002441406,
+    "lng": 149.19500732421875,
+    "timeZone": "Australia/Sydney"
+  },
+  "OOL": {
+    "lat": -28.1644001007,
+    "lng": 153.505004883,
+    "timeZone": "Australia/Brisbane"
+  },
+  "AVV": {
+    "lat": -38.0394,
+    "lng": 144.4694,
+    "timeZone": "Australia/Melbourne"
+  },
+  "DRW": {
+    "lat": -12.41469955444336,
+    "lng": 130.8769989013672,
+    "timeZone": "Australia/Darwin"
+  },
+  "MCY": {
+    "lat": -26.6033,
+    "lng": 153.091003,
+    "timeZone": "Australia/Brisbane"
+  },
+  "HBA": {
+    "lat": -42.836101532,
+    "lng": 147.509994507,
+    "timeZone": "Australia/Melbourne"
+  },
+  "NSL": {
+    "lat": -16.8858,
+    "lng": 145.755,
+    "timeZone": "Australia/Brisbane"
+  },
+  "ASP": {
+    "lat": -23.806699752807617,
+    "lng": 133.90199279785156,
+    "timeZone": "Australia/Darwin"
+  },
+  "KGI": {
+    "lat": -30.789400100699996,
+    "lng": 121.461997986,
+    "timeZone": "Australia/Perth"
+  },
+  "GLI": {
+    "lat": -29.674999237060547,
+    "lng": 151.68899536132812,
+    "timeZone": "Australia/Sydney"
+  },
+  "TSV": {
+    "lat": -19.252500534057617,
+    "lng": 146.76499938964844,
+    "timeZone": "Australia/Brisbane"
+  },
+  "ZQN": {
+    "lat": -45.0210990906,
+    "lng": 168.738998413,
+    "timeZone": "Pacific/Auckland"
+  },
+  "AKL": {
+    "lat": -37.008098602299995,
+    "lng": 174.792007446,
+    "timeZone": "Pacific/Auckland"
+  },
+  "CHC": {
+    "lat": -43.48939895629883,
+    "lng": 172.53199768066406,
+    "timeZone": "Pacific/Auckland"
+  },
+  "WLG": {
+    "lat": -41.3272018433,
+    "lng": 174.804992676,
+    "timeZone": "Pacific/Auckland"
+  },
+  "ROT": {
+    "lat": -38.10919952392578,
+    "lng": 176.31700134277344,
+    "timeZone": "Pacific/Auckland"
+  },
+  "DUD": {
+    "lat": -45.9281005859375,
+    "lng": 170.197998046875,
+    "timeZone": "Pacific/Auckland"
+  },
+  "NAN": {
+    "lat": -17.755399703979492,
+    "lng": 177.4429931640625,
+    "timeZone": "Pacific/Fiji"
+  },
+  "POM": {
+    "lat": -9.443380355834961,
+    "lng": 147.22000122070312,
+    "timeZone": "Pacific/Port_Moresby"
+  },
+  "APW": {
+    "lat": -13.829999923706055,
+    "lng": -172.00799560546875,
+    "timeZone": "Pacific/Apia"
+  },
+  "TBU": {
+    "lat": -21.241199493408203,
+    "lng": -175.14999389648438,
+    "timeZone": "Pacific/Tongatapu"
+  },
+  "PPT": {
+    "lat": -17.553699,
+    "lng": -149.606995,
+    "timeZone": "Pacific/Tahiti"
+  },
+  "GUM": {
+    "lat": 13.4834003448,
+    "lng": 144.796005249,
+    "timeZone": "Pacific/Guam"
+  },
+  "NOU": {
+    "lat": -22.01460075378418,
+    "lng": 166.21299743652344,
+    "timeZone": "Pacific/Noumea"
+  },
+  "ROR": {
+    "lat": 7.36731,
+    "lng": 134.544236,
+    "timeZone": "Pacific/Palau"
+  },
+  "HIR": {
+    "lat": -9.4280004501343,
+    "lng": 160.05499267578,
+    "timeZone": "Pacific/Guadalcanal"
+  }
+}

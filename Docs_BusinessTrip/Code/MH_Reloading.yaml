@@ -1,0 +1,81 @@
+Screens:
+  Screen_Reloading:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: =Select(Button2)
+    Children:
+      - Spinner_1:
+          Control: CodeComponent
+          ComponentName: cat_PowerCAT.Spinner
+          Properties:
+            AccessibilityLabel: ="#000000"
+            BackgroundColor: ="rgba(0,0,0,0)"
+            Height: =100
+            Label: ="Loading..."
+            LabelPosition: ='PowerCAT.Spinner.LabelPosition'.Bottom
+            SpinnerAlignment: ='PowerCAT.Spinner.SpinnerAlignment'.Center
+            SpinnerSize: ='PowerCAT.Spinner.SpinnerSize'.Large
+            Theme: =AppThemeJson
+            Tooltip: =""
+            Visible: =Spinner.Visible
+            Width: =Parent.Width
+            Y: =img_Logo_1.Y+img_Logo_1.Height+10
+      - img_Logo_1:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =Parent.Height/3
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Image: =img_Logo.Image
+            PaddingLeft: =20
+            PaddingRight: =20
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Width: =Parent.Width
+            X: =(Parent.Width - Self.Width)/2
+            Y: =(Parent.Height - Self.Height)/2
+      - Label3_1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            AutoHeight: =true
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Size: =12
+            Text: ="Unable to access, please try again in a few minutes or refresh the app"
+            Visible: =Label3.Visible
+            Width: =Parent.Width
+            Y: =img_Logo_1.Y+img_Logo_1.Height+10
+      - Button2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            Fill: =RGBA(0, 120, 212, 1)
+            FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+            OnSelect: =Navigate(Screen_Loading)
+            PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Visible: =false

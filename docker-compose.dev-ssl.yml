@@ -1,0 +1,23 @@
+services:
+  nginx-ssl:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "3443:3443"
+    volumes:
+      - ./nginx/nginx-dev.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    networks:
+      - default
+      - internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "https://localhost:3443/nginx-health", "--no-check-certificate"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  default: {}
+  internal:
+    external: true
+    name: ems-it-portal_internal

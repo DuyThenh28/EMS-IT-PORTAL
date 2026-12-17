@@ -1,0 +1,40 @@
+# Overlay CHỈ DÙNG KHI DEV TRÊN MÁY CÁ NHÂN.
+#
+# docker-compose.yml cố tình KHÔNG mở port của postgres/pgbouncer/redis
+# ("Port NOT exposed — internal network only"). Đó là cấu hình đúng cho server.
+#
+# Nhưng khi dev, api và web chạy bằng `pnpm dev` ngay trên máy (ngoài mạng Docker)
+# nên cần cổng để kết nối vào. File này mở cổng CHỈ trên 127.0.0.1 — không lộ ra
+# mạng LAN.
+#
+# Dùng:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d postgres pgbouncer redis
+#
+# ⚠️ KHÔNG dùng file này trên server. Không thêm vào docker-compose.override.yml
+#    (file đó tự nạp, dễ vô tình mang cấu hình dev lên production).
+#
+# Vì sao mỗi service phải gắn thêm mạng `devbridge`:
+#   mạng `internal` trong docker-compose.yml khai `internal: true`. Docker TỪ CHỐI
+#   publish cổng cho container chỉ nằm trên mạng internal — khai `ports:` vẫn thấy
+#   HostConfig.PortBindings có giá trị nhưng NetworkSettings.Ports rỗng, và host
+#   không kết nối được. Phải cho container đứng thêm trên một mạng bridge thường.
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5435:5432"
+    networks: [internal, devbridge]
+
+  pgbouncer:
+    ports:
+      - "127.0.0.1:6435:5432"
+    networks: [internal, devbridge]
+
+  redis:
+    ports:
+      - "127.0.0.1:6385:6379"
+    networks: [internal, devbridge]
+
+networks:
+  devbridge:
+    driver: bridge

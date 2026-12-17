@@ -1,0 +1,312 @@
+Screens:
+  Screen_Loading:
+    Properties:
+      Fill: =RGBA(0, 0, 0, 0)
+      ImagePosition: =ImagePosition.Fill
+      LoadingSpinnerColor: =AppProfile.Color.State.Primary
+      OnHidden: =//Reset(Sidebar_6);
+      OnVisible: |
+        =//Set(Var_LinkAppCar,LookUp(ListApplication,AppName="Car booking").WebAppLink);
+        //Set(Var_LinkAppHouse,LookUp(ListApplication,AppName="Public House Reservation").WebAppLink);
+        UpdateContext({
+            Var_ParamRequestKey: If(
+                Var_ParamRequestKey = "Null",
+                "Null",
+                Param("RequestKey")
+            ),
+            Var_LastVersion: LookUp(ListApplication,AppID = Var_AppID).VersionApp
+        });
+        Set(
+            MyProfile,
+            Office365Users.MyProfile()
+        );
+        If(
+            IsBlank(MyProfile.Mail),
+            Set(MyProfile,{
+                Mail: User().Email,
+                DisplayName: MyProfile.DisplayName,
+                JobTitle: MyProfile.JobTitle,
+                UserPrincipalName: MyProfile.UserPrincipalName,
+                Id: MyProfile.Id
+            })
+        );
+        Set(InfoEmployee, LookUp(EmployeeList,BusinessEmail =  User().Email && DateOff=Blank()));
+        With(
+            {
+                Temp_ManagerID: LookUp(OrgStructureList,CustomID = InfoEmployee.OrgStructureID).ManagerID
+            },
+            Set(InfoManger, LookUp(EmployeeList,CustomID = Temp_ManagerID))
+        );
+        Set(Var_UserRole,LookUp(ListPermission,UserId.Email = MyProfile.Mail));
+        Set(
+            Var_TableMenu,
+            Table(
+                {
+                    Id: 1,
+                    Value: "List request",
+                    IconDefault: ic_Newspaper,
+                    IconSelected: ic_Newspaper2,
+                    Screen: Screen_Main_1,
+                    Visible: Var_UserRole.Role <> "Vendor"
+                },
+                {
+                    Id: 2,
+                    Value: "Administrative",
+                    IconDefault: ic_computer,
+                    IconSelected: ic_computer2,
+                    Screen: Screen_Main_2,
+                    Visible: Var_UserRole.Role = "Administrative Office" || MyProfile.Mail = Var_System
+                },
+                {
+                    Id: 3,
+                    Value: "Approval",
+                    IconDefault: ic_userCheck,
+                    IconSelected: ic_userCheck2,
+                    Screen: Screen_Main_3,
+                    Visible: !IsBlank(LookUp(HistoryFlow,And(ActionBy.Email=MyProfile.Mail,StepName="Approval"))) //|| MyProfile.Mail = Var_System
+                },
+                {
+                    Id: 4,
+                    Value: "Vendor",
+                    IconDefault: ic_shop,
+                    IconSelected: ic_shop2,
+                    //Screen: Screen_Main_4,
+                    Visible: false//Var_UserRole.Role = "Vendor" || MyProfile.Mail = Var_System
+                },
+                {
+                    Id: 5,
+                    Value: "Configuration",
+                    IconDefault: ic_Setting,
+                    IconSelected: ic_Setting2,
+                    Screen: Screen_Configuration,
+                    Visible: Var_UserRole.Role = "Super Administrators" || MyProfile.Mail = Var_System
+                }
+            )
+        );
+        Set(Var_Expand, true);
+        UpdateContext(
+            {
+                locStartTimer: true,
+                Var_CountLoading: Coalesce(Var_CountLoading,1)
+            }
+        );
+    Children:
+      - Spinner:
+          Control: CodeComponent
+          ComponentName: cat_PowerCAT.Spinner
+          Properties:
+            AccessibilityLabel: ="#000000"
+            BackgroundColor: ="rgba(0,0,0,0)"
+            Height: =100
+            Label: ="Loading..."
+            LabelPosition: ='PowerCAT.Spinner.LabelPosition'.Bottom
+            SpinnerAlignment: ='PowerCAT.Spinner.SpinnerAlignment'.Center
+            SpinnerSize: ='PowerCAT.Spinner.SpinnerSize'.Large
+            Theme: =AppThemeJson
+            Tooltip: =""
+            Visible: =!Icon3.Visible
+            Width: =Parent.Width
+            Y: =img_Logo.Y+img_Logo.Height+10
+      - img_Logo:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =Parent.Height/3
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Image: =logo
+            PaddingLeft: =20
+            PaddingRight: =20
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Width: =Parent.Width
+            X: =(Parent.Width - Self.Width)/2
+            Y: =(Parent.Height - Self.Height)/2
+      - Timer_Navigate:
+          Control: Timer@2.1.0
+          Properties:
+            AutoPause: =false
+            AutoStart: =true
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            Duration: =500
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            Height: =50
+            HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+            OnSelect: |-
+              =UpdateContext(
+                  {
+                      locStartTimer: true,
+                      Var_CountLoading: 1
+                  }
+              )
+            OnTimerEnd: |-
+              =If(
+                  And(
+                      Var_LastVersion = Var_AppVersion,
+                      !IsBlankOrError(AppProfile),
+                      !IsBlankOrError(Var_TableMenu),
+                      locStartTimer = true
+                  ),
+                  With(
+                      {
+                          Temp_DataRequest: If(Not(Var_ParamRequestKey in ["Null",Blank()]),LookUp(RequestList,RequestKey=Var_ParamRequestKey),Blank()),
+                          Temp_DataFlow: If(Not(Var_ParamRequestKey in ["Null",Blank()]),Filter(HistoryFlow,RequestKey=Var_ParamRequestKey),Blank()),
+                          Temp_DataFlowChange: If(Not(Var_ParamRequestKey in ["Null",Blank()]),LookUp(ChangeRequestList,RequestKey=Var_ParamRequestKey,JsonFlow),Blank())
+                      },
+                      If(
+                          !IsBlank(Temp_DataFlowChange),
+                          Switch(
+                              LookUp(
+                                  Table(ParseJSON(Temp_DataFlowChange)),
+                                  And(
+                                      Text(Value.PerformerEmail) = MyProfile.Mail,
+                                      Text(Value.Status) = "0"
+                                  ),
+                                  Text(Value.StepName)
+                              ),
+                              "Approval",
+                              EditForm(Form_Request);Set(Var_Menu,3),
+                              "Administrative check",
+                              EditForm(Form_Request);Set(Var_Menu,2),
+                              "Administrative Update",
+                              EditForm(Form_Request);Set(Var_Menu,2),
+                              EditForm(Form_Request);Set(Var_Menu,1)
+                          );
+                          Navigate(Screen_Form,ScreenTransition.Fade,{Var_DataRequest: Temp_DataRequest});
+                          UpdateContext({Var_ParamRequestKey:"Null"}),
+                          !IsBlank(Temp_DataRequest),
+                          If(
+                              CountIf(Temp_DataFlow,Step=Temp_DataRequest.CurrentStep,ActionBy.Email in MyProfile.Mail,StepName = "Approval")>0,
+                              EditForm(Form_Request);Set(Var_Menu,3),
+                              CountIf(Temp_DataFlow,Step=Temp_DataRequest.CurrentStep,StepName = "Administrative Upload")>0 && Var_UserRole.Role = "Administrative Office",
+                              EditForm(Form_Request);Set(Var_Menu,2),
+                              MyProfile.Mail in [Temp_DataRequest.'Created By'.Email, Temp_DataRequest.RequestBy.Email] && Temp_DataRequest.Status.Value = "Request Update",
+                              EditForm(Form_Request);Set(Var_Menu,1),
+                              EditForm(Form_Request);Set(Var_Menu,1)
+                          );
+                          Navigate(Screen_Form,ScreenTransition.Fade,{Var_DataRequest: Temp_DataRequest});
+                          UpdateContext({Var_ParamRequestKey:"Null"}),
+                          Navigate(LookUp(Var_TableMenu,Visible).Screen,ScreenTransition.Fade)
+                      )
+                  );
+                  UpdateContext({locStartTimer: false,Var_CountLoading: 0}),
+                  Mod(Var_CountLoading,30)=0,
+                  UpdateContext({locStartTimer: false}),
+                  Mod(Var_CountLoading,10)=0,
+                  Navigate(Screen_Reloading,ScreenTransition.None);UpdateContext({Var_CountLoading: Var_CountLoading+1}),
+                  UpdateContext({Var_CountLoading: Var_CountLoading+1})
+              )
+            PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+            Repeat: =locStartTimer
+            Start: =Self.Repeat
+            TabIndex: =-1
+            Text: =Var_CountLoading & " - " & Self.Value
+            Visible: =false
+            Width: =150
+      - height_auto:
+          Control: Timer@2.1.0
+          Properties:
+            AutoPause: =false
+            AutoStart: =true
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(0, 0, 0, 1)
+            Duration: =500
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Segoe UI'
+            Height: =50
+            HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+            OnTimerEnd: =
+            PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+            Repeat: =true
+            Start: =
+            Text: =Round(Self.Value/10000,4)
+            Visible: =false
+            Width: =150
+            X: =236
+      - Label3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            AutoHeight: =true
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Size: =12
+            Text: |-
+              =If(
+                  Var_CountLoading < 30,
+                  "Connecting to the server...(" & RoundUp(Var_CountLoading/10,0) & ")",
+                  Var_LastVersion = Var_AppVersion,
+                  "Unable to access, please try again in a few minutes or refresh the app",
+                  "The current version (" & Var_AppVersion & ") of the app is not available. Please try again in a few minutes or refresh the app to get the latest version (" & Var_LastVersion & ")"
+              )
+            Visible: =Var_CountLoading>=10
+            Width: =Parent.Width
+            Y: =img_Logo.Y+img_Logo.Height+10
+      - Icon3:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            Color: =AppProfile.Color.State.Primary
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(220, 220, 220, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =40
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColorFade(Self.Color, -30%)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Icon: =Icon.Reload
+            OnSelect: |-
+              =Select(Timer_Navigate);
+              Launch(LookUp(ListApplication,AppID = Var_AppID).WebAppLink , {RequestKey:Param("RequestKey")},LaunchTarget.Replace);
+            PaddingBottom: =5
+            PaddingLeft: =5
+            PaddingRight: =5
+            PaddingTop: =5
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColorFade(Self.Color, -30%)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Visible: =Var_CountLoading>=30
+            Width: =40
+            X: =(Parent.Width - Self.Width)/2
+            Y: =Label3.Y+Label3.Height
+      - Label3_2:
+          Control: Label@2.5.1
+          Properties:
+            AutoHeight: =true
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Lighter
+            Height: =27
+            PaddingLeft: =10
+            PaddingRight: =10
+            Size: =10
+            Text: =Var_AppVersion
+            Width: =Parent.Width
+            Y: =Parent.Height - Self.Height

@@ -1,0 +1,17 @@
+[req]
+default_bits = 2048
+prompt = no
+distinguished_name = dn
+x509_extensions = v3_req
+
+[dn]
+C=VN
+O=Coteccons
+CN=192.168.53.33
+
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+IP.1 = 192.168.53.33
+IP.2 = 127.0.0.1

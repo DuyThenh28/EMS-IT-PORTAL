@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": ["prisma/**/*.ts", "scripts/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test-email-flows.ts",
+    "scripts/test-*.ts",
+    "prisma/seed-uniform-demo.ts",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}

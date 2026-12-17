@@ -1,0 +1,351 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #16315E;
+  --color-turquoise: #10CFC9;
+  --color-bg: 241 245 249;
+  --color-surface: 255 255 255;
+  --color-text-main: 15 23 42;
+  --color-text-muted: 100 116 139;
+  --color-border: 226 232 240;
+  /* Nền dòng bảng khi rê chuột — xanh dương nhạt */
+  --row-hover: 234 242 255;
+}
+
+/* ── Dark mode ───────────────────────────────────────────────────────── */
+.dark {
+  --color-bg: 11 20 36;
+  --color-surface: 17 28 50;
+  --color-text-main: 241 245 249;
+  --color-text-muted: 148 163 184;
+  --color-border: 44 57 80;
+  --row-hover: 34 58 98;
+}
+
+/* ── Rê chuột vào dòng của MỌI bảng ⇒ tô xanh dương nhạt (Thy 09/10/2026) ──
+   Tô lên ô (td) chứ không lên dòng (tr) để đè được các màu hover riêng từng trang
+   (hover:bg-app/60…) và ô cố định có nền riêng — mọi bảng một kiểu.
+   Bảng nào không muốn (lưới lịch…) thì gắn data-no-row-hover lên thẻ <table>. */
+table:not([data-no-row-hover]) > tbody > tr > td {
+  transition: background-color 120ms ease-out;
+}
+table:not([data-no-row-hover]) > tbody > tr:hover > td,
+table:not([data-no-row-hover]) > tbody > tr:hover > th {
+  background-color: rgb(var(--row-hover));
+}
+
+/* ── Dark mode shadow override ──────────────────────────────────────── */
+.dark .shadow-card,
+.dark [class*="shadow-navy"] {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-lexend-deca), 'Lexend Deca', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-text-main));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/* Tabular numbers for IDs, counts, dates */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navy-tinted shadows (more natural than pure black) */
+.shadow-navy-sm {
+  box-shadow: 0 1px 3px rgba(22, 49, 94, 0.08), 0 1px 2px rgba(22, 49, 94, 0.06);
+}
+
+.shadow-navy-md {
+  box-shadow: 0 4px 12px rgba(22, 49, 94, 0.08), 0 2px 6px rgba(22, 49, 94, 0.05);
+}
+
+.shadow-navy-lg {
+  box-shadow: 0 8px 24px rgba(22, 49, 94, 0.10), 0 4px 10px rgba(22, 49, 94, 0.06);
+}
+
+/* Floating label */
+.floating-input {
+  padding: 1.25rem 1rem 0.5rem;
+  background: rgb(var(--color-surface) / 0.72);
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 8px;
+  width: 100%;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.floating-input:focus {
+  background: rgb(var(--color-surface));
+  border-color: #10CFC9;
+  box-shadow: 0 0 0 3px rgba(16, 207, 201, 0.12);
+}
+
+.floating-label {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: rgb(var(--color-text-muted));
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.floating-input:focus~.floating-label,
+.floating-input:not(:placeholder-shown)~.floating-label {
+  top: 0.6rem;
+  transform: none;
+  font-size: 9.6px;
+  color: #10CFC9;
+}
+
+/* Animated border for login card */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.animated-border {
+  position: relative;
+  --angle: 0deg;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 17px;
+  background: conic-gradient(from var(--angle), #10CFC9, #16315E, #10CFC9);
+  animation: rotate-border 4s linear infinite;
+  z-index: -1;
+}
+
+/* Scrollbar */
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 #F1F5F9;
+}
+
+html.dark,
+html.dark body,
+body.dark {
+  scrollbar-color: #CBD5E1 #0F172A;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 999px;
+}
+
+html.dark::-webkit-scrollbar-track,
+html.dark body::-webkit-scrollbar-track,
+body.dark::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+html.dark::-webkit-scrollbar-thumb,
+html.dark body::-webkit-scrollbar-thumb,
+body.dark::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+
+.sidebar-scrollbar {
+  scrollbar-width: none;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(16, 207, 201, 0.34);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+.sidebar-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgba(16, 207, 201, 0.62);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Slide-up entrance */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-50 {
+  animation-delay: 0.05s;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-150 {
+  animation-delay: 0.15s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-250 {
+  animation-delay: 0.25s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+/* Subtle grain/noise texture overlay — breaks digital flatness */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* In phiếu kho (và mọi trang có .print-area): chỉ in đúng vùng phiếu, ẩn sidebar,
+   thanh trên, nút bấm. Trình duyệt → "Lưu thành PDF" ra file PDF luôn. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  /* Nút bấm có hiệu ứng riêng nên đôi khi vẫn lọt dù đã ẩn — gỡ hẳn khỏi bản in. */
+  button, a[download], [role="status"] { display: none !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; border: 0 !important; }
+  html, body, main { height: auto !important; overflow: visible !important; background: #fff !important; }
+}
+
+/* Thanh tiêu đề (TopBar) + hàng tab dính khi cuộn (02/11/2026) ⇒ cuộn tới một mục (mục lục, #anchor,
+   scrollIntoView) chừa chỗ cho chúng, không để đầu mục nằm dưới thanh. Biến do TopBar / SettingsTabs ghi. */
+#main-content {
+  scroll-padding-top: calc(var(--topbar-h, 0px) + var(--subnav-h, 0px) + 0.75rem);
+}
+
+/*
+ * BẢNG → THẺ TRÊN ĐIỆN THOẠI (Thy 05/11/2026 — module đồng phục dùng được trên mobile).
+ * Gắn class `m-cards` lên <table>: dưới 768px mỗi dòng thành một thẻ, ô nào có data-label hiện
+ * "Nhãn ........ giá trị" trên một hàng; ô `m-hide` ẩn trên điện thoại; ô `m-full` chiếm cả hàng (không nhãn).
+ */
+/* Chiều cao thanh điều hướng dưới đáy trên điện thoại — thanh hành động `fixed` đặt ngay trên nó. */
+@media (max-width: 767px) { :root { --mnav-h: 57px; } }
+@media (max-width: 767px) {
+  table.m-cards, table.m-cards > tbody, table.m-cards > tbody > tr, table.m-cards > tbody > tr > td { display: block; width: 100%; }
+  table.m-cards > thead { display: none; }
+  table.m-cards > tbody > tr { position: relative; border-bottom: 1px solid rgb(var(--color-border)); padding: 0.75rem 1rem; }
+  table.m-cards > tbody > tr > td { padding: 0.15rem 0 !important; text-align: left !important; white-space: normal !important; border: 0 !important; }
+  table.m-cards > tbody > tr > td:empty { display: none; }
+  /* Nhãn nổi bên trái, giá trị canh phải — giữ nguyên chữ + thẻ lồng nhau (vd "Nam <b>L</b>") trên một cụm. */
+  table.m-cards > tbody > tr > td[data-label] { display: flow-root; text-align: right !important; }
+  table.m-cards > tbody > tr > td[data-label]::before { content: attr(data-label); float: left; margin-right: 0.75rem; font-size: 12px; font-weight: 400; color: rgb(var(--color-text-muted)); }
+  table.m-cards > tbody > tr > td.m-hide { display: none !important; }
+  table.m-cards > tbody > tr > td[data-label]:empty { display: none; }
+  table.m-cards > tbody > tr > td.m-full { display: block; }
+  table.m-cards > tbody > tr > td.m-full > * { text-align: left; }
+  table.m-cards { min-width: 0 !important; }
+  table.m-cards > tbody > tr > td.m-check { position: absolute; top: 0.8rem; right: 1rem; width: auto; }
+  table.m-cards > tbody > tr > td.m-check input { width: 1.15rem; height: 1.15rem; }
+  table.m-cards > tbody > tr > td.m-corner { position: absolute; top: 0.75rem; right: 1rem; width: auto; text-align: right !important; }
+}
+
+/* Hàng vuốt ngang không hiện thanh cuộn (đồng phục trên điện thoại, 05/11/2026). */
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }

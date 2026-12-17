@@ -1,0 +1,111 @@
+
+================================================================================================
+PHÂN TÍCH CHÉO — 4260 nhân viên
+================================================================================================
+
+─── THEO TIỀN TỐ MÃ NHÂN VIÊN ───
+Tiền tố                SL  ĐangLV   Email   GiớiT  ThửViệc     VP   SITE
+------------------------------------------------------------------------------------------------
+SỐ (mã cũ)           3410     93%     99%     99%      59%    717   2693
+S                     472     65%    100%     99%      21%    154    318
+EE (mã mới)           197     86%     75%     69%      80%     87    105
+MB                    100     69%    100%     99%      52%     14     86
+IC                     43     67%    100%    100%       0%     23     20
+SITEE                  22     81%     86%     54%      13%     16      6
+VSOL                    5    100%    100%      0%       0%      5      0
+DEMOEIB                 4     75%    100%      0%       0%      0      4
+CONTINGENT              3    100%     66%    100%      66%      1      2
+TEST                    3    100%    100%      0%       0%      3      0
+SC                      1    100%    100%    100%       0%      1      0
+
+─── THEO LOẠI NHÂN VIÊN ───
+Loại NV                SL  ĐangLV   Email   GiớiT  ThửViệc     VP   SITE
+------------------------------------------------------------------------------------------------
+Regular              4130     89%     98%     97%      54%    945   3180
+CTD Partner           111     88%     94%    100%      96%     70     41
+(trống)                18     33%     38%     61%       0%      6     12
+Consultant              1    100%    100%    100%     100%      0      1
+
+─── CHI TIẾT TỪNG TIỀN TỐ: loại NV & công ty ───
+
+  SỐ (mã cũ)  (3410 người)
+     Loại NV : {'Regular': 3397, '(trống)': 12, 'Consultant': 1}
+     Công ty : {'Coteccons Construction Joint Stock Company': 2920, 'Unicons Construction Investment Company Limited': 489, 'VSOL': 1}
+
+  S  (472 người)
+     Loại NV : {'Regular': 373, 'CTD Partner': 99}
+     Công ty : {'Coteccons Construction Joint Stock Company': 470, 'Unicons Construction Investment Company Limited': 2}
+
+  EE (mã mới)  (197 người)
+     Loại NV : {'Regular': 186, 'CTD Partner': 11}
+     Công ty : {'Coteccons Construction Joint Stock Company': 160, 'Unicons Construction Investment Company Limited': 33, 'Dummy Company 1': 2}
+
+  MB  (100 người)
+     Loại NV : {'Regular': 99, 'CTD Partner': 1}
+     Công ty : {'Unicons Construction Investment Company Limited': 53, 'Coteccons Construction Joint Stock Company': 47}
+
+  IC  (43 người)
+     Loại NV : {'Regular': 43}
+     Công ty : {'Coteccons Construction Joint Stock Company': 37, 'Unicons Construction Investment Company Limited': 6}
+
+  SITEE  (22 người)
+     Loại NV : {'Regular': 16, '(trống)': 6}
+     Công ty : {'Dummy Company 1': 15, 'Coteccons Construction Joint Stock Company': 5}
+
+  VSOL  (5 người)
+     Loại NV : {'Regular': 5}
+     Công ty : {'Coteccons Construction Joint Stock Company': 5}
+
+  DEMOEIB  (4 người)
+     Loại NV : {'Regular': 4}
+     Công ty : {'Coteccons Construction Joint Stock Company': 4}
+
+  CONTINGENT  (3 người)
+     Loại NV : {'Regular': 3}
+     Công ty : {'Coteccons Construction Joint Stock Company': 2, 'Dummy Company for SIT': 1}
+
+  TEST  (3 người)
+     Loại NV : {'Regular': 3}
+     Công ty : {'Coteccons Construction Joint Stock Company': 2, 'Dummy Company 1': 1}
+
+  SC  (1 người)
+     Loại NV : {'Regular': 1}
+     Công ty : {'Coteccons Construction Joint Stock Company': 1}
+
+─── LOẠI HỢP ĐỒNG → là HĐLĐ hay HĐ THỬ VIỆC? ───
+
+  EMPLOYEE_CONTRACT_TYPE-6-7   (2875 bản ghi)
+       2762×  HĐ LAO ĐỘNG
+        107×  khác
+          6×  (không số)
+     Mẫu số HĐ: 743012021/CT-HÐLÐ, 1446012022/CT-HĐLĐ, 051012022/CT-HĐLĐ, 028012023/CT-HĐLĐ, 046012023/CT-HĐLĐ, 047012023/CT-HĐLĐ
+
+  EMPLOYEE_CONTRACT_TYPE-6-8   (1181 bản ghi)
+       1157×  HĐ LAO ĐỘNG
+         23×  khác
+          1×  (không số)
+     Mẫu số HĐ: Không có số HĐ, 1178012022/CT-HÐLÐ, 0690210, 277082016/CT-HÐLÐ, 171012024/CT-HĐLĐ, 2610410
+
+  EMPLOYEE_CONTRACT_TYPE-6-10   (1112 bản ghi)
+       1047×  HĐ THỬ VIỆC
+         51×  HĐ LAO ĐỘNG
+          8×  (không số)
+          6×  khác
+     Mẫu số HĐ: 00092024/TV-HĐTV, 00232024/TV-HĐTV, 00242024/TV-HĐTV, 00252024/TV-HĐTV, 00262024/TV-HĐTV, 00272024/TV-HĐTV
+
+  (trống)   (140 bản ghi)
+        127×  khác
+         12×  (không số)
+          1×  HĐ LAO ĐỘNG
+     Mẫu số HĐ: 2026/CT0128, 0191/CT2026, 2026/CT0129, 2026/CT0127, 0188/CT2026, 0195/CT2026
+
+  EMPLOYEE_CONTRACT_TYPE-6-9   (1 bản ghi)
+          1×  khác
+     Mẫu số HĐ: 55548
+
+─── DẤU HIỆU DỮ LIỆU TEST TRONG TENANT ───
+      23×  chứa 'SIT'
+      19×  chứa 'DUMMY'
+       6×  chứa 'VSOL'
+       4×  chứa 'DEMO'
+       3×  chứa 'TEST'

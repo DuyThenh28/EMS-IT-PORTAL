@@ -1,0 +1,2 @@
+-- No-op migration.
+-- The org-tree indexes are created by 20260710006000_admin_department_query_indexes.

@@ -1,0 +1,170 @@
+### ==============================================================================
+### EMS - BUSINESS TRIP MODULE END-TO-END REST CLIENT TEST SUITE
+### ==============================================================================
+### Hướng dẫn sử dụng:
+### 1. Cài extension "REST Client" (mã: humao.rest-client) trên VS Code / Antigravity IDE.
+### 2. Chạy Docker Compose ở local (Port 3001 đã được mở trực tiếp vào container API).
+### 3. Click nút "Send Request" xuất hiện ngay phía trên mỗi request bên dưới.
+### ==============================================================================
+
+@baseUrl = http://localhost:3001
+@secret = GnWvIHanaHiH0ad2DeIUQFP8UvDY3qUI69q5AZhOMCI=
+
+# Thông tin xác thực Mock User (đã tồn tại trong database local)
+@adminUserId = cmv7rr6yv0001sr2xcysvz621
+@adminEmail = thanhdnd@coteccons.vn
+@adminName = Doan Nhat Thanh (QA Lead)
+@adminRole = ADMIN
+
+@deptId = dept-it-001
+
+### ------------------------------------------------------------------------------
+### 0. Healthcheck API
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### ------------------------------------------------------------------------------
+### 1. TẠO MỚI PHIẾU CÔNG TÁC (Create Business Trip - Full Parent + Children)
+### ------------------------------------------------------------------------------
+# @name createTrip
+POST {{baseUrl}}/api/business-trips
+Content-Type: application/json
+x-internal-secret: {{secret}}
+x-user-id: {{adminUserId}}
+x-user-role: {{adminRole}}
+x-user-email: {{adminEmail}}
+x-user-name: {{adminName}}
+x-user-dept: {{deptId}}
+
+{
+  "title": "Công tác khảo sát & triển khai hệ thống IT tại Văn phòng Hà Nội",
+  "purpose": "Triển khai hạ tầng mạng và kiểm tra an ninh thông tin chi nhánh phía Bắc",
+  "departmentId": "{{deptId}}",
+  "costCenterCode": "CC-IT-2026",
+  "departureRegion": "SOUTHERN",
+  "administrativeRegion": "NORTH",
+  "isDraft": false,
+  "estimatePlaneCost": 5500000,
+  "estimateHotelCost": 3200000,
+  "estimateOtherCost": 1000000,
+  "hasCarBooking": true,
+  "carBookingNote": "Đón tại Sân bay Nội Bài về Khách sạn",
+  "note": "Đề xuất cấp duyệt ưu tiên để kịp tiến độ",
+  "participants": [
+    {
+      "userId": "{{adminUserId}}",
+      "employeeCode": "EMP-001",
+      "fullName": "Đoàn Nhật Thành",
+      "businessEmail": "thanhdnd@coteccons.vn",
+      "phoneNumber": "0901234567",
+      "jobTitle": "Chuyên viên Cao cấp IT",
+      "departmentName": "Khối Công nghệ Thông tin",
+      "employeeRank": "Senior Engineer",
+      "costCenterCode": "CC-IT-2026",
+      "haveVisa": false,
+      "lineManagerEmail": "thanhdnd@coteccons.vn",
+      "deptHeadEmail": "thanhdnd@coteccons.vn"
+    }
+  ],
+  "itineraries": [
+    {
+      "transport": "FLIGHTS",
+      "ticketClass": "ECONOMY",
+      "fromLocation": "SGN (TP. Hồ Chí Minh)",
+      "toLocation": "HAN (Hà Nội)",
+      "departureTime": "2026-11-10T08:00:00.000Z",
+      "isReturnTrip": false,
+      "passengerEmails": ["thanhdnd@coteccons.vn"],
+      "note": "Chuyến bay sáng sớm"
+    },
+    {
+      "transport": "FLIGHTS",
+      "ticketClass": "ECONOMY",
+      "fromLocation": "HAN (Hà Nội)",
+      "toLocation": "SGN (TP. Hồ Chí Minh)",
+      "departureTime": "2026-11-13T18:00:00.000Z",
+      "isReturnTrip": true,
+      "passengerEmails": ["thanhdnd@coteccons.vn"],
+      "note": "Chuyến về chiều tối"
+    }
+  ],
+  "stays": [
+    {
+      "stayType": "HOTEL",
+      "location": "Quận Cầu Giấy, Hà Nội",
+      "checkInDate": "2026-11-10T14:00:00.000Z",
+      "checkOutDate": "2026-11-13T12:00:00.000Z",
+      "totalNights": 3,
+      "passengerEmails": ["thanhdnd@coteccons.vn"],
+      "hotelName": "Khách sạn Novotel Thái Hà",
+      "roomStandard": "Deluxe Single",
+      "budgetPerNight": 1050000,
+      "note": "Gần văn phòng chi nhánh"
+    }
+  ],
+  "carRequests": [
+    {
+      "pickupPoint": "Sân bay Nội Bài",
+      "dropoffPoint": "Khách sạn Novotel Thái Hà",
+      "startTime": "2026-11-10T10:30:00.000Z",
+      "endTime": "2026-11-10T12:00:00.000Z",
+      "numberOfPassengers": 1,
+      "isRoundTrip": false,
+      "isOvernight": false
+    }
+  ]
+}
+
+### Lưu Trip ID từ response tạo phiếu ở trên:
+@tripId = {{createTrip.response.body.data.id}}
+
+### ------------------------------------------------------------------------------
+### 2. XEM CHI TIẾT PHIẾU VỪA TẠO
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/api/business-trips/{{tripId}}
+x-internal-secret: {{secret}}
+x-user-id: {{adminUserId}}
+x-user-role: {{adminRole}}
+x-user-email: {{adminEmail}}
+x-user-name: {{adminName}}
+
+### ------------------------------------------------------------------------------
+### 3. GỌI API APPROVE PHIẾU CÔNG TÁC (Duyệt Cấp 1)
+### ------------------------------------------------------------------------------
+POST {{baseUrl}}/api/business-trips/{{tripId}}/approve
+Content-Type: application/json
+x-internal-secret: {{secret}}
+x-user-id: {{adminUserId}}
+x-user-role: {{adminRole}}
+x-user-email: {{adminEmail}}
+x-user-name: {{adminName}}
+
+{
+  "comment": "Đồng ý phê duyệt chuyến đi. Chúc chuyến công tác thành công tốt đẹp."
+}
+
+### ------------------------------------------------------------------------------
+### 4. GỌI API HỦY PHIẾU CÔNG TÁC (Cancel Business Trip)
+### ------------------------------------------------------------------------------
+POST {{baseUrl}}/api/business-trips/{{tripId}}/cancel
+Content-Type: application/json
+x-internal-secret: {{secret}}
+x-user-id: {{adminUserId}}
+x-user-role: {{adminRole}}
+x-user-email: {{adminEmail}}
+x-user-name: {{adminName}}
+
+{
+  "reason": "Hoãn chuyến công tác do lịch họp đột xuất với Ban Điều Hành"
+}
+
+### ------------------------------------------------------------------------------
+### 5. KIỂM TRA LẠI CHI TIẾT SAU KHI HỦY (Xác nhận status = CANCELLED)
+### ------------------------------------------------------------------------------
+GET {{baseUrl}}/api/business-trips/{{tripId}}
+x-internal-secret: {{secret}}
+x-user-id: {{adminUserId}}
+x-user-role: {{adminRole}}
+x-user-email: {{adminEmail}}
+x-user-name: {{adminName}}

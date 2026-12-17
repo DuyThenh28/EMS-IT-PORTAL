@@ -1,0 +1,225 @@
+
+==============================================================================
+DANH MỤC WORKDAY — mẫu 4260 nhân viên
+==============================================================================
+
+─── ĐỊNH DẠNG MÃ NHÂN VIÊN (vấn đề mã cũ / mã mới) ───
+    3410×  chỉ số (mã cũ?)
+     197×  EE + số (mã mới)
+      73×  khác: S019...
+      68×  khác: S018...
+      61×  khác: MB03...
+      55×  khác: S017...
+      44×  khác: S016...
+      43×  khác: IC00...
+      40×  khác: S015...
+      31×  khác: S000...
+      22×  khác: SITE...
+      19×  khác: MB01...
+      18×  khác: S013...
+      18×  khác: S014...
+      17×  khác: MB02...
+      17×  khác: S011...
+      14×  khác: S009...
+      13×  khác: S001...
+      13×  khác: S020...
+      12×  khác: S002...
+      12×  khác: S008...
+      11×  khác: S010...
+       9×  khác: S012...
+       7×  khác: S007...
+       5×  khác: S005...
+       5×  khác: S006...
+       5×  khác: VSOL...
+       4×  khác: S003...
+       4×  khác: DEMO...
+       3×  khác: MB00...
+       3×  khác: S004...
+       3×  khác: CONT...
+       3×  khác: Test...
+       1×  khác: SC00...
+
+─── ĐỊA ĐIỂM: mã / tên / loại ───
+  (tổng 188 địa điểm khác nhau)
+    315×  000070             [Corporate_Office      ] Southern Headquarters - Ho Chi Minh City
+    281×  SO                 [Corporate_Office      ] Southern Region - Ho Chi Minh City
+    253×  CTD_HQ             [Corporate_Office      ] Coteccons - Headquarters - Ho Chi Minh City
+    167×  000138             [Project_Site_(Active) ] Sun Ha Nam - Ninh Binh Province
+    133×  000157             [Project_Site_(Active) ] Gia Binh Airport - Bac Ninh Province
+    130×  000158             [Project_Site_(Active) ] Global City - Ho Chi Minh City
+    119×  000125             [Project_Site_(Active) ] Ba Na Hills - Da Nang City
+    117×  000176             [Project_Site_(Active) ] Red Soil Area - An Giang Province
+    104×  000180             [Project_Site_(Active) ] Phu Quoc Airport - An Giang Province
+     93×  UNI_APEC_CASINO_S4 [Project_Site_(Active) ] Unicons - Apex Casino S4 - An Giang Province
+     82×  000202             [Corporate_Office      ] Ho Chi Minh Headquarters - Ho Chi Minh City
+     73×  000184             [Project_Site_(Active) ] Vinhomes Thanh Hoa - Thanh Hoa Province
+     65×  000146             [Project_Site_(Active) ] Cat Ba Central Bay - Hai Phong City
+     64×  000170             [Project_Site_(Active) ] The Lake Side - Hanoi City
+     61×  000116             [Project_Site_(Active) ] Ecopark Vinh - Nghe An Province
+     54×  000209             [Project_Site_(Active) ] Pvf Hung Yen Stadium - Hung Yen Province
+     53×  000168             [Project_Site_(Active) ] Long Thanh Airport - Dong Nai Province
+     50×  000177             [Project_Site_(Active) ] Taiwan Project
+     50×  000169             [Project_Site_(Active) ] West Lake Guest House - Hanoi City
+     49×  000121             [Project_Site_(Active) ] Mik Tay Mo - Hanoi City
+     49×  000201             [Project_Site_(Active) ] Masterise Dai An - Hung Yen Province
+     47×  000173             [Project_Site_(Active) ] Music Island - Hanoi City
+     45×  000151             [Project_Site_(Active) ] Sycamore - Ho Chi Minh City
+     45×  UNI_CHAMPARAMA_RESORT_SPA [Project_Site_(Active) ] Unicons - Champarama Resort & Spa - Khanh Hoa Province
+     45×  UNI_F2_CONDOMINIUM [Project_Site_(Active) ] Unicons - F2 Apartment Building - Ho Chi Minh City
+     42×  000178             [Project_Site_(Active) ] Hoa Phu Social Housing - Ho Chi Minh City
+     41×  UNI_EMERALD_68     [Project_Site_(Active) ] Unicons - Emerald 68
+     39×  000204             [Project_Site_(Active) ] Jade Square - Hanoi City
+     36×  000172             [Project_Site_(Active) ] Vietnam National University Ho Chi Minh City - Ho Chi Minh City
+     35×  000174             [Project_Site_(Active) ] Greencans - Long An Province
+     33×  CT258              [Project_Site_(Active) ] Nguyen Kim - Da Nang City
+     31×  000189             [Project_Site_(Active) ] Vinhomes Ocean Park Gia Lam - Hanoi City
+     29×  000197             [Project_Site_(Active) ] Vinfast Vung Ang - Ha Tinh Province
+     29×  UNI_VINHOMES_STAR_CITY_THANH_HOA [Project_Site_(Active) ] Unicons - Vinhomes Star City Thanh Hoa - Thanh Hoa Province
+     27×  000129             [Project_Site_(Active) ] Ecopark Vinh High-Rise Buildings - Nghe An Province
+     27×  000190             [Project_Site_(Active) ] Vinschool Co Loa - Hanoi City
+     27×  000167             [Project_Site_(Active) ] Ecopark Long An - Tay Ninh Province
+     27×  UNI_EVERLAND_VAN_ON [Project_Site_(Active) ] Unicorns - Everland Van Don - Quang Ninh Province
+     26×  000069             [Project_Site_(Warranty)] Hanoi City
+     25×  000149             [Project_Site_(Active) ] Olalaro - Da Nang City
+     25×  UNI_LANG_TAY_HON_THOM_MEP [Project_Site_(Active) ] Unicorns - Lang Tay - Hon Thom Mep
+     24×  000211             [Project_Site_(Active) ] Cao Xa La - Hanoi City
+     24×  CT169              [Project_Site_(Active) ] Ixora Ho Tram - Package 2A Mechanical & Electrical_Ct169 - Ho Chi Minh City
+     24×  CT412              [Project_Site_(Active) ] Bw Supply Chain City Industrial Park Project - Ho Chi Minh City
+     24×  000141             [Project_Site_(Active) ] Golden Crown Hai Phong - Hai Phong City
+     23×  000187             [Project_Site_(Active) ] Mik Co Loa_Hh3 - Hanoi City
+     22×  CT156              [Project_Site_(Active) ] Metropole 1-14 - CT156 - Ho Chi Minh City
+     22×  000106             [Project_Site_(Warranty)] Nam O Eco-Tourism Area - Da Nang City
+     22×  UNI_KHU_NHA_O_TAM_LUC_EATON_PARK_2 [Project_Site_(Active) ] Unicons - Heart Of The Home, Eaton Park 2
+     22×  UNI_CELADON_CAMPUS [Project_Site_(Active) ] Unicons - Asian International High School - Campus 12
+     21×  000192             [Project_Site_(Active) ] The One World - Ho Chi Minh City
+     21×  000064             [Project_Site_(Warranty)] Vinhomes Smart City - Hanoi City
+     21×  CT199              [Project_Site_(Active) ] Vinfast 3 - Hai Phong City
+     21×  000171             [Project_Site_(Active) ] Ho Nai 2 Industrial Park – Phase 1 - Dong Nai Province
+     20×  NO                 [Corporate_Office      ] Northern Region - Hanoi City
+     20×  000213             [Project_Site_(Active) ] Celesta Gold - Ho Chi Minh City
+     20×  000182             [Project_Site_(Active) ] Vinwonder My Lam Tuyen Quang - Tuyen Quang Province
+     19×  000198             [Project_Site_(Active) ] The 9 Stellars - Ho Chi Minh City
+     19×  000207             [Project_Site_(Active) ] Vinhomes Can Gio Theater - Ho Chi Minh City
+     19×  000028             [Project_Site_(Warranty)] 58 Tay Ho Street - Hanoi City
+
+─── LOẠI ĐỊA ĐIỂM ───
+    2988×  Project_Site_(Active)
+    1014×  Corporate_Office
+     246×  Project_Site_(Warranty)
+       4×  Regional_Branch
+       3×  Warehouse
+
+─── GIỚI TÍNH ───
+    3680×  Male
+     469×  Female
+     111×  (trống)
+
+─── LOẠI NHÂN VIÊN ───
+    4130×  Regular
+     111×  CTD Partner
+      18×  (trống)
+       1×  Consultant
+
+─── CẤP BẬC QUẢN LÝ ───
+    2376×  3_L3
+     586×  4_L4
+     521×  6_L6
+     250×  1_L1
+     219×  5_L5
+     200×  2_L2
+      80×  7_L7
+      18×  8_L8
+      10×  (trống)
+
+─── LOẠI THỜI GIAN LÀM ───
+    4255×  Full_time
+       5×  Part_time
+
+─── LOẠI HỢP ĐỒNG ───
+    1497×  EMPLOYEE_CONTRACT_TYPE-6-7
+     917×  EMPLOYEE_CONTRACT_TYPE-6-8
+     766×  EMPLOYEE_CONTRACT_TYPE-6-10
+     105×  (trống)
+
+─── TRẠNG THÁI HỢP ĐỒNG ───
+    2128×  Open
+    1138×  Closed
+      19×  Suspend
+
+─── CÔNG TY ───
+    3653×  Coteccons Construction Joint Stock Company
+     583×  Unicons Construction Investment Company Limited
+      18×  Dummy Company 1
+       1×  VSOL
+       1×  Dummy Company for SIT
+
+─── TỔ CHỨC — Cost_Center (20 giá trị phổ biến nhất) ───
+     138×  Security Committee
+     130×  Suncasino Ba Na Hills Hotel Complex
+     113×  Red Soil Beach Urban Area (Apec Phu Quoc) S4
+     107×  Phu Quoc International Airport
+      88×  Cat Ba Central Bay Tourist Area
+      82×  Human Resource Management
+      73×  VINHOMES STARCITY
+      71×  Gia Binh - Kinh Bac Airport
+      64×  EATONPARK2
+      64×  THE LAKE SIDE
+      64×  Masterise Dai An
+      63×  Gia Binh Airport - Mrh
+      60×  Red Soil Urban Area (Apec P.Quoc) S2-3
+      59×  VEGACITY
+      59×  Sunhanam2 Urban Development And Innovation
+      55×  Pvf Hung Yen Stadium
+      55×  F2 CONDOMINIUM
+      55×  Dummy Cost Center 1
+      50×  Board Of Directors Of The Construction Division
+      50×  Red Soil Area (Apec P.Quoc) S5-6-7-12
+
+─── TỔ CHỨC — ORGANIZATION_TYPE-6-56 (20 giá trị phổ biến nhất) ───
+       3×  Blue Worker With Email
+       1×  Blue Worker Without Email
+
+─── TỔ CHỨC — Supervisory (20 giá trị phổ biến nhất) ───
+     138×  BO_HSE_SECURITY
+     108×  BU2_SAN BAY PHU QUOC
+      89×  BU3_Pr_APEC-CASINO
+      78×  BU2_BA NA HILLS_PHAN THAN
+      65×  BU2_VINHOMES STAR CITY THANH HOA
+      64×  BU1 | EATON PARK | GĐ 2 | TEST
+      60×  BU6_SAN BAY QUOC TE GIA BINH_KINH BAC
+      57×  BU2_BAI DAT DO_S2-S3
+      54×  SÂN VẬN ĐỘNG PVF HƯNG YÊN
+      52×  BU6_SAN BAY QUOC TE GIA BINH_ATC
+      51×  BU2_BAI DAT DO_S5-S6-S7-S12
+      50×  BU2_NHA KHACH HO TAY
+      50×  Dummy SIT Top Sup Org
+      48×  BU2_DAO AM NHAC
+      47×  BU3_Pr_CHAMPARAMA
+      44×  BU2_MASTERISE DAI AN
+      41×  BU1_GLOBAL CITY_CT5
+      39×  THE LAKE SIDE_PHẦN THÂN
+      39×  BU3_Pr_F2-CONDOMINIUM
+      38×  BU1_GLOBAL CITY_CT7
+
+─── SỐ HỢP ĐỒNG (mẫu) ───
+       5×  538022024/CT-HĐLĐ
+       2×  511012021/CT-HÐLÐ
+       2×  530012020/CT-HÐLÐ
+       2×  00092024/TV-HĐTV
+       2×  00242024/TV-HĐTV
+       2×  00272024/TV-HĐTV
+       2×  00132024/TV-HĐTV
+       2×  00192024/TV-HĐTV
+       2×  00202024/TV-HĐTV
+       2×  00182024/TV-HĐTV
+
+─── THỬ VIỆC ───
+    2335×  → đã qua ngày kết thúc (CHÍNH THỨC)
+    1897×  KHÔNG có dữ liệu thử việc
+    1418×  Không gia hạn
+     945×  CÓ gia hạn (Extended_End_Date)
+      28×  → còn trong thử việc
+      23×  nhân viên có NHIỀU HƠN 1 đợt thử việc
+
+─── THÂM NIÊN ───
+  4260/4260 có Seniority_Date

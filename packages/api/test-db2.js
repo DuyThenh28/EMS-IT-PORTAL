@@ -1,0 +1,1 @@
+const { PrismaClient } = require('@prisma/client'); const prisma = new PrismaClient(); async function main() { const raw = await prisma.$queryRawUnsafe('SELECT id, "lookupPhrase" FROM "Request" WHERE "lookupPhrase" = $1', 'lu?i b?c nói thu'); console.log('Raw match:', raw); } main().finally(()=>prisma.$disconnect());

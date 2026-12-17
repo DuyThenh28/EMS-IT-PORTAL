@@ -1,0 +1,15 @@
+{"session": "698c1efc-3c41-4583-bb86-c9c0e0813c08", "source": "cost-sync", "in": 4, "out": 2292, "model": "claude-sonnet-5", "turns": 2, "usd": 0.03439199999999999, "calls": 2, "tool_calls": 1}
+{"session": "16eb1c7a-5b9f-480f-9a81-f95c09a65f75", "source": "cost-sync", "in": 88, "out": 49022, "model": "claude-sonnet-5", "turns": 44, "usd": 0.735594, "calls": 44, "tool_calls": 57}
+{"session": "c1a432f8-cca2-4c08-be33-771958cad4f8", "source": "cost-sync", "in": 48, "out": 13561, "model": "claude-sonnet-5", "turns": 24, "usd": 0.203559, "calls": 24, "tool_calls": 19}
+{"session": "5c2115b9-169a-48f3-8cc4-af105773839e", "source": "cost-sync", "in": 518, "out": 407299, "model": "claude-opus-5", "turns": 259, "usd": 6.111038999999999, "calls": 259, "tool_calls": 251}
+{"session": "53f1308f-60ed-447e-b499-f7fa86bff1ec", "source": "cost-sync", "in": 774, "out": 357068, "model": "claude-opus-5", "turns": 387, "usd": 5.3583419999999995, "calls": 387, "tool_calls": 399}
+{"session": "3824d47e-4df7-4202-88d2-c1a93d37b2e3", "source": "cost-sync", "in": 14, "out": 2842, "model": "claude-opus-5", "turns": 7, "usd": 0.042672, "calls": 7, "tool_calls": 8}
+{"session": "bedd5ef0-de7f-4eb2-8e4a-339b250b675c", "source": "cost-sync", "in": 2, "out": 595, "model": "claude-opus-5-5", "turns": 1, "usd": 0.008931, "calls": 1, "tool_calls": 0}
+{"session": "67e8ab6e-75b6-4963-b718-94f2757e4042", "source": "cost-sync", "in": 842, "out": 418821, "model": "claude-opus-5-5", "turns": 420, "usd": 6.284841, "calls": 420, "tool_calls": 405}
+{"session": "04831363-4822-4397-abc8-4fdec5bf5d5b", "source": "cost-sync", "in": 56, "out": 16972, "model": "claude-opus-5-5", "turns": 28, "usd": 0.25474800000000003, "calls": 28, "tool_calls": 26}
+{"session": "37201c2f-b45a-4415-8cc1-e98f9dc201e5", "source": "cost-sync", "in": 854, "out": 447153, "model": "claude-opus-5-5", "turns": 426, "usd": 6.709857, "calls": 426, "tool_calls": 440}
+{"session": "93476d76-71b9-4e3c-a9e1-5388d5f7caaa", "source": "cost-sync", "in": 856, "out": 385129, "model": "claude-opus-5-5", "turns": 425, "usd": 5.779503, "calls": 425, "tool_calls": 416}
+{"session": "c0967088-168f-4fb5-9a47-6d5c526af7d3", "source": "cost-sync", "in": 884, "out": 440644, "model": "claude-opus-5-5", "turns": 435, "usd": 6.612312, "calls": 435, "tool_calls": 433}
+{"session": "04baa1a2-71a3-4e7c-b95a-beea57c957c6", "source": "cost-sync", "in": 44, "out": 9548, "model": "claude-opus-5-5", "turns": 22, "usd": 0.14335199999999998, "calls": 22, "tool_calls": 19}
+{"session": "0e70cd56-c06e-49ce-b9bb-1f70081f093b", "source": "cost-sync", "in": 866, "out": 426652, "model": "claude-opus-5-5", "turns": 432, "usd": 6.402378, "calls": 432, "tool_calls": 444}
+{"session": "d5f0f7b2-e93c-43b3-acb3-0bc0911665d9", "source": "cost-sync", "in": 870, "out": 378975, "model": "claude-opus-5-5", "turns": 433, "usd": 5.687235, "calls": 433, "tool_calls": 445}

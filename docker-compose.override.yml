@@ -1,0 +1,25 @@
+# Local dev override — exposes postgres + redis to host for running API/web outside Docker
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5435:5432"
+    networks:
+      - internal
+      - devbridge
+
+  redis:
+    ports:
+      - "127.0.0.1:6385:6379"
+    networks:
+      - internal
+      - devbridge
+
+  api:
+    environment:
+      APP_ENV: dev
+      BT_EMAIL_TEST_MODE: "true"
+      BT_EMAIL_TEST_RECIPIENT: "thanhdnd@coteccons.vn"
+
+networks:
+  devbridge:
+    driver: bridge

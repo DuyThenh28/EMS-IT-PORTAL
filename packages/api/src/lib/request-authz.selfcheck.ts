@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import { canClaimRequest, canViewRequest } from "./request-authz";
+
+const request = { requesterId: "requester", assigneeId: null, departmentId: "dept-a" };
+
+assert.equal(canViewRequest("ADMIN", "anyone", null, request), true);
+assert.equal(canViewRequest("IT", "anyone", null, request), true);
+assert.equal(canViewRequest("USER", "requester", null, request), true);
+assert.equal(canViewRequest("USER", "REQUESTER", null, request), false);
+assert.equal(canViewRequest("USER", "other", null, request), false);
+assert.equal(canViewRequest("USER", " ", null, { ...request, requesterId: " " }), false);
+assert.equal(canViewRequest("ADMIN", " ", null, request), false);
+assert.equal(canViewRequest(undefined, "requester", null, request), false);
+assert.equal(canViewRequest("USER", undefined, null, request), false);
+assert.equal(canViewRequest("USER", "requester", null, { ...request, requesterId: undefined }), false);
+assert.equal(canViewRequest("AGENT", "agent", "dept-a", request), true);
+assert.equal(canViewRequest("AGENT", "agent", "DEPT-A", request), false);
+assert.equal(canViewRequest("AGENT", " agent ", " dept-a ", request), true);
+assert.equal(canViewRequest(" it ", "agent", "dept-a", request), true);
+assert.equal(canViewRequest("AGENT", "other-agent", "dept-a", { ...request, assigneeId: "agent" }), true);
+assert.equal(canViewRequest("IT", "it-user", "dept-b", { ...request, assigneeId: "agent" }), true);
+assert.equal(canViewRequest("AGENT", "other-agent", "dept-b", { ...request, assigneeId: "agent" }), false);
+assert.equal(canViewRequest("AGENT", "agent", null, request), false);
+assert.equal(canViewRequest("AGENT", "agent", "", { ...request, departmentId: "" }), false);
+assert.equal(canViewRequest("AGENT", "agent", "dept-a", { ...request, assigneeId: "" }), true);
+assert.equal(canViewRequest("AGENT", "assignee", null, { ...request, assigneeId: "assignee" }), true);
+assert.equal(canClaimRequest("AGENT", "dept-a", request), true);
+assert.equal(canClaimRequest("IT", null, request), true);
+assert.equal(canClaimRequest("AGENT", " dept-a ", request), true);
+assert.equal(canClaimRequest("AGENT", null, request), false);
+assert.equal(canClaimRequest("AGENT", "", { ...request, departmentId: "" }), false);
+assert.equal(canClaimRequest("AGENT", "dept-a", { ...request, assigneeId: "" }), true);
+assert.equal(canClaimRequest(undefined, "dept-a", request), false);
+assert.equal(canClaimRequest("AGENT", undefined, request), false);

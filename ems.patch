@@ -1,0 +1,412 @@
+﻿diff --git a/packages/api/src/lib/report-generator.ts b/packages/api/src/lib/report-generator.ts
+index c4f27a3..b88b991 100644
+--- a/packages/api/src/lib/report-generator.ts
++++ b/packages/api/src/lib/report-generator.ts
+@@ -68,7 +68,7 @@ async function slaPerformance(filters: ReportFilters) {
+     }),
+     prisma.request.groupBy({
+       by: ["departmentId"],
+-      where: { ...where, slaBreached: true },
++      where: { ...where, OR: [{ slaBreached: true }, { status: { in: ["PENDING_APPROVAL", "OPEN", "IN_PROGRESS"] }, slaDeadline: { lte: new Date() } }] },
+       _count: { _all: true },
+     }),
+   ]);
+diff --git a/packages/api/src/routes/stats.ts b/packages/api/src/routes/stats.ts
+index 2fcc091..a2b1ca1 100644
+--- a/packages/api/src/routes/stats.ts
++++ b/packages/api/src/routes/stats.ts
+@@ -12,6 +12,17 @@ import { getDaysAgo, getThirtyDaysAgo } from "../lib/date-utils";
+ const router = Router();
+ router.use(requireAuth);
+ 
++// ponytail: covers worker-missed breaches. Upgrade to DB cron/trigger if volume grows.
++const SLA_ACTIVE_STATUSES = ["PENDING_APPROVAL", "OPEN", "IN_PROGRESS"];
++function slaBreachedOrCondition(): Prisma.RequestWhereInput {
++  return {
++    OR: [
++      { slaBreached: true },
++      { status: { in: SLA_ACTIVE_STATUSES }, slaDeadline: { lte: new Date() } },
++    ],
++  };
++}
++
+ const drilldownSchema = z.object({
+   bucket: z.enum(["active", "open", "inProgress", "onHold", "resolved", "slaBreached", "unassigned", "breachingSoon", "stalled", "pendingApproval"]),
+   limit: z.coerce.number().int().min(3).max(20).default(8),
+@@ -62,7 +73,7 @@ export function drilldownQuery(
+           ...scopeWhere,
+           createdAt: { gte: ts.thirtyDaysAgo },
+           status: { not: "CANCELLED" },
+-          slaBreached: true,
++          ...slaBreachedOrCondition(),
+         },
+         orderBy: [{ slaDeadline: "asc" }, { updatedAt: "desc" }],
+       };
+@@ -201,7 +212,7 @@ router.get("/", async (req: AuthRequest, res) => {
+           ...scopeWhere,
+           createdAt: { gte: thirtyDaysAgo },
+           status: { not: "CANCELLED" },
+-          slaBreached: true,
++          ...slaBreachedOrCondition(),
+         },
+       }),
+       prisma.request.count({ where: { ...scopeWhere, status: { not: "CANCELLED" }, slaDeadline: { not: null }, createdAt: { gte: thirtyDaysAgo } } }),
+@@ -381,8 +392,8 @@ router.get("/", async (req: AuthRequest, res) => {
+             const holdMs = r.slaAccumulatedHoldMs ?? 0;
+             return s + Math.max(0, elapsed - holdMs);
+           }, 0);
+-          // Count SLA breaches accurately (db flag is the ONLY source of truth because it handles pauses)
+-          const breached = uniqueRequests.filter((r) => r.slaBreached).length;
++          // Count SLA breaches: db flag OR active request with passed deadline
++          const breached = uniqueRequests.filter((r) => r.slaBreached || (SLA_ACTIVE_STATUSES.includes(r.status) && r.slaDeadline && r.slaDeadline <= new Date())).length;
+           const total = resolved.length + inProgress.length;
+           return {
+             id: a.id,
+@@ -428,7 +439,7 @@ router.get("/", async (req: AuthRequest, res) => {
+             const elapsed = (r.completedAt?.getTime() ?? 0) - r.createdAt.getTime();
+             return s + Math.max(0, elapsed - (r.slaAccumulatedHoldMs ?? 0));
+           }, 0);
+-          const breached = rList.filter(r => r.slaBreached).length;
++          const breached = rList.filter(r => r.slaBreached || (SLA_ACTIVE_STATUSES.includes(r.status) && r.slaDeadline && r.slaDeadline <= new Date())).length;
+           const total = resolved.length + inProgress.length;
+           return {
+             department: name,
+diff --git a/packages/api/src/services/departments.service.ts b/packages/api/src/services/departments.service.ts
+index 88c1d84..6e7a03a 100644
+--- a/packages/api/src/services/departments.service.ts
++++ b/packages/api/src/services/departments.service.ts
+@@ -448,7 +448,7 @@ export async function getDepartmentStats(deptId: string, actor?: { role: string;
+       COUNT(*) FILTER (WHERE "status" = 'OPEN') AS "open",
+       COUNT(*) FILTER (WHERE "status" = 'IN_PROGRESS') AS "inProgress",
+       COUNT(*) FILTER (WHERE "status" = 'RESOLVED') AS "resolved",
+-      COUNT(*) FILTER (WHERE "slaBreached" = true AND "status" != 'CANCELLED') AS "slaBreached",
++      COUNT(*) FILTER (WHERE ("slaBreached" = true OR ("status" IN ('PENDING_APPROVAL','OPEN','IN_PROGRESS') AND "slaDeadline" <= NOW())) AND "status" != 'CANCELLED') AS "slaBreached",
+       COUNT(*) FILTER (WHERE "status" = 'RESOLVED' AND "completedAt" IS NOT NULL AND "completedAt" >= ${thirtyDaysAgo}) AS "resolvedLast30d",
+       COALESCE(ROUND(
+         SUM(
+diff --git a/packages/api/src/services/requests.service.ts b/packages/api/src/services/requests.service.ts
+index 1a1af78..64b33fc 100644
+--- a/packages/api/src/services/requests.service.ts
++++ b/packages/api/src/services/requests.service.ts
+@@ -530,7 +530,13 @@ export async function listRequests(opts: {
+       steps: { none: { assigneeId: { not: null } } },
+     });
+   }
+-  if (opts.slaBreached === "1") andClauses.push({ slaBreached: true, status: { not: "CANCELLED" } });
++  if (opts.slaBreached === "1") andClauses.push({
++    status: { not: "CANCELLED" },
++    OR: [
++      { slaBreached: true },
++      { status: { in: ["PENDING_APPROVAL", "OPEN", "IN_PROGRESS"] }, slaDeadline: { lte: new Date() } },
++    ],
++  });
+ 
+   const where = andClauses.length > 1
+     ? { AND: andClauses }
+@@ -553,7 +559,7 @@ export async function listRequests(opts: {
+     prisma.request.count({ where: baseCountWhere }),
+     prisma.request.count({ where: { AND: [...baseAndClauses, { OR: [{ assigneeId: opts.userId }, { steps: { some: { assigneeId: opts.userId } } }] }] } }),
+     prisma.request.count({ where: { AND: [...baseAndClauses, { assigneeId: null, status: { not: "CANCELLED" }, steps: { none: { assigneeId: { not: null } } } }] } }),
+-    prisma.request.count({ where: { AND: [...baseAndClauses, { slaBreached: true, status: { not: "CANCELLED" } }] } }),
++    prisma.request.count({ where: { AND: [...baseAndClauses, { status: { not: "CANCELLED" }, OR: [{ slaBreached: true }, { status: { in: ["PENDING_APPROVAL", "OPEN", "IN_PROGRESS"] }, slaDeadline: { lte: new Date() } }] }] } }),
+   ]);
+ 
+   return { data, total, page, limit, totalPages: Math.ceil(total / limit), counts: { all: countAll, mine: countMine, unassigned: countUnassigned, sla: countSla } };
+diff --git a/packages/api/src/workers/sla.worker.ts b/packages/api/src/workers/sla.worker.ts
+index 89e996c..65ec6d9 100644
+--- a/packages/api/src/workers/sla.worker.ts
++++ b/packages/api/src/workers/sla.worker.ts
+@@ -21,6 +21,10 @@ export function startSlaWorker() {
+   const worker = new Worker(
+     "sla",
+     async (job) => {
++      if (job.name === "sla_sweep") {
++        await sweepMissedBreaches();
++        return;
++      }
+       if (!KNOWN_JOBS.has(job.name)) throw new Error(`[SLA] Unknown job name: ${job.name}`);
+       const requestId = job.data?.requestId;
+       if (!requestId || typeof requestId !== "string") {
+@@ -44,15 +48,36 @@ export function startSlaWorker() {
+     logger.error({ jobId: job?.id, name: job?.name, err: err.message }, "[SLA] Job failed")
+   );
+ 
++  // Startup sweep + recurring every 15 min to catch missed breaches
++  sweepMissedBreaches().catch(e => logger.error({ err: e }, "[SLA] startup sweep failed"));
++  slaQueue.add("sla_sweep", {}, { repeat: { every: 15 * 60 * 1000 }, jobId: "sla-sweep-recurring" })
++    .catch(e => logger.error({ err: e }, "[SLA] failed to schedule recurring sweep"));
++
+   logger.info("[SLA] Worker started");
+   return worker;
+ }
+ 
++/** Bulk-fix requests where deadline passed but worker job was lost (e.g. Redis restart). */
++async function sweepMissedBreaches() {
++  const now = new Date();
++  const result = await prisma.request.updateMany({
++    where: {
++      status: { in: ACTIVE_SLA_STATUSES },
++      slaBreached: false,
++      slaDeadline: { lte: now },
++    },
++    data: { slaBreached: true },
++  });
++  if (result.count > 0) {
++    logger.info({ fixed: result.count }, "[SLA] sweep fixed missed breaches");
++  }
++}
++
+ async function handleSlaCheck(requestId: string) {
+   const request = await prisma.request.findUnique({
+-    where:   { id: requestId },
++    where: { id: requestId },
+     include: {
+-      assignee:   { select: { email: true, notifPref: true, name: true } },
++      assignee: { select: { email: true, notifPref: true, name: true } },
+       department: { select: { id: true, displayName: true } },
+     },
+   });
+@@ -65,14 +90,14 @@ async function handleSlaCheck(requestId: string) {
+     const now = new Date();
+     const count = await tx.request.updateMany({
+       where: { id: requestId, status: { in: ACTIVE_SLA_STATUSES }, slaBreached: false, slaDeadline: { lte: now } },
+-      data:  { slaBreached: true },
++      data: { slaBreached: true },
+     });
+     if (count.count === 0) return false; // already breached
+     await logAudit(tx, {
+       requestId,
+-      actorId:  null,
+-      action:   "SLA_BREACHED",
+-      toValue:  new Date().toISOString(),
++      actorId: null,
++      action: "SLA_BREACHED",
++      toValue: new Date().toISOString(),
+     });
+     return true;
+   });
+@@ -80,9 +105,9 @@ async function handleSlaCheck(requestId: string) {
+   if (!breachResult) return; // deadline not yet reached or already processed in a prior run
+ 
+   const breached = await prisma.request.findUnique({
+-    where:   { id: requestId },
++    where: { id: requestId },
+     include: {
+-      assignee:   { select: { email: true, notifPref: true, name: true } },
++      assignee: { select: { email: true, notifPref: true, name: true } },
+       department: { select: { id: true, displayName: true } },
+     },
+   });
+@@ -110,7 +135,7 @@ async function handleSlaCheck(requestId: string) {
+   if (notifyTargets.length > 0) {
+     notifyAll(notifyTargets, "sla_breach", {
+       requestId,
+-      requestTitle:   breached.title,
++      requestTitle: breached.title,
+       departmentName: breached.department?.displayName ?? "",
+     }).catch((err) => logger.error({ err }, "[SLA] notify breach error"));
+   }
+@@ -118,9 +143,9 @@ async function handleSlaCheck(requestId: string) {
+ 
+ async function handleSlaRespondCheck(requestId: string) {
+   const request = await prisma.request.findUnique({
+-    where:   { id: requestId },
++    where: { id: requestId },
+     include: {
+-      assignee:   { select: { email: true, notifPref: true, name: true } },
++      assignee: { select: { email: true, notifPref: true, name: true } },
+       department: { select: { id: true, displayName: true } },
+     },
+   });
+@@ -133,13 +158,13 @@ async function handleSlaRespondCheck(requestId: string) {
+     const now = new Date();
+     const count = await tx.request.updateMany({
+       where: { id: requestId, status: { in: ACTIVE_SLA_STATUSES }, slaRespondBreached: false, slaRespondDeadline: { lte: now } },
+-      data:  { slaRespondBreached: true },
++      data: { slaRespondBreached: true },
+     });
+     if (count.count === 0) return false;
+     await logAudit(tx, {
+       requestId,
+       actorId: null,
+-      action:  "SLA_RESPOND_BREACHED",
++      action: "SLA_RESPOND_BREACHED",
+       toValue: new Date().toISOString(),
+     });
+     return true;
+@@ -148,9 +173,9 @@ async function handleSlaRespondCheck(requestId: string) {
+   if (!breachResult) return;
+ 
+   const breached = await prisma.request.findUnique({
+-    where:   { id: requestId },
++    where: { id: requestId },
+     include: {
+-      assignee:   { select: { email: true, notifPref: true, name: true } },
++      assignee: { select: { email: true, notifPref: true, name: true } },
+       department: { select: { id: true, displayName: true } },
+     },
+   });
+@@ -160,7 +185,7 @@ async function handleSlaRespondCheck(requestId: string) {
+   if (breached.assignee) notifyTargets.push(breached.assignee);
+   if (breached.departmentId) {
+     const deptAdmins = await prisma.user.findMany({
+-      where:  { role: "DEPT_ADMIN", departmentId: breached.departmentId },
++      where: { role: "DEPT_ADMIN", departmentId: breached.departmentId },
+       select: { email: true, notifPref: true },
+     });
+     notifyTargets.push(...deptAdmins);
+@@ -169,7 +194,7 @@ async function handleSlaRespondCheck(requestId: string) {
+   if (notifyTargets.length > 0) {
+     notifyAll(notifyTargets, "sla_respond_breach", {
+       requestId,
+-      requestTitle:   breached.title,
++      requestTitle: breached.title,
+       departmentName: breached.department?.displayName ?? "",
+     }).catch((err) => logger.error({ err }, "[SLA] notify respond breach error"));
+   }
+@@ -177,7 +202,7 @@ async function handleSlaRespondCheck(requestId: string) {
+ 
+ async function handleSlaEscalate(requestId: string) {
+   const request = await prisma.request.findUnique({
+-    where:   { id: requestId },
++    where: { id: requestId },
+     include: { department: { select: { id: true, displayName: true } } },
+   });
+ 
+@@ -189,21 +214,21 @@ async function handleSlaEscalate(requestId: string) {
+   const escalated = await prisma.$transaction(async (tx) => {
+     await tx.$queryRaw`SELECT id FROM "Request" WHERE id = ${requestId} FOR UPDATE`;
+     const fresh = await tx.request.findUnique({
+-      where:  { id: requestId },
++      where: { id: requestId },
+       select: { status: true },
+     });
+     if (!fresh) return false;
+     if (fresh.status === "RESOLVED" || fresh.status === "CLOSED" || fresh.status === "REJECTED" || fresh.status === "ON_HOLD") return false;
+     const existing = await tx.auditLog.findFirst({
+-      where:  { requestId, action: "SLA_ESCALATED" },
++      where: { requestId, action: "SLA_ESCALATED" },
+       select: { id: true },
+     });
+     if (existing) return false;
+     await logAudit(tx, {
+       requestId,
+-      actorId:  null,
+-      action:   "SLA_ESCALATED",
+-      toValue:  new Date().toISOString(),
++      actorId: null,
++      action: "SLA_ESCALATED",
++      toValue: new Date().toISOString(),
+     });
+     return true;
+   }).catch((err) => {
+@@ -213,7 +238,7 @@ async function handleSlaEscalate(requestId: string) {
+   if (!escalated) return;
+ 
+   const fresh = await prisma.request.findUnique({
+-    where:   { id: requestId },
++    where: { id: requestId },
+     include: { department: { select: { id: true, displayName: true } } },
+   });
+   if (!fresh) return;
+@@ -222,16 +247,16 @@ async function handleSlaEscalate(requestId: string) {
+   const escalateWhere: object[] = [{ role: "ADMIN" }];
+   if (fresh.departmentId) escalateWhere.push({ isDeptHead: true, departmentId: fresh.departmentId });
+   const escalatees = await prisma.user.findMany({
+-    where:  { OR: escalateWhere },
++    where: { OR: escalateWhere },
+     select: { email: true, notifPref: true },
+-    take:   5,
++    take: 5,
+   });
+ 
+   // Best-effort: audit is already committed; a notify failure must not cause a retry that re-escalates
+   notifyAll(escalatees, "sla_escalation", {
+     requestId,
+-    requestTitle:   fresh.title,
++    requestTitle: fresh.title,
+     departmentName: fresh.department?.displayName ?? "",
+-    priority:       fresh.priority,
++    priority: fresh.priority,
+   }).catch((err) => logger.error({ err, requestId }, "[SLA] notify escalation error"));
+ }
+diff --git a/packages/web/src/app/(portal)/dashboard/page.tsx b/packages/web/src/app/(portal)/dashboard/page.tsx
+index 7095cab..a78163a 100644
+--- a/packages/web/src/app/(portal)/dashboard/page.tsx
++++ b/packages/web/src/app/(portal)/dashboard/page.tsx
+@@ -606,7 +606,8 @@ export default function DashboardPage() {
+ 
+   const agentKpiRows = (Array.isArray(data?.agentKpi)
+     ? data!.agentKpi
+-    : []).filter((agent) => (agent.totalResolved + agent.inProgress) > 0);
++    : []).filter((agent) => (agent.totalResolved + agent.inProgress) > 0)
++    .sort((a, b) => b.totalResolved - a.totalResolved);
+ 
+   const urgentItems = isValidData && data.urgentItems && typeof data.urgentItems === "object"
+     ? {
+diff --git a/packages/web/src/components/requests/RequestDetail.tsx b/packages/web/src/components/requests/RequestDetail.tsx
+index 9eb68aa..ea53713 100644
+--- a/packages/web/src/components/requests/RequestDetail.tsx
++++ b/packages/web/src/components/requests/RequestDetail.tsx
+@@ -223,7 +223,7 @@ export function RequestDetail({ request, onUpdate }: RequestDetailProps) {
+   const [steps, setSteps] = useState<RequestStep[]>([]);
+   const [stepsLoading, setStepsLoading] = useState(false);
+   const [addStepOpen, setAddStepOpen] = useState(false);
+-  const [addStepForm, setAddStepForm] = useState<{ title: string; assigneeIds: string[]; note: string }>({ title: "", assigneeIds: [], note: "" });
++  const [addStepForm, setAddStepForm] = useState<{ title: string; assigneeIds: string[]; note: string; isApproval: boolean }>({ title: "", assigneeIds: [], note: "", isApproval: false });
+   const [addStepLoading, setAddStepLoading] = useState(false);
+   const [advanceOpen, setAdvanceOpen] = useState<string | null>(null); // stepId
+   const [advanceForm, setAdvanceForm] = useState<{ note: string; newTitle: string; newAssigneeIds: string[]; approverId?: string }>({ note: "", newTitle: "", newAssigneeIds: [] });
+@@ -573,10 +573,29 @@ export function RequestDetail({ request, onUpdate }: RequestDetailProps) {
+       });
+       const body = res.headers.get("content-type")?.includes("application/json") ? await res.json() : {};
+       if (!res.ok) throw new Error(body?.error || "Lß╗ùi khi th├¬m b╞░ß╗¢c");
+-      toast("─É├ú th├¬m b╞░ß╗¢c xß╗¡ l├╜.", "success");
+-      setAddStepForm({ title: "", assigneeIds: [], note: "" });
++
++      // Khi ─æ├ính dß║Ñu b╞░ß╗¢c ph├¬ duyß╗çt ΓÇö tß╗▒ gß╗¡i y├¬u cß║ºu duyß╗çt vß╗¢i assignee ─æß║ºu ti├¬n l├ám approver
++      if (addStepForm.isApproval && addStepForm.assigneeIds[0]) {
++        try {
++          const appRes = await fetch(`/api/requests/${request.id}/request-approval`, {
++            method: "POST",
++            headers: { "Content-Type": "application/json" },
++            body: JSON.stringify({ approverId: addStepForm.assigneeIds[0] }),
++          });
++          const appBody = appRes.headers.get("content-type")?.includes("application/json") ? await appRes.json() : {};
++          if (!appRes.ok) throw new Error(appBody?.error || "Lß╗ùi khi gß╗¡i y├¬u cß║ºu duyß╗çt");
++          toast("─É├ú th├¬m b╞░ß╗¢c v├á gß╗¡i y├¬u cß║ºu duyß╗çt.", "success");
++        } catch (appErr) {
++          toast("Th├¬m b╞░ß╗¢c th├ánh c├┤ng nh╞░ng gß╗¡i duyß╗çt thß║Ñt bß║íi: " + (appErr instanceof Error ? appErr.message : ""), "error");
++        }
++      } else {
++        toast("─É├ú th├¬m b╞░ß╗¢c xß╗¡ l├╜.", "success");
++      }
++
++      setAddStepForm({ title: "", assigneeIds: [], note: "", isApproval: false });
+       setAddStepOpen(false);
+       await fetchSteps();
++      await refreshRequests();
+     } catch (err) {
+       toast(err instanceof Error ? err.message : "Lß╗ùi khi th├¬m b╞░ß╗¢c", "error");
+     } finally {
+@@ -1368,10 +1387,19 @@ export function RequestDetail({ request, onUpdate }: RequestDetailProps) {
+               maxLength={2000}
+               className="w-full rounded-md border border-border bg-surface px-3 py-1.5 text-xs text-main outline-none resize-none focus:border-turquoise"
+             />
++            <label className="flex items-center gap-2 text-xs text-main cursor-pointer select-none">
++              <input
++                type="checkbox"
++                checked={addStepForm.isApproval}
++                onChange={e => setAddStepForm(f => ({ ...f, isApproval: e.target.checked }))}
++                className="accent-turquoise w-3.5 h-3.5"
++              />
++              B╞░ß╗¢c ph├¬ duyß╗çt <span className="text-muted text-[10px]">(gß╗¡i y├¬u cß║ºu duyß╗çt cho ng╞░ß╗¥i ─æ╞░ß╗úc chß╗ìn)</span>
++            </label>
+             <div className="flex gap-2 justify-end">
+               <button type="button" onClick={() => setAddStepOpen(false)} className="text-xs text-muted hover:text-main">Huß╗╖</button>
+               <Button type="button" variant="primary" size="sm" onClick={handleAddStep} loading={addStepLoading} disabled={!addStepForm.title.trim() || addStepForm.assigneeIds.length === 0}>
+-                Th├¬m b╞░ß╗¢c
++                {addStepForm.isApproval ? "Th├¬m b╞░ß╗¢c & Y├¬u cß║ºu duyß╗çt" : "Th├¬m b╞░ß╗¢c"}
+               </Button>
+             </div>
+           </div>

@@ -1,0 +1,95 @@
+# Dev / handover compose — đơn giản, không cần secret file, không cần SSL
+# Dùng: docker compose -f docker-compose.dev.yml up --build
+#
+# Trước khi chạy, tạo 2 file env:
+#   cp packages/api/.env.example  packages/api/.env.dev
+#   cp .env.example               .env.dev
+# Rồi điền các giá trị bắt buộc trong 2 file đó (xem hướng dẫn SETUP.md)
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6385:6379"
+    volumes:
+      - redis-dev-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: packages/api/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - packages/api/.env.dev
+    environment:
+      REDIS_URL: "redis://redis:6379"
+      NODE_ENV: production
+      PORT: "3001"
+      ENABLE_TEST_AUTH: "true"
+      TZ: "Asia/Ho_Chi_Minh"
+      UPLOAD_DIR: "/app/uploads"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3005:3001"
+    volumes:
+      - uploads-dev-data:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3001/api/health',(r)=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+  web:
+    build:
+      context: .
+      dockerfile: packages/web/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.dev
+    environment:
+      NEXTAUTH_URL: "https://localhost:3033"
+      BACKEND_URL: "http://api:3001"
+      NODE_ENV: production
+      ENABLE_TEST_AUTH: "true"
+      TZ: "Asia/Ho_Chi_Minh"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3000',(r)=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "3033:3003"
+    volumes:
+      - ./nginx/nginx-dev.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - web
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /etc/nginx/nginx.conf"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  redis-dev-data:
+  uploads-dev-data:
+

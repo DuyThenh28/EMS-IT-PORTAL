@@ -1,0 +1,19 @@
+Screens:
+  Screen2:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - Spinner_7:
+          Control: CodeComponent
+          ComponentName: cat_PowerCAT.Spinner
+          Properties:
+            AccessibilityLabel: ="#000000"
+            BackgroundColor: ="rgba(0,0,0,0.1)"
+            Height: =768
+            Label: ="Loading..."
+            SpinnerAlignment: ='PowerCAT.Spinner.SpinnerAlignment'.Center
+            SpinnerSize: ='PowerCAT.Spinner.SpinnerSize'.Large
+            Theme: =AppThemeJson
+            Tooltip: =""
+            Width: =1366

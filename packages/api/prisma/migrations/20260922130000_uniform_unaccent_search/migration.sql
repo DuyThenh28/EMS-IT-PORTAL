@@ -1,0 +1,14 @@
+-- Tim nhan vien bang HO TEN KHONG DAU.
+--
+-- HC 22/09/2026 muon thu ky go ten de tra nhan vien. Nhung `ILIKE '%nguyen%'`
+-- KHONG khop "Nguyễn" — Postgres so sanh tung ky tu, "ễ" khac "e". Go dung dau
+-- tren ban phim khi tra ho nguoi khac la viec khong ai lam.
+--
+-- `unaccent` la contrib module co san trong image postgres:16-alpine, xu ly dung
+-- ca nguyen am co dau lan chu Đ cua tieng Viet:
+--   unaccent('Nguyễn Văn Bình') = 'Nguyen Van Binh'
+--   unaccent('Đỗ Quang Huy')    = 'Do Quang Huy'
+--
+-- Chi CAI extension o day. Cho nao dung thi viet o truy van
+-- (services/uniform-employee.service.ts, ham searchEmployees).
+CREATE EXTENSION IF NOT EXISTS unaccent;

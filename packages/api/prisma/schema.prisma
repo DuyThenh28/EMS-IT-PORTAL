@@ -1,0 +1,3264 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+// ─── Department & SLA ────────────────────────────────────────────────────────
+
+model Department {
+  id            String   @id @default(cuid())
+  slug          String   @unique // derived from AssetOrg.id or name
+  displayName   String
+  icon          String   @default("building")
+  showInPicker  Boolean  @default(true)
+  depthOverride Int? // admin override: 2 = Phòng, 3 = Bộ phận; null = auto from AssetOrg
+  assetOrgId    String?  @unique // link to AssetOrg.id — null until synced
+  parentId      String? // self-referential hierarchy, populated from AssetOrg.parentId during sync
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  parent               Department?           @relation("DeptTree", fields: [parentId], references: [id])
+  children             Department[]          @relation("DeptTree")
+  slaPolicy            SlaPolicy?
+  users                User[]
+  requests             Request[]
+  requestSteps         RequestStep[]
+  articles             KnowledgeArticle[]
+  catalogItems         ServiceCatalogItem[]
+  assets               Asset[]
+  bookings             Booking[]
+  bookingRequests      BookingRequest[]
+  // ── Business Trip relation (append-only — module Business Trip) ──
+  businessTripRequests BusinessTripRequest[] @relation("BtDepartment")
+
+  @@index([parentId])
+  @@map("departments")
+}
+
+model SlaPolicy {
+  id           String     @id @default(cuid())
+  departmentId String     @unique
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  criticalRespondH Int @default(4)
+  criticalResolveH Int @default(8)
+  highRespondH     Int @default(8)
+  highResolveH     Int @default(24)
+  mediumRespondH   Int @default(24)
+  mediumResolveH   Int @default(72)
+  lowRespondH      Int @default(72)
+  lowResolveH      Int @default(120)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("sla_policies")
+}
+
+model CompanySlaPolicy {
+  id String @id @default("company")
+
+  criticalRespondH Int @default(4)
+  criticalResolveH Int @default(8)
+  highRespondH     Int @default(8)
+  highResolveH     Int @default(24)
+  mediumRespondH   Int @default(24)
+  mediumResolveH   Int @default(72)
+  lowRespondH      Int @default(72)
+  lowResolveH      Int @default(120)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("company_sla_policies")
+}
+
+// ─── User ────────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  azureId      String?  @unique
+  email        String   @unique
+  name         String
+  role         String   @default("USER") // USER | AGENT | IT | SECURITY | DEPT_ADMIN | ADMIN
+  extraRoles   String   @default("") // comma-separated extra roles, e.g. "IT,AGENT"
+  departmentId String?
+  managerId    String?
+  isDeptHead   Boolean  @default(false)
+  notifPref    String   @default("BOTH") // EMAIL | TEAMS | BOTH
+  forceLogout  Boolean  @default(false)
+  passwordHash String? // bcrypt hash for non-SSO login; null = SSO-only
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  department Department? @relation(fields: [departmentId], references: [id])
+  manager    User?       @relation("Manager", fields: [managerId], references: [id])
+  reports    User[]      @relation("Manager")
+
+  submittedRequests Request[]         @relation("Requester")
+  assignedRequests  Request[]         @relation("Assignee")
+  comments          Comment[]
+  auditLogs         AuditLog[]
+  approvals         ApprovalRequest[] @relation("Approver")
+  watchedRequests   RequestWatcher[]
+  requestedChanges  ChangeRequest[]   @relation("ChangeRequester")
+  assignedChanges   ChangeRequest[]   @relation("ChangeAssignee")
+  cabReviews        CabReview[]
+  ownedProblems     Problem[]
+  assignedAssets    Asset[]
+  docRequestsBy     DocumentRequest[] @relation("DocRequester")
+  docApprovalsBy    DocumentRequest[] @relation("DocApprover")
+
+  createdTransfers  AssetTransfer[] @relation("TransferCreator")
+  exportedTransfers AssetTransfer[] @relation("TransferExportGuard")
+  importedTransfers AssetTransfer[] @relation("TransferImportGuard")
+
+  workflowApprovals   WorkflowApproval[]   @relation("WorkflowApprover")
+  assignedSteps       RequestStep[]        @relation("StepAssignee")
+  stepMultiAssignees  RequestStep[]        @relation("RequestStepAssignees")
+  botIdentityMappings BotIdentityMapping[]
+  botBindPendings     BotBindPending[]
+  managedLicenses     License[]            @relation("LicenseAssignee")
+  requestedLicenses   License[]            @relation("LicenseRequester")
+  approvedLicenses    License[]            @relation("LicenseApproveAdmin")
+  createdBookings     Booking[]            @relation("BookingCreator")
+  checkedInBookings   Booking[]            @relation("BookingCheckIn")
+  bookingRequests     BookingRequest[]     @relation("BookingRequester")
+
+  uniformRoles         UniformRoleAssignment[] @relation("UniformRoleUser")
+  grantedUniformRoles  UniformRoleAssignment[] @relation("UniformRoleGrantedBy")
+  uniformScopes        UniformSecretaryScope[] @relation("UniformScopeUser")
+  grantedUniformScopes UniformSecretaryScope[] @relation("UniformScopeGrantedBy")
+
+  // ── Business Trip relations (append-only — module Business Trip) ──
+  btRequestsAsRequester    BusinessTripRequest[]       @relation("BtRequester")
+  btRequestsAsCreator      BusinessTripRequest[]       @relation("BtCreator")
+  btApprovalLogs           BusinessTripApprovalLog[]   @relation("BtLogActor")
+  btChangeRequests         BusinessTripChangeRequest[] @relation("BtChangeRequester")
+  btParticipants           BusinessTripParticipant[]   @relation("BtParticipantUser")
+  btExpenseClaimsSubmitted BusinessTripExpenseClaim[]  @relation("BtExpenseSubmittedBy")
+  btExpenseClaimsReviewed  BusinessTripExpenseClaim[]  @relation("BtExpenseReviewedBy")
+  // Quyền Business Trip cấp theo bảng (Đợt 2 — chỉ là back-relation Prisma, KHÔNG sinh cột SQL trên User)
+  btPermissions            UserPermission[]            @relation("UserPermissionUser")
+
+  // ── Stationery relations (Văn phòng phẩm) ──
+  stationeryRequests  StationeryRequest[]  @relation("StationeryRequester")
+  stationeryApprovals StationeryRequest[]  @relation("StationeryApprover")
+
+  @@index([departmentId])
+  @@index([role])
+  @@index([role, departmentId])
+}
+
+// ─── Service Catalog ─────────────────────────────────────────────────────────
+
+model ServiceCatalogItem {
+  id               String     @id @default(cuid())
+  departmentId     String
+  department       Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  slug             String
+  name             String
+  description      String?
+  icon             String?
+  category         String     @default("Others")
+  defaultPriority  String     @default("MEDIUM")
+  formSchema       Json       @default("[]") // [{key,label,type,options?,required}]
+  requiresApproval Boolean    @default(false)
+  isActive         Boolean    @default(true)
+  sortOrder        Int        @default(0)
+  serviceCatalog   String     @default("")
+  approvedBy       String     @default("")
+  serviceLine      String     @default("")
+  serviceOwner     String     @default("")
+  customer         String     @default("")
+  sla              String     @default("")
+  modified         String     @default("")
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  requests         Request[]
+  catalogSlaPolicy CatalogSlaPolicy?
+
+  @@unique([departmentId, slug])
+  @@map("service_catalog_items")
+}
+
+// ─── Request ─────────────────────────────────────────────────────────────────
+
+enum UploadFinalizationStatus {
+  PENDING
+  PROCESSING
+  COMMITTED
+}
+
+model Request {
+  id                   String    @id @default(cuid())
+  dedupeKey            String?   @unique
+  title                String
+  description          String
+  category             String
+  priority             String
+  status               String    @default("OPEN")
+  source               String?
+  requesterPhone       String?
+  publicRequesterEmail String?
+  publicRequesterName  String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  completedAt          DateTime?
+
+  // Department & catalog
+  departmentId  String?
+  department    Department?         @relation(fields: [departmentId], references: [id])
+  catalogItemId String?
+  catalogItem   ServiceCatalogItem? @relation(fields: [catalogItemId], references: [id])
+  formData      Json? // captured dynamic form fields
+
+  // Removed Room booking fields to separate BookingRequest model
+
+  // Auto-approve audit ticket
+  code           String?   @unique // REQ-YYYYMMDD-XXXX, assigned when auto-approved
+  approvedAt     DateTime? // timestamp of (auto) approval
+  systemApproved Boolean   @default(false) // true when the system auto-approved (no manual step)
+
+  // SLA
+  slaDeadline          DateTime?
+  slaBreached          Boolean   @default(false)
+  slaRespondDeadline   DateTime?
+  slaRespondBreached   Boolean   @default(false)
+  holdStartedAt        DateTime?
+  slaAccumulatedHoldMs Int       @default(0)
+
+  // Lookup phrase (4 random Vietnamese words, unique per request, for public tracking)
+  lookupPhrase      String?          @unique
+  botInboundEventId String?          @unique
+  botInboundEvent   BotInboundEvent? @relation(fields: [botInboundEventId], references: [id])
+
+  // People
+  requesterId String
+  requester   User    @relation("Requester", fields: [requesterId], references: [id])
+  assigneeId  String?
+  assignee    User?   @relation("Assignee", fields: [assigneeId], references: [id])
+
+  attachments        RequestAttachment[]
+  comments           Comment[]
+  auditLogs          AuditLog[]
+  approvals          ApprovalRequest[]
+  watchers           RequestWatcher[]
+  csat               CsatResponse?
+  linkedProblems     ProblemIncident[]
+  linkedChanges      ChangeLinkedRequest[]
+  linkedAssets       AssetRequest[]
+  documentRequests   DocumentRequest[]
+  uploadFinalization UploadFinalization?
+  steps              RequestStep[]
+  botSideEffects     BotSideEffect[]
+  uniformRequest     UniformRequest?
+  uniformExtraIssue  UniformExtraIssue?
+
+  @@index([status])
+  @@index([departmentId])
+  @@index([assigneeId])
+  @@index([requesterId])
+  @@index([source, publicRequesterEmail], map: "Request_source_publicRequesterEmail_idx")
+  @@index([status, departmentId])
+  @@index([status, assigneeId])
+  @@index([departmentId, status, createdAt])
+  @@index([departmentId, status, completedAt])
+  @@index([departmentId, slaBreached])
+  @@index([departmentId, createdAt])
+  @@index([departmentId, createdAt, slaBreached])
+  @@index([assigneeId, status, createdAt])
+  @@index([assigneeId, status, completedAt])
+  @@index([completedAt, assigneeId, status])
+  @@index([assigneeId, category, status])
+  @@index([assigneeId, status, completedAt, category])
+  @@index([assigneeId, status, completedAt, priority])
+  @@index([requesterId, createdAt])
+  @@index([createdAt])
+  @@index([createdAt, status])
+  @@index([priority, status])
+  @@index([slaBreached])
+  @@index([slaBreached, createdAt])
+}
+
+// ─── Bot Integration ─────────────────────────────────────────────────────────
+
+model BotIdentityMapping {
+  id          String   @id @default(cuid())
+  channel     String
+  externalId  String
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  displayName String?
+  verifiedAt  DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([channel, externalId])
+}
+
+model BotInboundEvent {
+  id                  String    @id @default(cuid())
+  channel             String
+  externalEventId     String
+  messageHash         String    @db.VarChar(64)
+  senderId            String
+  payload             Json
+  status              String
+  processingStartedAt DateTime?
+  processorId         String?
+  leaseUntil          DateTime?
+  attemptCount        Int       @default(0)
+  lastError           String?   @db.VarChar(500)
+  receivedAt          DateTime  @default(now())
+  request             Request?
+
+  @@unique([channel, externalEventId])
+  @@index([channel, senderId, messageHash, receivedAt])
+  @@index([status, leaseUntil])
+}
+
+model BotBindPending {
+  id            String    @id @default(cuid())
+  channel       String
+  externalId    String
+  email         String
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  codeHash      String
+  attemptCount  Int       @default(0)
+  lastAttemptAt DateTime?
+  expiresAt     DateTime
+  createdAt     DateTime  @default(now())
+
+  @@unique([channel, externalId])
+}
+
+model BotChannelToken {
+  id               String    @id @default(cuid())
+  channel          String    @unique
+  accessToken      String
+  refreshToken     String?
+  expiresAt        DateTime
+  refreshExpiresAt DateTime?
+  keyVersion       String
+  updatedAt        DateTime  @updatedAt
+}
+
+model BotSideEffect {
+  id             String    @id @default(cuid())
+  idempotencyKey String    @unique
+  requestId      String?
+  request        Request?  @relation(fields: [requestId], references: [id])
+  channel        String
+  type           String
+  payload        Json
+  status         String
+  attempts       Int       @default(0)
+  processorId    String?
+  leaseUntil     DateTime?
+  lastAttemptAt  DateTime?
+  sentAt         DateTime?
+  lastError      String?   @db.VarChar(500)
+  createdAt      DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([status, leaseUntil])
+}
+
+model RequestStep {
+  id           String      @id @default(cuid())
+  requestId    String
+  request      Request     @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  order        Int
+  title        String
+  assigneeId   String?
+  assignee     User?       @relation("StepAssignee", fields: [assigneeId], references: [id])
+  assignees    User[]      @relation("RequestStepAssignees")
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  note         String?
+  status       String      @default("PENDING")
+  startedAt    DateTime?
+  completedAt  DateTime?
+  completedBy  String?
+  createdAt    DateTime    @default(now())
+  createdBy    String?
+
+  @@index([requestId])
+  @@index([assigneeId])
+  @@index([departmentId])
+  @@index([departmentId, status])
+  @@map("request_steps")
+}
+
+model RequestAttachment {
+  id        String  @id @default(cuid())
+  url       String
+  type      String // "image" | "document"
+  filename  String
+  mimeType  String?
+  sizeBytes Int?
+  requestId String
+  request   Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+}
+
+model UploadFinalization {
+  id        String                   @id @default(cuid())
+  token     String                   @unique
+  owner     String
+  requestId String                   @unique
+  request   Request                  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  manifest  Json?
+  status    UploadFinalizationStatus @default(PENDING)
+  attempts  Int                      @default(0)
+  lastError String?
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+
+  @@index([status, updatedAt])
+  @@map("UploadFinalization")
+}
+
+// ─── Comments (replaces Request.notes) ────────────────────────────────────────
+
+model Comment {
+  id         String   @id @default(cuid())
+  requestId  String
+  request    Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id])
+  body       String // max 5000 chars
+  isInternal Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([requestId, isInternal])
+  @@index([requestId, createdAt])
+  @@map("comments")
+}
+
+// ─── Audit Log (immutable — no UPDATE/DELETE) ─────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  requestId String
+  request   Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  action    String // STATUS_CHANGED | ASSIGNED | COMMENT_ADDED | APPROVAL_DECIDED | SLA_BREACHED | SLA_ESCALATED | FIELD_UPDATED
+  fromValue String?
+  toValue   String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([requestId, createdAt])
+  @@map("audit_logs")
+}
+
+// ─── Approval Workflow ────────────────────────────────────────────────────────
+
+model ApprovalRequest {
+  id         String    @id @default(cuid())
+  requestId  String
+  request    Request   @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  approverId String
+  approver   User      @relation("Approver", fields: [approverId], references: [id])
+  status     String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  comment    String?
+  decidedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([requestId])
+  @@index([approverId, status])
+  @@map("approval_requests")
+}
+
+// ─── CSAT ─────────────────────────────────────────────────────────────────────
+
+model CsatResponse {
+  id          String   @id @default(cuid())
+  requestId   String   @unique
+  request     Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  score       Int // 1–5
+  comment     String?
+  submittedAt DateTime @default(now())
+
+  @@index([submittedAt])
+  @@index([submittedAt, requestId])
+  @@map("csat_responses")
+}
+
+// ─── Request Watchers ─────────────────────────────────────────────────────────
+
+model RequestWatcher {
+  requestId String
+  userId    String
+  request   Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([requestId, userId])
+  @@map("request_watchers")
+}
+
+// ─── Knowledge Base ───────────────────────────────────────────────────────────
+
+model KnowledgeArticle {
+  id              String      @id @default(cuid())
+  title           String
+  content         String // sanitized HTML
+  departmentId    String?
+  department      Department? @relation(fields: [departmentId], references: [id])
+  tags            String[]    @default([])
+  views           Int         @default(0)
+  isPublished     Boolean     @default(true)
+  isPendingReview Boolean     @default(false)
+  authorId        String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([departmentId])
+  @@index([isPublished])
+  @@map("knowledge_articles")
+}
+
+// ─── Employee Journeys ────────────────────────────────────────────────────────
+
+model Journey {
+  id            String   @id @default(cuid())
+  type          String // ONBOARDING | OFFBOARDING | TRANSFER
+  employeeName  String
+  employeeEmail String?
+  departmentId  String?
+  startDate     DateTime
+  status        String   @default("IN_PROGRESS") // IN_PROGRESS | COMPLETED | CANCELLED
+  createdById   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  steps JourneyStep[]
+
+  @@index([status])
+  @@map("journeys")
+}
+
+model JourneyStep {
+  id           String    @id @default(cuid())
+  journeyId    String
+  journey      Journey   @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  departmentId String?
+  assigneeId   String?
+  status       String    @default("PENDING") // PENDING | IN_PROGRESS | DONE | SKIPPED
+  order        Int
+  dueDate      DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([journeyId, order])
+  @@index([assigneeId, status])
+  @@map("journey_steps")
+}
+
+// ─── Holiday Calendar ─────────────────────────────────────────────────────────
+
+model Holiday {
+  id           String   @id @default(cuid())
+  name         String
+  date         DateTime // stored as UTC midnight
+  isRecurring  Boolean  @default(false) // true = repeat every year on same month+day
+  departmentId String? // null = company-wide
+  createdById  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Company-wide holiday uniqueness for departmentId NULL is enforced by partial index
+  // `holiday_company_date_unique_idx` in migration 20260710008000_holiday_company_unique.
+  @@unique([date, departmentId])
+  @@index([date])
+  @@map("holidays")
+}
+
+// ─── SLA override per Catalog Item ───────────────────────────────────────────
+
+model CatalogSlaPolicy {
+  id            String             @id @default(cuid())
+  catalogItemId String             @unique
+  catalogItem   ServiceCatalogItem @relation(fields: [catalogItemId], references: [id], onDelete: Cascade)
+
+  criticalRespondH Int @default(4)
+  criticalResolveH Int @default(8)
+  highRespondH     Int @default(8)
+  highResolveH     Int @default(24)
+  mediumRespondH   Int @default(24)
+  mediumResolveH   Int @default(72)
+  lowRespondH      Int @default(72)
+  lowResolveH      Int @default(120)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("catalog_sla_policies")
+}
+
+// ─── Change Management (ITIL) ─────────────────────────────────────────────────
+
+model ChangeRequest {
+  id                String    @id @default(cuid())
+  title             String
+  description       String
+  riskLevel         String    @default("MEDIUM") // LOW | MEDIUM | HIGH | CRITICAL
+  impact            String
+  rollbackPlan      String?
+  changeWindowStart DateTime?
+  changeWindowEnd   DateTime?
+  status            String    @default("DRAFT")
+  // DRAFT → RFC → PENDING_CAB → APPROVED → IN_PROGRESS → DONE | REJECTED
+
+  requestedById String
+  requestedBy   User    @relation("ChangeRequester", fields: [requestedById], references: [id])
+  assigneeId    String?
+  assignee      User?   @relation("ChangeAssignee", fields: [assigneeId], references: [id])
+
+  cabReviews     CabReview[]
+  linkedRequests ChangeLinkedRequest[]
+
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status])
+  @@index([requestedById])
+  @@map("change_requests")
+}
+
+model CabReview {
+  id         String        @id @default(cuid())
+  changeId   String
+  change     ChangeRequest @relation(fields: [changeId], references: [id], onDelete: Cascade)
+  reviewerId String
+  reviewer   User          @relation(fields: [reviewerId], references: [id])
+  decision   String        @default("PENDING") // PENDING | APPROVED | REJECTED
+  comment    String?
+  decidedAt  DateTime?
+  createdAt  DateTime      @default(now())
+
+  @@unique([changeId, reviewerId])
+  @@map("cab_reviews")
+}
+
+model ChangeLinkedRequest {
+  changeId  String
+  requestId String
+  change    ChangeRequest @relation(fields: [changeId], references: [id], onDelete: Cascade)
+  request   Request       @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now())
+
+  @@id([changeId, requestId])
+  @@map("change_linked_requests")
+}
+
+// ─── Problem Management ───────────────────────────────────────────────────────
+
+model Problem {
+  id           String  @id @default(cuid())
+  title        String
+  description  String
+  status       String  @default("OPEN")
+  // OPEN | UNDER_REVIEW | KNOWN_ERROR | RESOLVED
+  rootCause    String?
+  workaround   String?
+  isKnownError Boolean @default(false)
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
+
+  linkedIncidents ProblemIncident[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@map("problems")
+}
+
+model ProblemIncident {
+  problemId String
+  requestId String
+  problem   Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  request   Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([problemId, requestId])
+  @@map("problem_incidents")
+}
+
+// ─── CMDB / Asset Management ─────────────────────────────────────────────────
+
+model Asset {
+  id           String  @id @default(cuid())
+  assetTag     String  @unique
+  name         String
+  category     String // HARDWARE | SOFTWARE | LICENSE | OTHER
+  type         String // Laptop, Desktop, Monitor, Software License...
+  serialNumber String?
+  status       String  @default("IN_STOCK")
+  // IN_STOCK | IN_USE | MAINTENANCE | RETIRED | DISPOSED | IN_TRANSIT
+
+  assignedToId   String?
+  assignedTo     User?       @relation(fields: [assignedToId], references: [id])
+  assignedDeptId String?
+  assignedDept   Department? @relation(fields: [assignedDeptId], references: [id])
+
+  // Physical location tracking (for RFID transfer flow)
+  rfidTag    String?        @unique
+  locationId String?
+  location   AssetLocation? @relation(fields: [locationId], references: [id])
+
+  purchaseDate  DateTime?
+  warrantyUntil DateTime?
+  cost          Float?
+  vendor        String?
+  metadata      Json? // version, licenseKey, specs, etc.
+
+  linkedRequests AssetRequest[]
+  transferItems  AssetTransferItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([category])
+  @@index([assignedToId])
+  @@index([assignedDeptId])
+  @@index([assignedDeptId, createdAt])
+  @@index([locationId])
+  @@map("assets")
+}
+
+model AssetRequest {
+  assetId   String
+  requestId String
+  asset     Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  request   Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([assetId, requestId])
+  @@map("asset_requests")
+}
+
+// ─── Automation Rules Engine ─────────────────────────────────────────────────
+
+model AutomationRule {
+  id           String    @id @default(cuid())
+  name         String
+  description  String?
+  trigger      String
+  // REQUEST_CREATED | STATUS_CHANGED | COMMENT_ADDED | SLA_BREACHED | ASSIGNED
+  scope        String    @default("ALL") // ALL | DEPARTMENT | CATALOG_ITEM
+  departmentId String?
+  conditions   Json      @default("[]")
+  // [{ field: "priority", operator: "EQUALS", value: "CRITICAL" }]
+  actions      Json      @default("[]")
+  // [{ type: "ASSIGN_AGENT", agentId: "..." }, { type: "SET_PRIORITY", value: "HIGH" }]
+  // [{ type: "NOTIFY", channel: "EMAIL" | "TEAMS" }, { type: "ADD_TAG", tag: "..." }]
+  priority     Int       @default(100) // lower = runs first
+  isActive     Boolean   @default(true)
+  runCount     Int       @default(0)
+  lastRunAt    DateTime?
+  createdById  String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([trigger, isActive])
+  @@index([trigger, isActive, priority], map: "auto_rule_trigger_active_priority_idx")
+  @@index([trigger, isActive, scope, departmentId, priority], map: "auto_rule_trigger_active_scope_dept_prio_idx")
+  @@index([departmentId, trigger, isActive], map: "auto_rule_dept_trigger_active_idx")
+  @@index([departmentId])
+  @@map("automation_rules")
+}
+
+// ─── Document Management ──────────────────────────────────────────────────────
+
+model DocumentTemplate {
+  id          String   @id @default(cuid())
+  name        String
+  type        String // WORK_CONFIRMATION | EMPLOYMENT_CONTRACT | VISA_LETTER | OTHER
+  description String?
+  fields      Json     @default("[]") // [{key, label, type, required}]
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  documentRequests DocumentRequest[]
+
+  @@map("document_templates")
+}
+
+model DocumentRequest {
+  id              String            @id @default(cuid())
+  templateId      String?
+  template        DocumentTemplate? @relation(fields: [templateId], references: [id])
+  type            String // mirrors template.type or custom
+  fields          Json              @default("{}") // filled-in field values
+  requesterId     String
+  requester       User              @relation("DocRequester", fields: [requesterId], references: [id])
+  approverId      String?
+  approver        User?             @relation("DocApprover", fields: [approverId], references: [id])
+  status          String            @default("PENDING")
+  // PENDING | APPROVED | REJECTED | ISSUED | EXPIRED
+  notes           String?
+  generatedUrl    String?
+  expiryDate      DateTime?
+  linkedRequestId String?
+  linkedRequest   Request?          @relation(fields: [linkedRequestId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([requesterId])
+  @@index([status])
+  @@map("document_requests")
+}
+
+// ─── Scheduled Reports ────────────────────────────────────────────────────────
+
+model ReportSchedule {
+  id          String    @id @default(cuid())
+  name        String
+  reportType  String
+  // INCIDENT_SUMMARY | SLA_PERFORMANCE | ASSET_INVENTORY | CSAT_SUMMARY
+  frequency   String // DAILY | WEEKLY | MONTHLY
+  dayOfWeek   Int? // 0=Sun..6=Sat (for WEEKLY)
+  dayOfMonth  Int? // 1–28 (for MONTHLY)
+  hour        Int       @default(8) // hour of day to send (0–23)
+  recipients  String[] // list of email addresses
+  filters     Json? // { departmentId, from, to }
+  isActive    Boolean   @default(true)
+  lastRunAt   DateTime?
+  nextRunAt   DateTime?
+  createdById String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  runs ReportScheduleRun[]
+
+  @@index([isActive, nextRunAt])
+  @@index([isActive, nextRunAt, id], map: "report_schedules_active_next_id_idx")
+  @@map("report_schedules")
+}
+
+model ReportScheduleRun {
+  id           String    @id @default(cuid())
+  scheduleId   String
+  scheduledFor DateTime
+  status       String    @default("QUEUED")
+  csv          String?
+  error        String?
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  schedule   ReportSchedule               @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  recipients ReportScheduleRunRecipient[]
+
+  @@unique([scheduleId, scheduledFor])
+  @@index([id])
+  @@index([scheduleId])
+  @@index([scheduledFor])
+  @@index([status, updatedAt])
+  @@map("report_schedule_runs")
+}
+
+model ReportScheduleRunRecipient {
+  id             String    @id @default(cuid())
+  runId          String
+  recipient      String
+  status         String    @default("PENDING")
+  jobId          String    @unique
+  idempotencyKey String    @unique
+  error          String?
+  sentAt         DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  run ReportScheduleRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, recipient])
+  @@index([runId])
+  @@index([status, updatedAt])
+  @@map("report_schedule_run_recipients")
+}
+
+model EmailDeliveryLog {
+  id              String    @id @default(cuid())
+  idempotencyKey  String    @unique
+  type            String
+  to              String?
+  toHash          String?
+  subject         String
+  entityType      String?
+  entityId        String?
+  status          String    @default("PENDING")
+  attempt         Int       @default(1)
+  statusCode      Int?
+  error           String?
+  requestBodySize Int?
+  sentAt          DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status, createdAt])
+  @@index([type, status])
+  @@index([entityType, entityId])
+  @@map("email_delivery_logs")
+}
+
+// ─── Asset Physical Locations ────────────────────────────────────────────────
+
+model AssetLocation {
+  id      String  @id @default(cuid())
+  name    String
+  type    String // CONSTRUCTION_SITE | OFFICE | WAREHOUSE
+  address String?
+  orgId   String? // link to AssetOrg (from PA sync)
+
+  assets   Asset[]
+  outgoing AssetTransfer[] @relation("TransferOrigin")
+  incoming AssetTransfer[] @relation("TransferDest")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("asset_locations")
+}
+
+// ─── Asset Transfer (RFID-verified movement between locations) ───────────────
+
+model AssetTransfer {
+  id            String @id @default(cuid())
+  requestNumber String @unique // TR-YYYYMMDD-0001
+
+  originId      String
+  origin        AssetLocation @relation("TransferOrigin", fields: [originId], references: [id])
+  destinationId String
+  destination   AssetLocation @relation("TransferDest", fields: [destinationId], references: [id])
+
+  createdById   String
+  createdBy     User    @relation("TransferCreator", fields: [createdById], references: [id])
+  exportGuardId String?
+  exportGuard   User?   @relation("TransferExportGuard", fields: [exportGuardId], references: [id])
+  importGuardId String?
+  importGuard   User?   @relation("TransferImportGuard", fields: [importGuardId], references: [id])
+
+  status        String  @default("PENDING_EXPORT")
+  // PENDING_APPROVAL → PENDING_IT_APPROVAL → PENDING_EXPORT → PENDING_IMPORT → COMPLETED | CANCELLED
+  notes         String?
+  contactPerson String?
+
+  // Approval flow (token-based, email links)
+  approvalToken            String?   @unique // one-time token sent to manager
+  managerEmail             String?
+  managerName              String?
+  approvedAt               DateTime?
+  approvedBy               String?
+  rejectedAt               DateTime?
+  rejectionNote            String?
+  itApprovalToken          String?   @unique // one-time token sent to IT staff
+  approvalTokenExpiresAt   DateTime?
+  itApprovalTokenExpiresAt DateTime?
+  itApprovedAt             DateTime?
+  itApprovedBy             String?
+  itRejectedAt             DateTime?
+  itRejectedBy             String?
+  itRejectionNote          String?
+
+  exportConfirmedAt DateTime?
+  importConfirmedAt DateTime?
+
+  items     AssetTransferItem[]
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  @@index([status])
+  @@index([originId])
+  @@index([destinationId])
+  @@index([createdById])
+  @@map("asset_transfers")
+}
+
+model DailyRequestCounter {
+  date    DateTime @id @db.Date
+  counter Int      @default(0)
+
+  @@map("daily_request_counters")
+}
+
+model AssetTransferItem {
+  id         String        @id @default(cuid())
+  transferId String
+  transfer   AssetTransfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  assetId    String
+  asset      Asset         @relation(fields: [assetId], references: [id])
+
+  status          String    @default("PENDING")
+  // PENDING → SCANNED_EXPORT → SCANNED_IMPORT → VERIFIED
+  scannedAtExport DateTime?
+  scannedAtImport DateTime?
+
+  @@unique([transferId, assetId])
+  @@map("asset_transfer_items")
+}
+
+// ─── PA-synced Org Structure (for asset location mapping) ────────────────────
+
+model AssetOrg {
+  id             String    @id // ID from Power Automate
+  name           String
+  parentId       String?
+  businessUnit   String?
+  address        String?
+  dept           Boolean   @default(false) // true = phòng ban, false = công trường
+  costCenterCode String?
+  dateStart      DateTime?
+  dateEnd        DateTime?
+  manualOverride Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([parentId, name])
+  @@map("asset_orgs")
+}
+
+// ─── PA-synced Employees (for asset assignee lookup) ─────────────────────────
+
+model AssetEmployee {
+  id                    String    @id // ID from Power Automate (= Code / EmployeeID)
+  code                  String? // mã nhân viên (Code field)
+  name                  String
+  department            String? // OrgStructureName
+  orgStructureId        String? // OrgStructureID (flexible: string or number from PA)
+  jobTitle              String? // JobTileName (PA typo)
+  employeeLevel         String? // EmployeeLevelName
+  gender                String? // normalized: "nam" | "nu"
+  dob                   DateTime? // DOB
+  businessEmail         String?
+  mobilePhone           String?
+  idNumber              String? // IDNumber / CCCD
+  directSupervisorId    String? // DirectSupervisorID
+  seniorManagerId       String? // SeniorManagerID
+  orgManagerId          String? // OrgManagerID
+  dateEmployment        DateTime?
+  officialDate          DateTime?
+  /// Ngày vào làm ĐẦU TIÊN trên Workday (Original_Hire_Date) — giữ nguyên khi chuyển công ty, còn dateEmployment
+  /// (Hire_Date) đặt lại thành ngày chuyển. Hai ngày lệch + thâm niên liên tục ⇒ người chuyển công ty (HC 02/11/2026).
+  originalHireDate      DateTime?
+  /// Ngày tính thâm niên liên tục (Continuous_Service_Date) — nghỉ hẳn rồi tuyển lại thì đặt lại, chuyển công ty thì không.
+  continuousServiceDate DateTime?
+  dateQuit              DateTime?
+  /// Hồ sơ tuyển bị HUỶ trên Workday (Worker_Status_Data/Hire_Rescinded = 1, vd "Rescinded by No Show") — app ghi
+  /// lúc thấy lần đầu; Tuyển dụng nhập lại thì về null. Yêu cầu cấp áo có người này ⇒ cảnh báo, HC xoá được (16/11/2026).
+  hireRescindedAt       DateTime?
+  /// Loại nhân viên trên Workday: Regular / CTD Partner / Intern / Consultant… — Intern không được cấp đồng phục (Thy 08/10/2026)
+  workerType            String?
+  /// Tỉnh/thành của ĐỊA ĐIỂM LÀM VIỆC trên Workday (Business_Site) — suy ra Miền (HC 12/10/2026)
+  workProvince          String?
+  /// Mã tỉnh ISO của địa điểm làm việc, vd "VNM-SG", "VNM-HN"
+  workProvinceCode      String?
+  businessUnit          String?
+  manualOverride        Boolean   @default(false)
+  /// Email nhập tay — job Workday không ghi đè businessEmail (Thy 05/11/2026)
+  emailManual           Boolean   @default(false)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([orgStructureId])
+  @@index([orgStructureId, dateQuit])
+  @@index([businessEmail])
+  @@index([code])
+  @@map("asset_employees")
+}
+
+// ─── Workflow Builder ─────────────────────────────────────────────────────────
+
+model WorkflowDefinition {
+  id                String   @id @default(cuid())
+  name              String
+  description       String?
+  departmentId      String
+  trigger           String // ON_CREATE | ON_STATUS_CHANGE
+  triggerFromStatus String?
+  triggerToStatus   String?
+  nodes             Json
+  edges             Json
+  isActive          Boolean  @default(true)
+  createdById       String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  instances WorkflowInstance[]
+
+  @@index([departmentId, isActive])
+  @@index([updatedAt], map: "wf_def_updated_at_idx")
+  @@index([departmentId, updatedAt], map: "wf_def_dept_updated_at_idx")
+  @@index([departmentId, trigger, isActive], map: "wf_def_dept_trigger_active_idx")
+  @@index([departmentId, trigger, isActive, triggerFromStatus, triggerToStatus], map: "wf_def_dept_trigger_active_status_idx")
+  @@map("workflow_definitions")
+}
+
+model WorkflowInstance {
+  id            String             @id @default(cuid())
+  definitionId  String
+  definition    WorkflowDefinition @relation(fields: [definitionId], references: [id])
+  requestId     String
+  status        String             @default("RUNNING") // RUNNING | COMPLETED | FAILED | CANCELLED
+  currentNodeId String?
+  context       Json               @default("{}")
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  logs      WorkflowStepLog[]
+  approvals WorkflowApproval[]
+
+  @@index([requestId])
+  @@index([status])
+  @@index([currentNodeId], map: "wf_instance_current_node_idx")
+  // Partial unique index wf_instance_one_running_per_request_definition_idx is managed in SQL migration only.
+  // It enforces at most one RUNNING instance per (definitionId, requestId).
+  @@map("workflow_instances")
+}
+
+model WorkflowStepLog {
+  id         String           @id @default(cuid())
+  instanceId String
+  instance   WorkflowInstance @relation(fields: [instanceId], references: [id], onDelete: Cascade)
+  nodeId     String
+  nodeType   String
+  status     String // COMPLETED | FAILED | SKIPPED
+  actorId    String?
+  output     Json?
+  error      String?
+  executedAt DateTime         @default(now())
+
+  @@index([instanceId])
+  @@map("workflow_step_logs")
+}
+
+model WorkflowApproval {
+  id         String           @id @default(cuid())
+  instanceId String
+  instance   WorkflowInstance @relation(fields: [instanceId], references: [id], onDelete: Cascade)
+  nodeId     String
+  approverId String
+  approver   User             @relation("WorkflowApprover", fields: [approverId], references: [id])
+  status     String           @default("PENDING") // PENDING | APPROVED | REJECTED
+  comment    String?
+  decidedAt  DateTime?
+  createdAt  DateTime         @default(now())
+
+  @@index([approverId, status])
+  @@index([instanceId, nodeId])
+  @@index([instanceId, nodeId, status, approverId], map: "wf_approval_instance_node_status_actor_idx")
+  // Partial unique index wf_approval_one_pending_per_node_idx is managed in SQL migration only.
+  // It enforces at most one PENDING approval per (instanceId, nodeId).
+  @@map("workflow_approvals")
+}
+
+// ─── License Management ───────────────────────────────────────────────────────
+
+model License {
+  id             String    @id @default(cuid())
+  name           String
+  manufacturer   String
+  version        String?
+  key            String?
+  type           String
+  purchaseDate   DateTime?
+  expiryDate     DateTime?
+  renewalDate    DateTime?
+  status         String    @default("ACTIVE") // ACTIVE | INACTIVE | EXPIRED
+  paymentStatus  String    @default("PENDING") // PENDING | PAID | NOT_PAID
+  approvalStatus String    @default("PENDING") // PENDING | APPROVED | REJECTED | CANCELLED
+  quantity       Int       @default(1)
+  cost           Float?
+  vendor         String?
+  poNumber       String?
+  notes          String?
+  assigneeId     String?
+  assignee       User?     @relation("LicenseAssignee", fields: [assigneeId], references: [id])
+  requesterId    String?
+  requester      User?     @relation("LicenseRequester", fields: [requesterId], references: [id])
+  approveAdminId String?
+  approveAdmin   User?     @relation("LicenseApproveAdmin", fields: [approveAdminId], references: [id])
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  expiryNotified30d Boolean @default(false)
+  expiryNotified7d  Boolean @default(false)
+  expiryNotified3d  Boolean @default(false)
+  renewalNotified   Boolean @default(false)
+  renewalNotified7d Boolean @default(false)
+
+  @@index([status])
+  @@index([assigneeId])
+  @@index([requesterId])
+  @@index([approveAdminId])
+  @@map("licenses")
+}
+
+model ServiceCatalogGroupMember {
+  id        String   @id @default(cuid())
+  email     String
+  groupName String
+  roundBin  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([email, groupName])
+  @@map("service_catalog_group_members")
+}
+
+// ─── Room Booking ─────────────────────────────────────────────────────────────
+
+model Room {
+  id               String   @id @default(cuid())
+  name             String
+  floor            String?
+  capacity         Int      @default(0)
+  location         String?
+  roomType         String   @default("Normal") // Normal | VIP
+  status           String   @default("Available") // Available | Unavailable (operational status)
+  area             Float? // m²
+  amenities        String[] @default([]) // e.g. TV, PROJECTOR, WHITEBOARD, VIDEO_CONFERENCE
+  isActive         Boolean  @default(true)
+  allowTeabreak    Boolean  @default(false)
+  requiresApproval Boolean  @default(false)
+  // Exchange resource-mailbox address (e.g. "room101@contoso.com"). Set by an admin
+  // so /api/bookings/sync can resolve a Microsoft Graph roomEmail to this room.
+  email            String?  @unique
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  bookings        Booking[]
+  bookingRequests BookingRequest[]
+
+  @@index([status])
+  @@index([capacity])
+  @@map("rooms")
+}
+
+model Booking {
+  id                  String      @id @default(cuid())
+  roomId              String
+  room                Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  title               String
+  purpose             String?
+  attendeesNumber     Int?
+  status              String      @default("PENDING") // PENDING | APPROVED | REJECTED | CANCELLED | COMPLETED
+  startTime           DateTime    @db.Timestamptz(3)
+  endTime             DateTime    @db.Timestamptz(3)
+  isTeabreakRequested Boolean     @default(false)
+  teabreakBudget      String?
+  createdById         String
+  createdBy           User        @relation("BookingCreator", fields: [createdById], references: [id])
+  departmentId        String?
+  department          Department? @relation(fields: [departmentId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Microsoft Graph sync (POST /api/bookings/sync): set when this booking was
+  // mirrored from a Graph calendar event created via /me/events.
+  graphEventId       String?   @unique
+  teamsMeetingUrl    String?
+  isReminderSent     Boolean   @default(false) @map("is_reminder_sent")
+  reminderSentAt     DateTime? @map("reminder_sent_at")
+  confirmationToken  String?   @unique @map("confirmation_token")
+  confirmationStatus String?   @default("NONE") @map("confirmation_status") // NONE | PENDING | CONFIRMED | USER_CANCELLED | AUTO_CANCELLED
+
+  // QR Check-in: set khi user quét QR tại cửa phòng và thực hiện check-in thành công
+  checkedInAt   DateTime? @map("checked_in_at")
+  checkedInById String?   @map("checked_in_by_id")
+  checkedInBy   User?     @relation("BookingCheckIn", fields: [checkedInById], references: [id])
+
+  // Lý do Admin/Quản trị phòng từ chối (chỉ có giá trị khi status = REJECTED)
+  rejectReason String? @map("reject_reason")
+
+  bookingRequest BookingRequest?
+
+  @@index([roomId, startTime])
+  @@index([startTime, endTime])
+  @@index([status])
+  @@index([createdById])
+  @@index([isReminderSent, startTime])
+  @@index([status, isReminderSent, startTime])
+  @@index([checkedInAt])
+  @@map("bookings")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// UNIFORM — Quản lý đồng phục
+//   Nghiệp vụ : docs/uniform/00-uniform-business-spec.md   (mã quy tắc BR-xx)
+//   Chính sách: docs/uniform/05-policy-data.md             (bảng định mức)
+//   Kế hoạch  : docs/uniform/06-implementation-plan.md     (quyết định D1-D5)
+//
+// Hai nguyên tắc chi phối toàn bộ nhóm bảng này:
+//   BR-12  Không hardcode định mức — mọi con số nằm trong uniform_policy_lines
+//   BR-20  KHÔNG có bảng số dư định mức. Định mức luôn TRA từ bảng chính sách
+//          tại thời điểm tính. Chỉ ngoại lệ mới được lưu (uniform_entitlement_adjustments)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ─── Danh mục ────────────────────────────────────────────────────────────────
+
+model UniformItem {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  name            String
+  hasSize         Boolean  @default(true)
+  unit            String   @default("cai")
+  isActive        Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  // NAM | NU | null = dung cho ca hai gioi.
+  // Bo size khac nhau theo CA loai ao LAN gioi tinh (file THONG SO DONG PHUC):
+  // thun nam 10 size, thun nu 9 size, so mi nam 9 size. Vi vay item phai tach
+  // theo gioi tinh thi moi gan dung bo size, va man hinh tao request moi tu
+  // loc ra dung mon ("loai ao - tu dong theo rule", HC 22/09/2026).
+  gender          String?
+  // Danh sach khoi duoc tick san khi tao request, vd "VP,SITE". Rong = khong tick.
+  // HC 22/09: so tay ca VP lan Site; van phong pham CHI VP (Site thu ky tu mua).
+  // Thu ky van sua duoc sau khi he thong tick san.
+  autoIncludeKhoi String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  sizes           UniformSize[]
+  policyLines     UniformPolicyLine[]
+  requestLines    UniformRequestLine[]
+  stockTrx        UniformStockTransaction[]
+  adjustments     UniformEntitlementAdjustment[]
+  employeeSizes   EmployeeUniformSize[]
+  documentLines   UniformStockDocumentLine[]
+  extraIssueLines UniformExtraIssueLine[]
+
+  @@index([isActive, sortOrder])
+  @@map("uniform_items")
+}
+
+model UniformSize {
+  id              String  @id @default(cuid())
+  itemId          String
+  code            String // S | M | L | XL ...
+  sortOrder       Int     @default(0)
+  measurementNote String? // "Nguc 96-100cm" - hien thi canh o chon size (BR-41)
+
+  item            UniformItem                @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  requestLines    UniformRequestLine[]       @relation("LineRequestedSize")
+  actualSizeLines UniformRequestLine[]       @relation("LineActualSize")
+  stockTrx        UniformStockTransaction[]
+  employeeSizes   EmployeeUniformSize[]
+  documentLines   UniformStockDocumentLine[]
+  extraIssueLines UniformExtraIssueLine[]
+
+  @@unique([itemId, code])
+  @@index([itemId, sortOrder])
+  @@map("uniform_sizes")
+}
+
+// ─── Chính sách & định mức ───────────────────────────────────────────────────
+
+// status: DRAFT = chưa được HC ký xác nhận, engine TỪ CHỐI dùng để tính.
+//         05-policy-data.md ghi rõ "Không seed vào hệ thống trước khi có xác nhận"
+//         nên seed luôn tạo DRAFT; HC duyệt xong thì admin kích hoạt sang ACTIVE.
+model UniformPolicy {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  name          String
+  status        String    @default("DRAFT") // DRAFT | ACTIVE | ARCHIVED
+  effectiveFrom DateTime
+  effectiveTo   DateTime? // null = con hieu luc
+  sourceDoc     String? // VB-1 | VB-2 | VB-3 - truy nguoc can cu phap ly
+  confirmedById String?
+  confirmedAt   DateTime?
+  note          String?
+  /// Bản nháp tạo từ phiên bản nào (Tạo phiên bản mới).
+  basedOnId     String?
+  createdById   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  groups      UniformPolicyGroup[]
+  attachments UniformPolicyAttachment[]
+
+  @@index([status, effectiveFrom, effectiveTo])
+  @@map("uniform_policies")
+}
+
+// Khoá tra cứu = Khối × Giới tính × Nhóm HĐ (05-policy-data.md §3).
+// KHAC 03-technical-design.md §2.3 - ban do dung (employmentGroup, workArea,
+// grantEvent) va thieu chieu gioi tinh, trong khi dinh muc nam/nu khac han nhau.
+// legalEntity dung "*" thay cho null de rang buoc UNIQUE hoat dong dung tren Postgres.
+/// Văn bản gốc (PDF/Word/Excel) làm căn cứ cho một phiên bản định mức. Lưu ở thư
+/// mục RIÊNG (storage/uniform-policies) — không qua /uploads công khai.
+model UniformPolicyAttachment {
+  id           String   @id @default(cuid())
+  policyId     String
+  fileName     String
+  mimeType     String
+  size         Int
+  storedName   String   @unique
+  uploadedById String?
+  createdAt    DateTime @default(now())
+
+  policy UniformPolicy @relation(fields: [policyId], references: [id], onDelete: Cascade)
+
+  @@index([policyId])
+  @@map("uniform_policy_attachments")
+}
+
+/// Tài liệu tham khảo cho thư ký / tuyển dụng (Thy 29/10/2026): chính sách cấp phát, bảng
+/// thông số size… HC tự tải lên / thay bản mới ở Thiết lập › Tài liệu; mọi người có quyền module
+/// xem ở trang Hướng dẫn. File lưu ở uploads/.private/uniform-documents (thư mục chấm — express.static
+/// bỏ qua nên không lộ ra /uploads công khai, nhưng vẫn nằm trong volume uploads-data).
+model UniformDocument {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  fileName     String
+  mimeType     String
+  size         Int
+  storedName   String   @unique
+  sortOrder    Int      @default(0)
+  uploadedById String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("uniform_documents")
+}
+
+model UniformPolicyGroup {
+  id              String  @id @default(cuid())
+  policyId        String
+  khoi            String // VP | SITE | MAT_BAO
+  gender          String // NAM | NU
+  employmentGroup String // THU_VIEC | CHINH_THUC
+  legalEntity     String  @default("*") // "*" = moi phap nhan | CTD | UNC  (OQ-37)
+  // Bac tham nien — VB-1 chia CBNV Nam lam hai bac (<2 nam va >=2 nam), chinh sach
+  // moi (VB-3) bo bac nay. "*" = khong phan biet tham nien.
+  seniorityTier   String  @default("*") // "*" | LT_2Y | GTE_2Y
+  mode            String  @default("FIXED_PER_ITEM") // FIXED_PER_ITEM | TOTAL_CAP
+  maxTotal        Int? // chi dung khi mode = TOTAL_CAP
+  sourceNote      String?
+
+  policy UniformPolicy       @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  lines  UniformPolicyLine[]
+
+  @@unique([policyId, khoi, gender, employmentGroup, legalEntity, seniorityTier])
+  @@index([policyId, khoi, gender])
+  @@map("uniform_policy_groups")
+}
+
+model UniformPolicyLine {
+  id         String @id @default(cuid())
+  groupId    String
+  itemId     String
+  quantity   Int // dinh muc ca nam khi mode = FIXED_PER_ITEM
+  maxPerItem Int? // tran phu theo mon khi mode = TOTAL_CAP
+
+  group UniformPolicyGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  item  UniformItem        @relation(fields: [itemId], references: [id])
+
+  @@unique([groupId, itemId])
+  @@map("uniform_policy_lines")
+}
+
+// Ngoai le dinh muc (BR-20 §5.4). Duong = cap them ngoai dinh muc (ao hong do cong
+// viec...), am = giam tru. Bat buoc co nguoi duyet - day KHONG phai bang so du.
+model UniformEntitlementAdjustment {
+  id           String   @id @default(cuid())
+  employeeKey  String
+  fiscalYear   Int
+  itemId       String
+  quantity     Int
+  reason       String
+  approvedById String
+  approvedAt   DateTime @default(now())
+  note         String?
+  createdAt    DateTime @default(now())
+
+  item        UniformItem         @relation(fields: [itemId], references: [id])
+  requestLine UniformRequestLine?
+
+  @@index([employeeKey, fiscalYear])
+  @@map("uniform_entitlement_adjustments")
+}
+
+// ─── Nhân sự (không đồng bộ — chỉ bổ khuyết cho nguồn PA sẵn có) ─────────────
+
+// Khoi MAT_BAO la NSDA thue ngoai cua BPO Mat Bao, khong co trong Power Automate
+// lan Workday (OQ-28). Nhap tay tai man hinh admin.
+model UniformExternalEmployee {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  fullName    String
+  email       String?
+  gender      String? // NAM | NU
+  khoi        String    @default("MAT_BAO")
+  orgName     String?
+  hireDate    DateTime?
+  endDate     DateTime?
+  isActive    Boolean   @default(true)
+  note        String?
+  createdById String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isActive, fullName])
+  @@map("uniform_external_employees")
+}
+
+// Ma cu <-> khoa nhan vien hien hanh (BR-80 -> BR-84).
+// asset_employees khoa theo ma PA nen doi dinh dang ma se sinh ban ghi moi
+// (04-employee-data-source.md §4) - bang nay noi lai.
+model UniformEmployeeAlias {
+  id           String    @id @default(cuid())
+  employeeKey  String // khoa chinh tac dang dung
+  aliasCode    String    @unique // ma cu trong file Excel cua HC
+  source       String // HC_EXCEL | MANUAL
+  matchMethod  String? // EMAIL | NAME_DEPT | NAME | MANUAL  (BR-81)
+  verifiedById String?
+  verifiedAt   DateTime?
+  note         String?
+  createdAt    DateTime  @default(now())
+
+  @@index([employeeKey])
+  @@map("uniform_employee_aliases")
+}
+
+// Size nhap lan dau roi tu dien cac lan sau (BR-40)
+model EmployeeUniformSize {
+  id          String   @id @default(cuid())
+  employeeKey String
+  itemId      String
+  sizeId      String
+  updatedById String
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+
+  item UniformItem @relation(fields: [itemId], references: [id])
+  size UniformSize @relation(fields: [sizeId], references: [id])
+
+  @@unique([employeeKey, itemId])
+  @@map("employee_uniform_sizes")
+}
+
+// ─── Phân quyền của module ───────────────────────────────────────────────────
+
+// KHONG dung User.extraRoles cho vai tro dong phuc: middleware/auth.ts loc
+// extraRoles qua allowlist 6 gia tri cung (VALID_ROLES) va api-proxy-policy.ts
+// loc lan nua (VALID_PROXY_ROLES) - gia tri la bi loai bo IM LANG.
+// Vai tro cua module vi vay nam o bang rieng, khong dung loi auth.
+// Mien (Bac/Trung/Nam) suy tu BU cua don vi.
+// asset_employees KHONG co truong mien nao (04-employee-data-source.md §3 liet ke du
+// 21 field). HC 22/09/2026 chot: "mien dua vao BU". Bang nay de HC tu khai anh xa
+// BU -> mien, khong chon con so nghiep vu vao code (BR-12).
+// Resolver con tu doc duoc mien khi chinh chuoi BU da chua "bac"/"trung"/"nam".
+model UniformBuRegion {
+  id          String   @id @default(cuid())
+  bu          String   @unique
+  region      String // BAC | TRUNG | NAM
+  note        String?
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("uniform_bu_regions")
+}
+
+// Chỉ huy trưởng công trường — HC khai TAY khi cần ghi đè. Mặc định hệ thống tự
+// lấy người quản lý Supervisory Organization (`asset_employees.orgManagerId`):
+// đối chiếu dữ liệu thật 05/08/2026, 121/140 công trường người đó là CHT, phần
+// còn lại là GĐ dự án / chỉ huy phó đứng đầu công trường, 1 công trường trống.
+model UniformSiteCommander {
+  orgId       String   @id // asset_orgs.id (công trường / phòng ban)
+  email       String
+  note        String?
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("uniform_site_commanders")
+}
+
+model UniformRoleAssignment {
+  id          String   @id @default(cuid())
+  userId      String
+  role        String // SECRETARY | HC | ADMIN | MANAGER
+  grantedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  user      User  @relation("UniformRoleUser", fields: [userId], references: [id], onDelete: Cascade)
+  grantedBy User? @relation("UniformRoleGrantedBy", fields: [grantedById], references: [id], onDelete: SetNull)
+
+  @@unique([userId, role])
+  @@index([role])
+  @@map("uniform_role_assignments")
+}
+
+// BR-01: pham vi thu ky luu o bang rieng, KHONG suy ra tu du lieu nhan su
+model UniformSecretaryScope {
+  id          String   @id @default(cuid())
+  userId      String
+  scopeType   String // ALL | ORG | DEPT_NAME
+  scopeValue  String // "*" khi scopeType = ALL
+  grantedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  user      User  @relation("UniformScopeUser", fields: [userId], references: [id], onDelete: Cascade)
+  grantedBy User? @relation("UniformScopeGrantedBy", fields: [grantedById], references: [id], onDelete: SetNull)
+
+  @@unique([userId, scopeType, scopeValue])
+  @@index([userId])
+  @@map("uniform_secretary_scopes")
+}
+
+// ─── Yêu cầu & cấp phát ──────────────────────────────────────────────────────
+
+// D1: moi yeu cau co mot Request "vo" de tai dung audit / binh luan / dinh kem /
+// nguoi theo doi. Ba chot chan bat buoc khi tao vo:
+//   1. KHONG set slaDeadline / slaRespondDeadline (sla.worker.ts loc theo
+//      slaDeadline lte now - ban ghi null khong bao gio bi quet)
+//   2. category = "UNIFORM" co dinh, de loc ra/vao hang doi ticket chung
+//   3. KHONG dung WorkflowDefinition/WorkflowInstance cho buoc HC chot so luong -
+//      engine do chi co approve/reject, khong co khai niem so luong
+// requestId de nullable vi du lieu lich su nhap tu Excel (BR-84) khong co ticket.
+model UniformRequest {
+  id              String    @id @default(cuid())
+  requestId       String?   @unique
+  code            String    @unique // DP-YYMMDD-XXXX (DP = Dong Phuc; khong dung "UNI" vi trung Unicons)
+  fiscalYear      Int
+  source          String    @default("PORTAL") // PORTAL | LEGACY_IMPORT
+  createdById     String
+  status          String    @default("DRAFT")
+  submittedAt     DateTime?
+  closedAt        DateTime?
+  note            String?
+  // Nguoi BAM NUT tao la createdById. Thu ky CHIU TRACH NHIEM co the la nguoi khac
+  // (HC 22/09: "co truong hop nguoi tao request khong phai thu ky, nho nguoi tao dum").
+  // Email tra ve sau khi HC duyet gui cho thu ky nay, khong phai nguoi tao dum.
+  // Luu ca ten + email dang anh chup de bao cao cu khong doi khi ho so thay doi.
+  secretaryUserId String?
+  secretaryName   String?
+  secretaryEmail  String?
+  // HC tu nhap o buoc duyet.
+  deliveryDate    DateTime?
+  omCode          String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  request        Request?               @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  lines          UniformRequestLine[]
+  receipts       UniformReceipt[]
+  history        UniformStatusHistory[]
+  cancelRequests UniformCancelRequest[]
+
+  @@index([status, fiscalYear, createdAt])
+  @@index([createdById, status])
+  @@index([secretaryUserId])
+  @@map("uniform_requests")
+}
+
+// Mot dong = 1 nhan vien x 1 item x 1 size.
+// qtyOutstanding KHONG luu - luon tinh = qtyApproved - qtyIssued (BR-32).
+// Cac truong employee* la anh chup tai thoi diem tao, de bao cao lich su khong
+// doi ket qua khi ho so nhan su thay doi ve sau.
+model UniformRequestLine {
+  id               String   @id @default(cuid())
+  uniformRequestId String
+  employeeKey      String
+  employeeName     String
+  employeeCode     String?
+  employeeEmail    String?
+  khoi             String
+  gender           String?
+  employmentGroup  String?
+  itemId           String
+  sizeId           String?
+  qtyRequested     Int // thu ky de xuat
+  qtyApproved      Int      @default(0) // HC chot (BR-32)
+  qtyIssued        Int      @default(0) // he thong tu cong tu cac Issue
+  status           String   @default("PENDING")
+  rejectReason     String?
+  // SIZE THỰC CẤP — HC chọn khi phát size KHÁC size thư ký đăng ký (hết size,
+  // nhân viên đổi...). null = phát đúng size đăng ký. Kho trừ theo size THỰC
+  // (actualSizeId ?? sizeId); sizeId giữ nguyên để còn biết thư ký đăng ký gì.
+  actualSizeId     String?
+  // Cấp THAY bằng món cùng loại khác giới (Thy 13/10/2026: nữ hết size ⇒ lấy thun nam). Khi đó
+  // actualSizeId là size của món kia; kho trừ món kia, định mức vẫn tính vào itemId. Ghi chú HC tuỳ chọn.
+  actualNote       String?
+  // Cap phat sinh: xin VUOT dinh muc (ao hong do cong viec, phat so them...).
+  // HC 21/09/2026: "phat so them thi tao request, dinh kem hinh anh, msg".
+  // Bat buoc co ly do + anh dinh kem; khi HC chot, he thong tu tao ban ghi
+  // uniform_entitlement_adjustments tuong ung (BR-20 §5.4 doi phai co nguoi duyet).
+  isExtraRequest   Boolean  @default(false)
+  extraReason      String?
+  adjustmentId     String?  @unique
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  uniformRequest UniformRequest                @relation(fields: [uniformRequestId], references: [id], onDelete: Cascade)
+  item           UniformItem                   @relation(fields: [itemId], references: [id])
+  size           UniformSize?                  @relation("LineRequestedSize", fields: [sizeId], references: [id])
+  actualSize     UniformSize?                  @relation("LineActualSize", fields: [actualSizeId], references: [id])
+  adjustment     UniformEntitlementAdjustment? @relation(fields: [adjustmentId], references: [id])
+  issues         UniformIssue[]
+  exchanges      UniformSizeExchange[]
+  handbacks      UniformHandback[]
+
+  @@index([uniformRequestId, status])
+  @@index([employeeKey, itemId])
+  @@index([employeeKey, status])
+  @@map("uniform_request_lines")
+}
+
+// Moi dot cap thuc te. Dot bo sung tao Issue MOI gan vao RequestLine CU,
+// khong tao Request moi (BR-34).
+model UniformIssue {
+  id                 String    @id @default(cuid())
+  requestLineId      String
+  batchNo            Int // dot 1, 2, 3...
+  quantity           Int
+  issuedById         String
+  issuedAt           DateTime  @default(now())
+  stockTransactionId String?   @unique
+  note               String?
+  // Mỗi ĐỢT cấp có mã phiếu OM + ngày gửi hàng riêng (giống Excel HC "cấp phát
+  // đợt hàng thứ 1, 2…"). Bản trên UniformRequest là của đợt GẦN NHẤT.
+  omCode             String?
+  deliveryDate       DateTime?
+
+  requestLine      UniformRequestLine       @relation(fields: [requestLineId], references: [id], onDelete: Cascade)
+  stockTransaction UniformStockTransaction? @relation(fields: [stockTransactionId], references: [id])
+
+  @@unique([requestLineId, batchNo])
+  @@index([issuedAt])
+  @@map("uniform_issues")
+}
+
+// CẤP PHÁT SINH HC nhập thẳng (Thy 20/10/2026) — trừ kho ngay, KHÔNG qua thư ký, KHÔNG tính vào
+// định mức: người đã đủ định mức vẫn hiện "Đủ", phần cấp thêm chỉ thấy ở trang Cấp phát sinh.
+//   EVENT = theo sự kiện (team building, khởi công…) — không gắn một người, chỉ đơn vị
+//   EXTRA = cấp thêm cho một người (áo hỏng, mất sổ…)
+// Ảnh đính kèm giữ ở vỏ Request (requestId) — cùng luồng upload với yêu cầu đồng phục.
+model UniformExtraIssue {
+  id            String    @id @default(cuid())
+  code          String    @unique // PS-YYMMDD-NNN
+  kind          String // EVENT | EXTRA
+  eventName     String?
+  fiscalYear    Int
+  requestDate   DateTime
+  requesterName String
+  place         String
+  /// Cấp sự kiện chọn được nhiều đơn vị tổ chức (Thy 22/10/2026) — `place` là các đơn vị nối bằng "; ".
+  places        String[]  @default([])
+  employeeKey   String?
+  employeeName  String?
+  employeeCode  String?
+  issuedAt      DateTime
+  reason        String
+  requestId     String?   @unique
+  createdById   String
+  cancelledAt   DateTime?
+  cancelledById String?
+  cancelReason  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  request    Request?                     @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  lines      UniformExtraIssueLine[]
+  /// Người nhận của phiếu Cấp sự kiện — không bắt buộc, một hay nhiều người (Thy 22/10/2026).
+  recipients UniformExtraIssueRecipient[]
+
+  @@index([fiscalYear, issuedAt])
+  @@index([employeeKey])
+  @@map("uniform_extra_issues")
+}
+
+model UniformExtraIssueLine {
+  id                 String  @id @default(cuid())
+  extraIssueId       String
+  itemId             String
+  sizeId             String?
+  quantity           Int
+  /// Giao dịch xuất kho (ISSUE, refType UNIFORM_EXTRA_ISSUE) — huỷ phiếu thì ghi VOID ngược lại.
+  stockTransactionId String? @unique
+
+  extraIssue UniformExtraIssue @relation(fields: [extraIssueId], references: [id], onDelete: Cascade)
+  item       UniformItem       @relation(fields: [itemId], references: [id])
+  size       UniformSize?      @relation(fields: [sizeId], references: [id])
+
+  @@index([extraIssueId])
+  @@map("uniform_extra_issue_lines")
+}
+
+model UniformExtraIssueRecipient {
+  id                 String  @id @default(cuid())
+  extraIssueId       String
+  employeeKey        String
+  employeeName       String
+  employeeCode       String?
+  /// Đơn vị Workday của người nhận lúc cấp — sự kiện gồm nhiều phòng ban (22/10/2026).
+  employeeDepartment String?
+  /// Món · size của người này: [{ itemId, sizeId, quantity }] — itemId là món THỰC rời kho.
+  items              Json    @default("[]")
+
+  extraIssue UniformExtraIssue @relation(fields: [extraIssueId], references: [id], onDelete: Cascade)
+
+  @@unique([extraIssueId, employeeKey])
+  @@index([employeeKey])
+  @@map("uniform_extra_issue_recipients")
+}
+
+// Thu ky bam "Da nhan" (BR-35)
+model UniformReceipt {
+  id               String   @id @default(cuid())
+  uniformRequestId String
+  confirmedById    String
+  confirmedAt      DateTime @default(now())
+  note             String?
+  /// Hệ thống tự xác nhận khi thư ký quá hạn (HC 12/10/2026) — confirmedById là thư ký phụ trách
+  isAuto           Boolean  @default(false)
+
+  uniformRequest UniformRequest @relation(fields: [uniformRequestId], references: [id], onDelete: Cascade)
+
+  @@index([uniformRequestId])
+  @@map("uniform_receipts")
+}
+
+// BR-60: moi lan doi trang thai phai ghi ai / luc nao / tu dau sang dau / ly do
+model UniformStatusHistory {
+  id               String   @id @default(cuid())
+  uniformRequestId String
+  lineId           String? // null = doi trang thai o cap yeu cau
+  fromStatus       String?
+  toStatus         String
+  actorId          String?
+  reason           String?
+  createdAt        DateTime @default(now())
+
+  uniformRequest UniformRequest @relation(fields: [uniformRequestId], references: [id], onDelete: Cascade)
+
+  @@index([uniformRequestId, createdAt])
+  @@map("uniform_status_history")
+}
+
+// ─── Kho (BR-50 → BR-52) ─────────────────────────────────────────────────────
+
+// BANG GHI DUY NHAT cua moi bien dong kho. Ton = tong quantity cua cac giao dich.
+// KHONG co bang so du sua tay duoc - so ton luon phai bang tong giao dich (BR-51).
+// ─── Phiếu kho (28/09/2026) ─────────────────────────────────────────────────
+// Một PHIẾU gom nhiều dòng (món × size) nhập/trả trong MỘT lần bấm. Mỗi dòng sinh
+// một giao dịch kho (refType = "STOCK_DOC", refId = id phiếu) ⇒ tồn vẫn là tổng
+// giao dịch như cũ. Sai thì HUỶ phiếu (giao dịch đảo ngược) rồi tạo lại — không
+// sửa/xoá giao dịch đã ghi.
+
+model UniformSupplier {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  taxCode     String?
+  phone       String?
+  note        String?
+  isActive    Boolean  @default(true)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  documents UniformStockDocument[]
+
+  @@map("uniform_suppliers")
+}
+
+model UniformStockDocument {
+  id           String    @id @default(cuid())
+  code         String    @unique // PNK-260928-001 · PXT-… · PNL-… · PKK-…
+  docType      String // RECEIPT (nhập từ NCC) | SUPPLIER_RETURN (trả NCC) | SITE_RETURN (nhận lại) | STOCKTAKE (kiểm kê)
+  docDate      DateTime
+  supplierId   String?
+  /// Nhận lại: công trường / người trả hàng về kho.
+  returnFrom   String?
+  /// Số hoá đơn / chứng từ của nhà cung cấp.
+  invoiceNo    String?
+  note         String?
+  status       String    @default("POSTED") // POSTED | VOIDED
+  voidReason   String?
+  voidedAt     DateTime?
+  voidedById   String?
+  /// Phiếu tạo lại thay cho phiếu này (Huỷ & tạo lại).
+  replacedById String?
+  createdById  String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  supplier UniformSupplier?           @relation(fields: [supplierId], references: [id])
+  lines    UniformStockDocumentLine[]
+
+  @@index([docType, docDate])
+  @@map("uniform_stock_documents")
+}
+
+model UniformStockDocumentLine {
+  id         String  @id @default(cuid())
+  documentId String
+  itemId     String
+  sizeId     String?
+  quantity   Int // dương — chiều theo loại phiếu. Kiểm kê: CHÊNH LỆCH có dấu (đếm − sổ)
+  /// Kiểm kê: số trên sổ lúc lập phiếu và số đếm thực tế.
+  systemQty  Int?
+  countedQty Int?
+
+  document UniformStockDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  item     UniformItem          @relation(fields: [itemId], references: [id])
+  size     UniformSize?         @relation(fields: [sizeId], references: [id])
+
+  @@index([documentId])
+  @@map("uniform_stock_document_lines")
+}
+
+model UniformStockTransaction {
+  id          String   @id @default(cuid())
+  itemId      String
+  sizeId      String?
+  trxType     String // RECEIPT | ISSUE | RETURN | ADJUST | SUPPLIER_RETURN | VOID
+  quantity    Int // duong = tang ton, am = giam ton
+  refType     String? // UNIFORM_ISSUE | PURCHASE | STOCKTAKE | STOCK_DOC
+  refId       String?
+  trxDate     DateTime @default(now())
+  createdById String
+  note        String?
+  createdAt   DateTime @default(now())
+
+  item  UniformItem   @relation(fields: [itemId], references: [id])
+  size  UniformSize?  @relation(fields: [sizeId], references: [id])
+  issue UniformIssue?
+
+  @@index([itemId, sizeId, trxDate])
+  @@index([trxType, trxDate])
+  @@map("uniform_stock_transactions")
+}
+
+// ─── Booking Request (Log for Bookings) ───────────────────────────────────────
+
+model BookingRequest {
+  id              String   @id @default(cuid())
+  roomId          String
+  room            Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  title           String
+  detail          String?
+  attendeesNumber Int?
+  status          String   @default("PENDING") // PENDING | APPROVED | REJECTED | CANCELLED | COMPLETED
+  startDate       DateTime @db.Timestamptz(3)
+  endDate         DateTime @db.Timestamptz(3)
+  msTeamsMeeting  String?
+  cc              Json?
+  attendees       Json?
+  external        String?
+  teabreakBudget  String?
+  rejectReason    String?  @map("reject_reason")
+
+  requesterId  String
+  requester    User        @relation("BookingRequester", fields: [requesterId], references: [id])
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+
+  bookingId String?  @unique
+  booking   Booking? @relation(fields: [bookingId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([requesterId])
+  @@index([roomId, startDate])
+  @@map("booking_requests")
+}
+
+// ─── Nhật ký module Đồng phục (BR-02) ────────────────────────────────────────
+// audit_logs của lõi EMS bắt buộc gắn một Request — không ghi được thay đổi chính
+// sách / kho / danh mục / phân quyền. Bảng này ghi MỌI thao tác ghi thành công
+// qua API của module: ai, lúc nào, dữ liệu trước → sau.
+model UniformAuditLog {
+  id         String   @id @default(cuid())
+  // Nhóm: CATALOG | POLICY | STOCK | EMPLOYEE | REQUEST | PERMISSION
+  area       String
+  // "PATCH /items/:id" — phương thức + đường dẫn mẫu
+  action     String
+  entityId   String?
+  actorId    String?
+  actorName  String?
+  before     Json?
+  after      Json?
+  // Dữ liệu người dùng gửi lên (đã bỏ trường nhạy cảm)
+  payload    Json?
+  statusCode Int
+  // Nhật ký thao tác để tra sự cố (Thy 05/11/2026): ghi cả thao tác LỖI + email, đường dẫn thật, IP, thời gian xử lý.
+  actorEmail String?
+  path       String?
+  ip         String?
+  durationMs Int?
+  error      String?
+  createdAt  DateTime @default(now())
+
+  @@index([area, createdAt])
+  @@index([statusCode, createdAt])
+  @@index([entityId])
+  @@index([createdAt])
+  @@map("uniform_audit_logs")
+}
+
+// Mỗi lần đồng bộ Workday (Power Automate) — job 05:00 hoặc ADMIN bấm tay.
+model UniformSyncRun {
+  id            String    @id @default(cuid())
+  kind          String // ORGS | EMPLOYEES
+  trigger       String // SCHEDULE | MANUAL
+  actorId       String?
+  startedAt     DateTime  @default(now())
+  finishedAt    DateTime?
+  ok            Boolean   @default(false)
+  totalReceived Int       @default(0)
+  synced        Int       @default(0)
+  skipped       Int       @default(0)
+  failed        Int       @default(0)
+  error         String?
+  // Tối đa 20 lỗi đầu tiên của từng bản ghi
+  errors        Json?
+
+  @@index([startedAt])
+  @@map("uniform_sync_runs")
+}
+
+// ĐỔI SIZE trước khi xác nhận nhận hàng (chốt 30/09/2026): thư ký cho NV mặc thử,
+// không vừa thì báo đổi CẢ DÒNG sang size khác. HC nhận lại áo cũ rồi mới gửi size
+// mới — một thao tác: kho +size cũ (RETURN), −size mới (ISSUE). Đổi 1 lấy 1 nên
+// không đụng định mức. Bảng này là lịch sử: dòng yêu cầu chỉ giữ size HIỆN TẠI.
+// TRẢ KHO / CHUYỂN NGƯỜI KHÁC món đã nhận (HC 02/11/2026) — nhân viên nghỉ việc chưa dùng áo.
+// Chỉ đồ CHƯA GIẶT, CÒN TAG: thư ký phải tích xác nhận, HC kiểm khi cầm hàng (đã dùng ⇒ từ chối).
+// Thư ký báo (REQUESTED) → HC xác nhận (DONE) hoặc từ chối (REJECTED). Khi DONE:
+//   RETURN   — kho +SL (phiếu RETURN), dòng gốc thêm một đợt cấp SỐ ÂM ⇒ mọi chỗ cộng "đã cấp" tự trừ.
+//   TRANSFER — kho không đổi; dòng gốc đợt số âm, người nhận có yêu cầu mới (source TRANSFER) đã nhận.
+model UniformHandback {
+  id              String    @id @default(cuid())
+  requestLineId   String
+  kind            String // RETURN | TRANSFER
+  quantity        Int
+  reason          String
+  unwornConfirmed Boolean   @default(false)
+  status          String    @default("REQUESTED") // REQUESTED | DONE | REJECTED
+  toEmployeeKey   String?
+  toEmployeeName  String?
+  toEmployeeCode  String?
+  toRequestId     String? // yêu cầu TRANSFER tạo cho người nhận khi HC duyệt
+  requestedById   String
+  requestedAt     DateTime  @default(now())
+  resolvedById    String?
+  resolvedAt      DateTime?
+  rejectReason    String?
+  /// Trả kho: phiếu Nhận lại (PNL) tự tạo khi HC xác nhận — một phiếu cho cả bộ một lần gửi (03/11/2026).
+  stockDocumentId String?
+  /// Trả kho: thư ký gửi hàng về P.HC bằng phiếu OM nào, ngày nào (18/11/2026).
+  returnOmCode    String?
+  returnShipDate  DateTime?
+
+  requestLine UniformRequestLine @relation(fields: [requestLineId], references: [id], onDelete: Cascade)
+
+  @@index([status, requestedAt])
+  @@index([requestLineId])
+  @@index([toEmployeeKey])
+  @@index([stockDocumentId])
+  @@map("uniform_handbacks")
+}
+
+model UniformSizeExchange {
+  id            String    @id @default(cuid())
+  requestLineId String
+  quantity      Int
+  fromSizeId    String?
+  toSizeId      String
+  reason        String
+  status        String    @default("REQUESTED") // REQUESTED | DONE | REJECTED
+  requestedById String
+  requestedAt   DateTime  @default(now())
+  resolvedById  String?
+  resolvedAt    DateTime?
+  rejectReason  String?
+  omCode        String?
+  deliveryDate  DateTime?
+
+  /// Thư ký gửi áo cũ về P.HC để đổi size: phiếu OM + ngày gửi (18/11/2026).
+  returnOmCode   String?
+  returnShipDate DateTime?
+
+  requestLine UniformRequestLine @relation(fields: [requestLineId], references: [id], onDelete: Cascade)
+
+  @@index([status, requestedAt])
+  @@index([requestLineId])
+  @@map("uniform_size_exchanges")
+}
+
+/// Cài đặt dùng chung của module đồng phục (key/value) — vd "renewal": cấp lại theo thâm niên.
+model UniformSetting {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  @@map("uniform_settings")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ─── BUSINESS TRIP MANAGEMENT MODULE (Phase 1 — append only, 22/10/2026) ─────
+// ═══════════════════════════════════════════════════════════════════════════════
+
+enum BtStatus {
+  DRAFT
+  WAITING_FOR_APPROVAL
+  REQUEST_UPDATE
+  WAITING_FOR_ADMINISTRATIVE
+  CONFIRMED
+  REJECTED
+  CANCELLED
+  CANCEL_REQUESTED
+  RESCHEDULE_REQUESTED
+}
+
+enum BtRegion {
+  NORTH
+  CENTRAL
+  SOUTHERN
+  ABROAD
+}
+
+// Yêu cầu 1: Mặc định chỉ dùng Máy bay (Flight). Giữ các giá trị cũ trong enum để không làm hỏng dữ liệu lịch sử
+enum BtTransport {
+  FLIGHTS
+}
+
+enum BtTicketClass {
+  ECONOMY
+  BUSINESS
+}
+
+enum BtStayType {
+  PUBLIC_HOUSE
+  HOTEL
+}
+
+enum BtChangeType {
+  UPDATE_SCHEDULE
+  CANCEL_TRIP
+}
+
+// 1. Đơn đăng ký công tác chính
+model BusinessTripRequest {
+  id         String  @id @default(cuid())
+  code       String  @unique // Mã hiển thị: BT-2026-0001
+  requestKey String  @unique @default(uuid()) // GUID đồng bộ hệ thống cũ
+  title      String
+  purpose    String? @db.Text
+
+  departmentId         String?
+  department           Department? @relation("BtDepartment", fields: [departmentId], references: [id])
+  costCenterCode       String?
+  departureRegion      BtRegion    @default(SOUTHERN)
+  administrativeRegion BtRegion    @default(SOUTHERN)
+
+  status      BtStatus @default(DRAFT)
+  currentStep Int      @default(1)
+  totalSteps  Int      @default(2)
+
+  provisionalTicketSentAt DateTime?
+  calendarEventId         String?
+  adminAttachments        Json?     @default("[]")
+  adminUploadedAt         DateTime?
+
+  // Phase 12: Luồng phê duyệt Đổi vé & Hủy chuyến
+  cancelReason          String?   @db.Text
+  rescheduleReason      String?   @db.Text
+  cancelRequestedAt     DateTime?
+  rescheduleRequestedAt DateTime?
+  actionApprovedBy      String?
+  actionApprovedAt      DateTime?
+  previousStatus        String?
+
+  // Phase 13: Luồng "Yêu cầu sửa" & "Gửi lại phê duyệt" (Request Revision & Resubmit)
+  revisionReason        String?   @db.Text
+  previousSnapshot      Json?
+  isResubmitted         Boolean   @default(false)
+  resubmittedAt         DateTime?
+
+  requesterId String
+  requester   User   @relation("BtRequester", fields: [requesterId], references: [id])
+  createdById String
+  creator     User   @relation("BtCreator", fields: [createdById], references: [id])
+
+  estimatePlaneCost Decimal @default(0) @db.Decimal(14, 2)
+  estimateHotelCost Decimal @default(0) @db.Decimal(14, 2)
+  estimateOtherCost Decimal @default(0) @db.Decimal(14, 2)
+  totalEstimateCost Decimal @default(0) @db.Decimal(14, 2)
+  actualCost        Decimal @default(0) @db.Decimal(14, 2)
+  totalCostNote     String? @db.Text // Ghi chú tổng kinh phí của Hành chính
+
+  // Công tác Nước ngoài: Phiếu đăng ký công tác đính kèm
+  foreignTripFormUrl String?
+
+  hasCarBooking  Boolean @default(false)
+  carBookingNote String? @db.Text
+  note           String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  participants   BusinessTripParticipant[]
+  itineraries    BusinessTripItinerary[]
+  stays          BusinessTripStay[]
+  carRequests    BusinessTripCarRequest[]
+  approvalLogs   BusinessTripApprovalLog[]
+  changeRequests BusinessTripChangeRequest[]
+  expenseClaims  BusinessTripExpenseClaim[]
+
+  @@index([status])
+  @@index([requesterId])
+  @@index([createdById])
+  @@index([departmentId])
+  @@index([departureRegion])
+  @@index([createdAt])
+  @@map("business_trip_requests")
+}
+
+// 2. Danh sách nhân sự tham gia chuyến đi
+model BusinessTripParticipant {
+  id     String              @id @default(cuid())
+  tripId String
+  trip   BusinessTripRequest @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  userId         String?
+  user           User?     @relation("BtParticipantUser", fields: [userId], references: [id])
+  employeeCode   String?
+  fullName       String
+  dateOfBirth    DateTime?
+  businessEmail  String
+  phoneNumber    String?
+  jobTitle       String?
+  departmentName String?
+  employeeRank   String? // Cấp bậc để tính định mức: Manager, Specialist, Staff
+  costCenterCode String?
+
+  haveVisa       Boolean   @default(false)
+  passportNumber String?
+  idCardNumber   String?   // Số CCCD
+  cccdExpiryDate DateTime? // Ngày hết hạn CCCD
+
+  lineManagerEmail String?
+  deptHeadEmail    String?
+
+  createdAt DateTime @default(now())
+
+  @@index([tripId])
+  @@index([businessEmail])
+  @@map("business_trip_participants")
+}
+
+// 3. Lịch trình di chuyển (chặng bay)
+model BusinessTripItinerary {
+  id     String              @id @default(cuid())
+  tripId String
+  trip   BusinessTripRequest @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  transport     BtTransport   @default(FLIGHTS)
+  ticketClass   BtTicketClass @default(ECONOMY)
+  fromLocation  String
+  toLocation    String
+  departureTime DateTime
+  isReturnTrip  Boolean       @default(false)
+
+  passengerEmails Json @default("[]")
+
+  // Thông tin vé dự kiến (Provisional Ticket) do Hành chính gửi tham khảo
+  provisionalFlightNumber  String?
+  provisionalDepartureTime DateTime?
+  provisionalNote          String?   @db.Text
+
+  // Thông tin do Hành chính hoàn thiện
+  bookingCode         String?  // Mã đặt chỗ (PNR)
+  pnr                 String?  // Mã đặt chỗ (alias đồng bộ với bookingCode)
+  flightNumber        String?
+  flightCode          String?  // Mã máy bay
+  estimatedTime       String?  // Giờ dự kiến
+  ticketNote          String?  @db.Text // Ghi chú chặng
+  ticketPrice         Decimal? @db.Decimal(14, 2) // Giá tiền chặng
+  ticketFileUrl       String?  // File vé đính kèm
+  actualCost          Decimal? @db.Decimal(14, 2)
+  adminNotes          String?  @db.Text
+  ticketAttachmentUrl String?
+
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tripId])
+  @@map("business_trip_itineraries")
+}
+
+// 4. Nhu cầu lưu trú (Nhà công vụ hoặc Khách sạn)
+model BusinessTripStay {
+  id     String              @id @default(cuid())
+  tripId String
+  trip   BusinessTripRequest @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  stayType     BtStayType @default(PUBLIC_HOUSE)
+  province     String?    // Danh mục tỉnh thành: HP, HN, ĐN, VT, HCM
+  location     String
+  checkInDate  DateTime
+  checkOutDate DateTime
+  totalNights  Int        @default(1)
+
+  passengerEmails Json @default("[]")
+
+  // Nếu là Nhà công vụ nội bộ
+  officialHouseBedId String?
+  officialHouseBed   OfficialHouseBed? @relation(fields: [officialHouseBedId], references: [id])
+
+  // Nếu là Khách sạn ngoài / Kết quả xác nhận của Hành chính
+  hotelName           String?
+  confirmedHotelName  String?  // Tên Khách sạn / Nhà công vụ do Hành chính chốt
+  bookingCode         String?  // Mã đặt phòng (optional)
+  hotelPreferenceNote String?  @db.Text // Ghi chú tên khách sạn mong muốn
+  roomStandard        String?
+  budgetPerNight      Decimal? @db.Decimal(14, 2)
+  actualCost          Decimal? @default(0) @db.Decimal(14, 2)
+  adminNotes          String?  @db.Text
+
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tripId])
+  @@index([officialHouseBedId])
+  @@map("business_trip_stays")
+}
+
+// 5. Yêu cầu xe đưa đón công tác
+model BusinessTripCarRequest {
+  id     String              @id @default(cuid())
+  tripId String
+  trip   BusinessTripRequest @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  pickupPoint        String
+  dropoffPoint       String
+  startTime          DateTime
+  endTime            DateTime
+  numberOfPassengers Int      @default(1)
+  isRoundTrip        Boolean  @default(false)
+  isOvernight        Boolean  @default(false)
+
+  carMethod         String? // COMPANY_CAR | RENTAL_CAR
+  assignedCarNumber String?
+  driverName        String?
+  driverPhone       String?
+  status            String  @default("PENDING") // PENDING | ASSIGNED | COMPLETED | CANCELLED
+  adminNotes        String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tripId])
+  @@map("business_trip_car_requests")
+}
+
+// 6. Lịch sử phê duyệt (Approval Timeline Log)
+model BusinessTripApprovalLog {
+  id     String              @id @default(cuid())
+  tripId String
+  trip   BusinessTripRequest @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  step       Int
+  stepName   String // "Create Request" | "Line Manager Approval" | "Administrative Processing"...
+  actorId    String?
+  actor      User?    @relation("BtLogActor", fields: [actorId], references: [id])
+  actorEmail String
+  actorName  String
+  action     String // SUBMITTED | APPROVED | REJECTED | REQUEST_UPDATE | CONFIRMED
+  comment    String?  @db.Text
+  recordTime DateTime @default(now())
+
+  @@index([tripId])
+  @@index([actorEmail])
+  @@map("business_trip_approval_logs")
+}
+
+// 7. Yêu cầu thay đổi / Hủy chuyến công tác (Change Request)
+model BusinessTripChangeRequest {
+  id     String              @id @default(cuid())
+  tripId String
+  trip   BusinessTripRequest @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  classify      BtChangeType @default(UPDATE_SCHEDULE)
+  reason        String       @db.Text
+  requestedById String
+  requestedBy   User         @relation("BtChangeRequester", fields: [requestedById], references: [id])
+
+  status         String  @default("WAITING_ADMIN") // WAITING_ADMIN | WAITING_APPROVAL | APPROVED | REJECTED
+  adminNotes     String? @db.Text
+  additionalCost Decimal @default(0) @db.Decimal(14, 2)
+  jsonFlow       Json    @default("[]")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tripId])
+  @@map("business_trip_change_requests")
+}
+
+// 8. Nhà công vụ Coteccons (Official Houses — Hà Nội & Đà Nẵng)
+model OfficialHouse {
+  id          String   @id @default(cuid())
+  name        String
+  region      BtRegion @default(CENTRAL)
+  address     String
+  location    String
+  totalArea   String?
+  facilities  String?  @db.Text
+  description String?  @db.Text
+  isActive    Boolean  @default(true)
+
+  rooms     OfficialHouseRoom[]
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  @@map("official_houses")
+}
+
+model OfficialHouseRoom {
+  id         String        @id @default(cuid())
+  houseId    String
+  house      OfficialHouse @relation(fields: [houseId], references: [id], onDelete: Cascade)
+  roomName   String
+  capacity   Int           @default(2)
+  isBookable Boolean       @default(true)
+
+  beds      OfficialHouseBed[]
+  createdAt DateTime           @default(now())
+
+  @@index([houseId])
+  @@map("official_house_rooms")
+}
+
+model OfficialHouseBed {
+  id         String            @id @default(cuid())
+  roomId     String
+  room       OfficialHouseRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  bedName    String
+  isBookable Boolean           @default(true)
+
+  stays     BusinessTripStay[]
+  createdAt DateTime           @default(now())
+
+  @@index([roomId])
+  @@map("official_house_beds")
+}
+
+// 9. Chính sách định mức khách sạn theo cấp bậc
+model BtBudgetPolicy {
+  id                String   @id @default(cuid())
+  employeeRank      String   @unique // "Quản lý cấp cao", "Chuyên viên - 01", "Nhân viên - 01"...
+  maxBudgetPerNight Decimal? @db.Decimal(14, 2) // VND/đêm, null = không giới hạn
+  typeCost          String   @default("Hotel")
+  currency          String   @default("VND")
+  note              String?
+  updatedAt         DateTime @updatedAt
+
+  @@map("bt_budget_policies")
+}
+
+// 10. Danh sách ngoại lệ phê duyệt (Approval Exception)
+model BtApprovalException {
+  id            String   @id @default(cuid())
+  userEmail     String   @unique
+  userName      String
+  approverEmail String
+  approverName  String
+  levelApproval Int      @default(1) // 0: tự duyệt, 1: 1 cấp, 2: 2 cấp
+  note          String?
+  updatedAt     DateTime @updatedAt
+
+  @@map("bt_approval_exceptions")
+}
+
+// ── Business Trip Phase 8: Expense Claims (Tạm ứng & Quyết toán công tác phí) ──
+
+enum BusinessTripExpenseStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  PAID
+}
+
+enum BusinessTripExpenseCategory {
+  FLIGHT
+  HOTEL
+  PUBLIC_HOUSE
+  TAXI
+  MEAL_ALLOWANCE
+  OTHER
+}
+
+// 11. Bảng kê Tạm ứng & Quyết toán công tác phí
+model BusinessTripExpenseClaim {
+  id     String              @id @default(cuid())
+  tripId String
+  trip   BusinessTripRequest @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  status BusinessTripExpenseStatus @default(DRAFT)
+
+  advanceAmount       Decimal @default(0) @db.Decimal(14, 2)
+  totalActualAmount   Decimal @default(0) @db.Decimal(14, 2)
+  netSettlementAmount Decimal @default(0) @db.Decimal(14, 2)
+  currency            String  @default("VND")
+
+  notes           String? @db.Text
+  rejectionReason String? @db.Text
+
+  submittedById String?
+  submittedBy   User?     @relation("BtExpenseSubmittedBy", fields: [submittedById], references: [id])
+  submittedAt   DateTime?
+
+  reviewedById String?
+  reviewedBy   User?     @relation("BtExpenseReviewedBy", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+
+  paidAt DateTime?
+
+  items BusinessTripExpenseItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tripId])
+  @@index([status])
+  @@index([submittedById])
+  @@index([reviewedById])
+  @@map("business_trip_expense_claims")
+}
+
+// 12. Chi tiết từng hóa đơn / khoản chi quyết toán
+model BusinessTripExpenseItem {
+  id      String                   @id @default(cuid())
+  claimId String
+  claim   BusinessTripExpenseClaim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+
+  category      BusinessTripExpenseCategory @default(OTHER)
+  amount        Decimal                     @db.Decimal(14, 2)
+  currency      String                      @default("VND")
+  invoiceNumber String?
+  invoiceDate   DateTime?
+  attachmentUrl String?
+  note          String?                     @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([claimId])
+  @@index([category])
+  @@map("business_trip_expense_items")
+}
+
+/// MAIL NHÓM (Thy 30/10/2026 — HC: team Tuyển dụng có người nghỉ / thay thì sao): HC thêm một mail nhóm
+/// (Microsoft 365 Group / Distribution list) như một "người" ở trang Phân quyền rồi gán vai trò, phạm vi như
+/// thường. Thông báo gửi vào mail nhóm; ai đang là thành viên (đọc từ Microsoft Graph mỗi sáng) đăng nhập
+/// thì nhận vai trò Thư ký / Tuyển dụng + phạm vi của nhóm. userId = tài khoản User có email = mail nhóm.
+model UniformMailGroup {
+  userId      String    @id
+  graphId     String?
+  displayName String?
+  lastSyncAt  DateTime?
+  /// Lần đọc Graph gần nhất lỗi (chưa cấp quyền, không phải nhóm…) — giữ danh sách thành viên cũ.
+  lastError   String?
+  createdById String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  members UniformMailGroupMember[]
+
+  @@map("uniform_mail_groups")
+}
+
+model UniformMailGroupMember {
+  id          String  @id @default(cuid())
+  groupUserId String
+  /// Email thành viên, chữ thường — khớp email đăng nhập SSO.
+  email       String
+  name        String?
+
+  group UniformMailGroup @relation(fields: [groupUserId], references: [userId], onDelete: Cascade)
+
+  @@unique([groupUserId, email])
+  @@index([email])
+  @@map("uniform_mail_group_members")
+}
+
+/// Đã nhắc người mới chưa tạo yêu cầu (Thy 31/10/2026): D3 = nhắc người tạo sau 3 ngày làm việc (T2–T7),
+/// D7 = báo HC sau 7 ngày. Mỗi nhân viên mỗi mốc một lần.
+model UniformNewHireReminder {
+  id         String   @id @default(cuid())
+  employeeId String
+  stage      String
+  /// Email đã nhận mail nhắc, cách nhau dấu phẩy (rỗng = không có ai phụ trách).
+  recipients String?
+  sentAt     DateTime @default(now())
+
+  @@unique([employeeId, stage])
+  @@map("uniform_newhire_reminders")
+}
+
+// ─── Stationery Management (Văn phòng phẩm) ───────────────────────────────────
+
+model StationeryItem {
+  id             String   @id @default(cuid())
+  code           String?  @unique @map("code") // Mã kho PowerApps (SM_Warehouse_New.ID) — khóa đồng bộ duy nhất
+  name           String   @map("name")
+  category       String   @map("category") // e.g. "BẤM KIM/ BẤM LỖ"
+  unit           String   @map("unit") // e.g. "Cái", "Hộp"
+  unitPrice      Float    @default(0) @map("unit_price")
+  specOrigin     String?  @map("spec_origin") // SpecificationAndOrigin
+  totalAvailable Int?     @map("total_available")
+  status         String   @default("Available") @map("status") // "Available" | "Unavailable"
+  isAvailable    Boolean  @default(true) @map("is_available")
+  itemType       String   @default("VPP") @map("item_type")
+  hidden         Boolean  @default(false) @map("hidden")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  requestItems   StationeryRequestItem[]
+  transactions   StationeryTransaction[]
+
+  @@index([category])
+  @@index([isAvailable])
+  @@index([name])
+  @@map("stationery_items")
+}
+
+model StationeryRequest {
+  id                    String   @id @default(cuid())
+  requestCode           String   @unique @map("request_code") // e.g. "VPP-20261107-0001"
+  requesterId           String?  @map("requester_id") // null = đơn PowerApps cũ không khớp được User theo email
+  requester             User?    @relation("StationeryRequester", fields: [requesterId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  // Snapshot user information
+  userName              String   @map("user_name")
+  userEmail             String   @map("user_email")
+  department            String?  @map("department") // Org
+  jobTitle              String?  @map("job_title")
+  mobilePhone           String?  @map("mobile_phone")
+  directSupervisorId    String?  @map("direct_supervisor_id")
+  directSupervisorName  String?  @map("direct_supervisor_name")
+  directSupervisorEmail String?  @map("direct_supervisor_email")
+
+  // Location information
+  area                  String   @map("area") // "Miền Nam" | "Miền Bắc"
+  address               String?  @map("address")
+  floor                 String?  @map("floor")
+
+  // Purpose & Attachment
+  purpose               String   @map("purpose")
+  attachments           Json?    @map("attachments") // Array of { name, url, size }
+
+  // Cost & Status
+  totalAmount           Float    @default(0) @map("total_amount")
+  status                String   @default("PENDING_APPROVAL") @map("status") // PENDING_APPROVAL | APPROVED | REJECTED | RETURNED | CANCELLED | COMPLETED
+
+  // Approval information
+  approverId            String?  @map("approver_id")
+  approver              User?    @relation("StationeryApprover", fields: [approverId], references: [id])
+  approverName          String?  @map("approver_name")
+  approvedAt            DateTime? @map("approved_at")
+  rejectedAt            DateTime? @map("rejected_at")
+  rejectReason          String?  @map("reject_reason")
+
+  // Luồng duyệt 2 cấp (migration 20261215100000)
+  currentStep           Int       @default(1) @map("current_step")
+  totalSteps            Int       @default(2) @map("total_steps")
+  submitRound           Int       @default(1) @map("submit_round")
+  returnedAt            DateTime? @map("returned_at")
+  returnReason          String?   @map("return_reason")
+  cancelledAt           DateTime? @map("cancelled_at")
+  cancelledById         String?   @map("cancelled_by_id")
+  cancelledByName       String?   @map("cancelled_by_name")
+  cancelReason          String?   @map("cancel_reason")
+
+  // Dữ liệu cũ từ PowerApps (migration 20261215110000) — null với đơn tạo trên EMS
+  legacySpId            String?   @unique @map("legacy_sp_id") // SM_List_Request.ID
+  employeeCode          String?   @map("employee_code")
+  requestType           String?   @map("request_type") // NEW | URGENT | LATE
+  currentStepName       String?   @map("current_step_name")
+  deadlineStock         DateTime? @map("deadline_stock")
+  deadlineVendor        DateTime? @map("deadline_vendor")
+  completedAt           DateTime? @map("completed_at")
+  comment               String?   @map("comment")
+
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  items                 StationeryRequestItem[]
+  approvalSteps         StationeryApprovalStep[]
+
+  @@index([requesterId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("stationery_requests")
+}
+
+model StationeryRequestItem {
+  id         String            @id @default(cuid())
+  requestId  String            @map("request_id")
+  request    StationeryRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  itemId     String?           @map("item_id")
+  item       StationeryItem?   @relation(fields: [itemId], references: [id], onDelete: SetNull)
+
+  itemName   String            @map("item_name")
+  itemCode   String?           @map("item_code")
+  category   String?           @map("category")
+  unit       String            @map("unit")
+  unitPrice  Float             @default(0) @map("unit_price")
+  quantity   Int               @default(1) @map("quantity")
+  totalPrice Float             @default(0) @map("total_price")
+
+  // Dữ liệu cũ từ PowerApps (migration 20261215110000)
+  specOrigin      String?  @map("spec_origin")
+  note            String?  @map("note")
+  itemStatus      String?  @map("item_status") // PENDING | APPROVED | DECLINED | COMPLETE_NEW | COMPLETE_ALL
+  warehouseStatus String?  @map("warehouse_status") // Available | Unavailable (tại thời điểm đặt)
+  isWarehouseNew  Boolean  @default(false) @map("is_warehouse_new")
+  reuseQuantity   Int?     @map("reuse_quantity")
+  newQuantity     Int?     @map("new_quantity")
+
+  createdAt  DateTime          @default(now()) @map("created_at")
+
+  @@index([requestId])
+  @@index([itemId])
+  @@map("stationery_request_items")
+}
+
+model StationeryTransaction {
+  id           String          @id @default(cuid())
+  itemId       String?         @map("item_id")
+  item         StationeryItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  itemCode     String?         @map("item_code")
+  itemName     String          @map("item_name")
+  type         String          @map("type") // "IN" (Nhập kho) | "OUT" (Xuất kho) | "ADJUST" (Điều chỉnh)
+  quantity     Int             @map("quantity") // Số lượng nhập (+), xuất (-)
+  balanceAfter Int?            @map("balance_after") // Tồn kho sau giao dịch
+  requestId    String?         @map("request_id") // ID yêu cầu (nếu là xuất theo yêu cầu VPP)
+  requestCode  String?         @map("request_code") // Mã phiếu VPP (VD: VPP-20261107-0001)
+  reason       String?         @map("reason") // Lý do / diễn giải chi tiết
+  actorId      String?         @map("actor_id") // ID người thực hiện
+  actorName    String?         @map("actor_name") // Tên người thực hiện
+  createdAt    DateTime        @default(now()) @map("created_at")
+
+  @@index([itemId])
+  @@index([type])
+  @@index([createdAt])
+  @@index([requestCode])
+  @@map("stationery_transactions")
+}
+
+// Bước duyệt VPP (migration 20261215100000 + unique 20261215110000)
+model StationeryApprovalStep {
+  id             String            @id @default(cuid())
+  requestId      String            @map("request_id")
+  request        StationeryRequest @relation(fields: [requestId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  round          Int               @default(1) @map("round")
+  stepNumber     Int               @map("step_number")
+  stepName       String            @map("step_name")
+  approverType   String            @map("approver_type") // SUPERVISOR | ADMIN
+  assignedUserId String?           @map("assigned_user_id") // null = giữ snapshot khi không khớp User
+  assignedName   String?           @map("assigned_name")
+  status         String            @default("PENDING") @map("status") // PENDING | APPROVED | REJECTED | RETURNED | SKIPPED
+  actedById      String?           @map("acted_by_id")
+  actedByName    String?           @map("acted_by_name")
+  comment        String?           @map("comment")
+  actedAt        DateTime?         @map("acted_at")
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@unique([requestId, round, stepNumber])
+  @@index([requestId, status])
+  @@index([assignedUserId])
+  @@map("stationery_approval_steps")
+}
+
+// Cấu hình VPP (SM_Core_Data_Config: deadline_stock, deadline_vendor)
+model StationeryConfig {
+  id        String   @id @default(cuid())
+  key       String   @unique @map("key")
+  value     String   @map("value")
+  label     String?  @map("label")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("stationery_configs")
+}
+
+// Nhóm Hành chính duyệt bước 2 (SM_Administrative_Offices)
+model StationeryAdminOffice {
+  id           String   @id @default(cuid())
+  title        String   @map("title")
+  email        String   @unique @map("email")
+  userId       String?  @map("user_id")
+  employeeCode String?  @map("employee_code")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([userId])
+  @@map("stationery_admin_offices")
+}
+
+// ─── Chiến dịch đồng phục (áo cấp 1 lần) ─────────────────────────────────────
+// Thy 03–04/11/2026 (bản thiết kế artifact WxXPN4MvULUCmvapFMGMNx). Không tính định mức, không
+// trừ kho đồng phục thường. Món của chiến dịch là món riêng (tên + bộ size HC tự khai), KHÔNG
+// dùng UniformItem. Đơn vị = một thư ký (phạm vi của họ) hoặc nhóm đơn vị chưa có thư ký.
+
+/// status: DRAFT → OPEN → CLOSED (khoá sổ) → ORDERED (đã đặt NCC) → … ; CANCELLED.
+model UniformCampaign {
+  id            String    @id @default(cuid())
+  /// CD-YYMM-NNN, tự sinh khi tạo.
+  code          String    @unique
+  name          String
+  /// Ghi chú cho thư ký, hiện đầu trang đăng ký.
+  note          String?
+  /// Hạn chung; đơn vị có thể có hạn riêng (UniformCampaignUnit.deadline).
+  deadline      DateTime
+  status        String    @default("DRAFT")
+  includeSite   Boolean   @default(true)
+  includeOffice Boolean   @default(true)
+  /// Cho thư ký thêm người ngoài Workday (CTV, nhà thầu phụ, khách).
+  allowExternal Boolean   @default(false)
+  /// Ô "Đơn vị": rỗng = tất cả đơn vị thuộc khối đã chọn; có giá trị = chỉ các khoá đơn vị này (SEC:/ORG:/PRJ:).
+  unitKeys      String[]  @default([])
+  /// Tiêu chí lọc người nhận (Thy 09/11/2026). Cấp quản lý Workday L1…L8: null = không giới hạn đầu đó.
+  levelMin      Int?
+  levelMax      Int?
+  /// Nhóm nhân viên (18/11/2026): THU_VIEC / CHINH_THUC / INTERN / CO_VAN. Rỗng = thử việc + chính thức + cố vấn (không Intern).
+  workerTypes   String[]  @default([])
+  /// Ngày vào làm (Original_Hire_Date, thiếu thì Hire_Date) trong khoảng [hiredFrom, hiredTo]; null = không giới hạn.
+  hiredFrom     DateTime?
+  hiredTo       DateTime?
+  /// Số tháng làm việc tối thiểu (Thy 19/11/2026 — cho số lẻ, vd 5.8): tính từ ngày vào làm tới tenureCutoff
+  /// (trống = hôm nay). tenureUnit giữ "MONTH" (bản 18/11 có WEEK|YEAR).
+  tenureValue   Float?
+  tenureUnit    String?
+  /// Ngày giới hạn (Thy 19/11/2026): vào làm tới ngày này phải đủ tenureValue tháng; không nhập số tháng thì chỉ cần
+  /// vào làm trước hoặc trong ngày này.
+  tenureCutoff  DateTime?
+  /// Ngày đặt hàng NCC dự kiến (Thy 20/11/2026) — hiện cho thư ký biết hạn bổ sung người mới.
+  orderDate     DateTime?
+  /// Cho thư ký bổ sung NGƯỜI MỚI vào đơn khi rà soát (Thy 20/11/2026). Tắt ⇒ ẩn nút chọn size của người mới;
+  /// HC bật lại được bất cứ lúc nào (sếp duyệt cho người mới) rồi mở rà soát — vẫn MỘT kế hoạch, một danh sách.
+  allowNewHires Boolean   @default(true)
+  /// Bảng size: ONE = một file chung nam + nữ, SPLIT = hai file riêng, IN_SAMPLE = nằm chung file mẫu áo.
+  chartMode     String    @default("ONE")
+  supplierName  String?
+  /// Mã đơn đặt NCC hệ thống tự sinh khi ghi nhận đặt: CDD-YYMMDD-NNN.
+  orderCode     String?   @unique
+  poNumber      String?
+  etaDate       DateTime?
+  orderedAt     DateTime?
+  /// HC đã nhập số thực nhận từ NCC.
+  receivedAt    DateTime?
+  openedAt      DateTime?
+  closedAt      DateTime?
+  createdById   String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  items    UniformCampaignItem[]
+  files    UniformCampaignFile[]
+  units    UniformCampaignUnit[]
+  entries  UniformCampaignEntry[]
+  reserves UniformCampaignReserve[]
+  events   UniformCampaignEvent[]
+  docs     UniformCampaignDoc[]
+  reviews  UniformCampaignReview[]
+  specials UniformCampaignSpecial[]
+
+  @@index([status, createdAt])
+  @@map("uniform_campaigns")
+}
+
+/// sizeKind: SPLIT (form nam / form nữ, hai bộ size) | UNISEX (một bộ) | MALE | FEMALE | NONE (không size).
+model UniformCampaignItem {
+  id         String   @id @default(cuid())
+  campaignId String
+  name       String
+  sizeKind   String   @default("SPLIT")
+  sizesNam   String[]
+  sizesNu    String[]
+  sizesUni   String[]
+  /// Cho xin thêm: thư ký xin > 1 cái/người, ghi lý do, HC đồng ý từng người khi chốt.
+  allowExtra Boolean  @default(false)
+  maxExtra   Int      @default(2)
+  sortOrder  Int      @default(0)
+
+  campaign UniformCampaign        @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  entries  UniformCampaignEntry[]
+
+  @@index([campaignId, sortOrder])
+  @@map("uniform_campaign_items")
+}
+
+/// kind: SAMPLE (mẫu áo) | CHART (bảng size chung) | CHART_NAM | CHART_NU.
+model UniformCampaignFile {
+  id           String   @id @default(cuid())
+  campaignId   String
+  kind         String
+  fileName     String
+  mimeType     String
+  size         Int
+  storedName   String   @unique
+  uploadedById String?
+  /// Ảnh chứng từ ký nhận (kind RECEIPT) gắn với đơn vị — thư ký chụp khi xác nhận nhận hàng (Thy 09/11/2026).
+  unitId       String?
+  /// Ảnh chứng từ ký nhận của một lượt CẤP ĐẶC BIỆT (kind SPECIAL_RECEIPT, Thy 23/11/2026).
+  specialId    String?
+  createdAt    DateTime @default(now())
+
+  campaign UniformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, kind])
+  @@index([unitId])
+  @@index([specialId])
+  @@map("uniform_campaign_files")
+}
+
+/// Một đơn vị đăng ký. key = "SEC:<userId>" (đơn vị của một thư ký) hoặc "ORG:<orgId>" / "PRJ:<khoá dự án>"
+/// (chưa có thư ký). orgIds / deptNames = phạm vi nhân sự chụp lúc mở chiến dịch.
+/// status: NOREP | DRAFT | SENT | RETURNED | APPROVED | LATE.
+model UniformCampaignUnit {
+  id                String    @id @default(cuid())
+  campaignId        String
+  key               String
+  name              String
+  /// SITE (công trường) | BO (khối văn phòng)
+  kind              String
+  orgIds            String[]
+  deptNames         String[]
+  secretaryUserId   String?
+  secretaryName     String?
+  secretaryEmail    String?
+  /// Đồng thư ký: thư ký khác có CÙNG phạm vi (dự án có 2 Project Administrator) — gộp một đơn vị,
+  /// ai cũng đăng ký được và cùng nhận email. secretaryName = tên mọi người, nối bằng ", ".
+  coSecretaryIds    String[]  @default([])
+  coSecretaryEmails String[]  @default([])
+  status            String    @default("DRAFT")
+  /// Hạn riêng (Đổi hạn cho vài đơn vị); null = theo hạn chung.
+  deadline          DateTime?
+  sentAt            DateTime?
+  approvedAt        DateTime?
+  approvedById      String?
+  returnedAt        DateTime?
+  returnReason      String?
+  /// HC nhập thay (đơn vị chưa có thư ký).
+  proxyById         String?
+  lastRemindedAt    DateTime?
+  /// Gửi hàng về đơn vị: SENT (chờ thư ký nhận) | RECEIVED | ISSUE (báo vấn đề). null = chưa gửi.
+  shipStatus        String?
+  omCode            String?
+  shippedAt         DateTime?
+  receivedAt        DateTime?
+  /// Vấn đề thư ký báo khi nhận: [{ employeeKey, name, itemId, kind: SIZE|SHORT|DEFECT, size? }]
+  shipIssues        Json?
+  /// Địa chỉ giao nhận thư ký nhập khi Gửi HC (Thy 09/11/2026) — HC gửi hàng về đây. Chuỗi đầy đủ ghép từ các ô dưới.
+  deliveryAddress   String?
+  /// Tách ô (Thy 10/11/2026): người nhận, SĐT, tỉnh/thành + phường/xã (danh mục 34 tỉnh từ 01/07/2025), số nhà/đường.
+  deliveryName      String?
+  deliveryPhone     String?
+  deliveryProvince  String?
+  deliveryWard      String?
+  deliveryStreet    String?
+  /// Rà soát danh sách (Thy 09/11/2026): PENDING (chờ thư ký xem lại) | DONE; null = không có đợt nào đang mở.
+  reviewStatus      String?
+  reviewedAt        DateTime?
+  reviewedByName    String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  campaign UniformCampaign        @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  entries  UniformCampaignEntry[]
+
+  @@unique([campaignId, key])
+  @@index([secretaryUserId])
+  @@map("uniform_campaign_units")
+}
+
+/// Một dòng = một người × một món. Unique (chiến dịch, người, món) ⇒ một người chỉ nằm trong
+/// danh sách của MỘT đơn vị (đơn vị khác thấy "Đã có trong danh sách của …").
+model UniformCampaignEntry {
+  id            String   @id @default(cuid())
+  campaignId    String
+  unitId        String
+  itemId        String
+  /// PA:<id> (Workday) | EXT:<cuid> (người ngoài Workday do thư ký thêm)
+  employeeKey   String
+  employeeCode  String?
+  employeeName  String
+  /// Giới tính Workday NAM | NU (null = không rõ)
+  gender        String?
+  /// Form áo đã chọn NAM | NU | UNI (null = món không size)
+  form          String?
+  size          String?
+  /// Lý do không nhận (rỗng = có nhận).
+  declined      String?
+  /// Tổng số cái xin (> 1 = xin thêm) + lý do + HC trả lời: PENDING | APPROVED | ONE.
+  extraQty      Int?
+  extraReason   String?
+  extraDecision String?
+  /// Người ngoài Workday: { type, company, reason }
+  external      Json?
+  /// Rà soát (Thy 09/11/2026): QUIT | MOVED_OUT (Workday, không cấp) · MOVED_IN (chuyển đến, giữ size) · MANUAL (thư ký báo).
+  reviewFlag    String?
+  /// Ghi chú hiện cạnh tên: "Nghỉ việc từ 15/11/2026 (Workday)", "Chuyển đến từ Dự án X"…
+  reviewNote    String?
+  updatedById   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  campaign UniformCampaign     @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  unit     UniformCampaignUnit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  item     UniformCampaignItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, employeeKey, itemId])
+  @@index([unitId])
+  @@map("uniform_campaign_entries")
+}
+
+/// Dự phòng HC tự nhập theo món × form × size (món không size: form = "", size = "").
+model UniformCampaignReserve {
+  id         String @id @default(cuid())
+  campaignId String
+  itemId     String
+  form       String
+  size       String
+  qty        Int
+
+  campaign UniformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, itemId, form, size])
+  @@map("uniform_campaign_reserves")
+}
+
+/// Nhật ký chiến dịch: mở, gửi, chốt, trả lại, nhắc, đổi hạn, gán thư ký, khoá sổ…
+/// Một đợt rà soát danh sách (HC mở → thư ký xem lại → HC chốt). Mỗi đợt một dòng = lịch sử (Thy 09/11/2026).
+model UniformCampaignReview {
+  id           String    @id @default(cuid())
+  campaignId   String
+  round        Int
+  deadline     DateTime?
+  note         String?
+  openedAt     DateTime  @default(now())
+  openedById   String?
+  openedByName String?
+  /// Lúc mở: { quit, moved, out, restored, units }
+  openStats    Json?
+  closedAt     DateTime?
+  closedById   String?
+  closedByName String?
+  /// Lúc chốt: { units, confirmed, quit, movedIn, out, manual } — số người
+  closeStats   Json?
+
+  campaign UniformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, round])
+  @@map("uniform_campaign_reviews")
+}
+
+model UniformCampaignEvent {
+  id         String   @id @default(cuid())
+  campaignId String
+  unitId     String?
+  type       String
+  actorId    String?
+  actorName  String?
+  note       String?
+  data       Json?
+  createdAt  DateTime @default(now())
+
+  campaign UniformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, createdAt])
+  @@map("uniform_campaign_events")
+}
+
+/// Phiếu của tồn chiến dịch (Thy 03–04/11/2026). Mã tự sinh LOẠI-YYMMDD-NNN:
+///   CDN nhập (NCC giao về HC, NCC giao bù, đơn vị trả trực tiếp, nhận lại hàng trả)
+///   CDP phân bổ về đơn vị (gửi hàng, kèm mã OM)
+///   CDX xuất từ tồn (cấp người đến sau, đổi size, thay áo lỗi)
+///   CDT phiếu trả của thư ký (chờ HC nhận lại)
+/// type: RECEIVE | ALLOCATE | STOCK_IN | STOCK_OUT | RETURN.
+/// status: DONE | SENT (chờ thư ký nhận / chờ HC nhận lại) | RECEIVED | SHORT (HC báo thiếu) | CANCELLED.
+/// Số tồn = tổng qty (có dấu) các dòng còn hiệu lực — xem lib/uniform-campaign.ts stockEffect().
+model UniformCampaignDoc {
+  id            String    @id @default(cuid())
+  campaignId    String
+  code          String    @unique
+  type          String
+  /// Lý do: NCC | NCC_BU | RET_DIRECT | RET | LATE | SWAP | BAD | SPECIAL (cấp đặc biệt — UniformCampaignSpecial)
+  reason        String?
+  status        String    @default("DONE")
+  unitId        String?
+  unitName      String?
+  /// Người nhận (xuất từ tồn) / người trả.
+  recipient     String?
+  omCode        String?
+  /// Số phiếu giao của NCC / PO (tuỳ chọn, để đối chiếu).
+  externalNo    String?
+  note          String?
+  createdById   String?
+  createdByName String?
+  createdAt     DateTime  @default(now())
+  /// HC nhận lại áo cũ (đổi size) / nhận lại hàng trả / thư ký xác nhận nhận.
+  doneAt        DateTime?
+  doneById      String?
+  doneByName    String?
+
+  campaign UniformCampaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  lines    UniformCampaignDocLine[]
+
+  @@index([campaignId, createdAt])
+  @@index([unitId])
+  @@map("uniform_campaign_docs")
+}
+
+/// qty có dấu: + vào tồn, − ra khỏi tồn. pending = dòng chỉ tính khi phiếu chuyển RECEIVED
+/// (áo size cũ của phiếu đổi size, hàng trả của thư ký). good = false: áo hỏng, không cộng tồn.
+model UniformCampaignDocLine {
+  id           String  @id @default(cuid())
+  docId        String
+  itemId       String
+  form         String
+  size         String
+  qty          Int
+  pending      Boolean @default(false)
+  good         Boolean @default(true)
+  employeeKey  String?
+  employeeName String?
+  reason       String?
+
+  doc UniformCampaignDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@index([docId])
+  @@map("uniform_campaign_doc_lines")
+}
+
+model UniformCancelRequest {
+  id               String    @id @default(cuid())
+  uniformRequestId String
+  employeeKey      String?
+  employeeName     String?
+  reason           String
+  status           String    @default("REQUESTED") // REQUESTED | APPROVED | REJECTED | WITHDRAWN
+  requestedById    String
+  requestedAt      DateTime  @default(now())
+  resolvedById     String?
+  resolvedAt       DateTime?
+  rejectReason     String?
+  stockDocumentId  String?
+
+  uniformRequest UniformRequest @relation(fields: [uniformRequestId], references: [id], onDelete: Cascade)
+
+  @@index([status, requestedAt])
+  @@index([uniformRequestId])
+  @@map("uniform_cancel_requests")
+}
+
+model UniformCampaignSpecial {
+  id              String    @id @default(cuid())
+  campaignId      String
+  /// CDS-YYMMDD-NNN
+  code            String    @unique
+  /// REQUESTED | REJECTED | WITHDRAWN | SENT | RECEIVED | CANCELLED
+  status          String
+  /// SECRETARY (thư ký đề nghị) | HC (P.HC tự tạo)
+  source          String
+  /// SITE (gửi qua thư ký đơn vị) | HC (nhận trực tiếp tại P.HC)
+  delivery        String    @default("SITE")
+  /// PA:<id> (Workday) — null = người ngoài Workday (chỉ có tên)
+  employeeKey     String?
+  employeeCode    String?
+  employeeName    String
+  employeeDept    String?
+  itemId          String
+  form            String    @default("")
+  size            String    @default("")
+  qty             Int       @default(1)
+  /// Lý do / người duyệt (bắt buộc), vd "Theo chỉ đạo TGĐ".
+  reason          String
+  /// Đơn vị trong kế hoạch (nếu người nhận thuộc một đơn vị đã tham gia); null = đơn vị ngoài kế hoạch / P.HC.
+  unitId          String?
+  unitName        String?
+  secretaryUserId String?
+  secretaryName   String?
+  secretaryEmail  String?
+  requestedById   String
+  requestedByName String?
+  createdAt       DateTime  @default(now())
+  decidedAt       DateTime?
+  decidedById     String?
+  decidedByName   String?
+  /// Lý do từ chối / huỷ.
+  decisionNote    String?
+  /// Size đề nghị ban đầu khi P.HC duyệt sang size khác, vd "M".
+  requestedSize   String?
+  /// Phiếu xuất CDX tạo lúc duyệt.
+  docId           String?
+  docCode         String?
+  receivedAt      DateTime?
+  receivedById    String?
+  receivedByName  String?
+
+  campaign UniformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, status])
+  @@index([secretaryUserId, status])
+  @@map("uniform_campaign_specials")
+}
+
+// ─── Business Trip — Quyền theo bảng (Đợt 2, additive-only) ──────────────────
+
+/// Quyền Business Trip cấp cho từng user. `permission` phải thuộc catalog
+/// src/constants/business-trip-permissions.ts (validate ở tầng service).
+/// Không xóa bản ghi khi thu hồi: đặt revokedAt/revokedBy để giữ lịch sử audit.
+model UserPermission {
+  id         String    @id @default(cuid())
+  userId     String
+  permission String
+  grantedBy  String?
+  grantedAt  DateTime  @default(now())
+  expiresAt  DateTime?
+  revokedAt  DateTime?
+  revokedBy  String?
+
+  user User @relation("UserPermissionUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([permission, revokedAt])
+  @@map("user_permissions")
+}

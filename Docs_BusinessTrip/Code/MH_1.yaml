@@ -1,0 +1,226 @@
+Screens:
+  Screen1:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - cmbCombo_1:
+          Control: Classic/ComboBox@2.4.0
+          Properties:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            BorderThickness: =1
+            ChevronBackground: =RGBA(255, 255, 255, 1)
+            ChevronDisabledBackground: =RGBA(244, 244, 244, 1)
+            ChevronDisabledFill: =RGBA(166, 166, 166, 1)
+            ChevronFill: =RGBA(33, 33, 33, 1)
+            ChevronHoverBackground: =RGBA(212, 212, 212, 1)
+            ChevronHoverFill: =RGBA(33, 33, 33, 1)
+            Color: =RGBA(51, 51, 51, 1)
+            DisabledBorderColor: =Self.BorderColor
+            DisabledColor: =Self.Color
+            DisabledFill: =Self.Fill
+            DisplayFields: =["DisplayName","Mail"]
+            FocusedBorderThickness: =2
+            Font: =AppProfile.Font
+            Height: =40 * 1
+            HoverBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+            HoverColor: =RGBA(51, 51, 51, 1)
+            HoverFill: =RGBA(212, 212, 212, 1)
+            InputTextPlaceholder: ="Tìm & chọn"
+            Items: =Choices(EmployeeList.'Created By')
+            OnChange: =
+            PaddingBottom: =0
+            PaddingLeft: =10
+            PaddingRight: =10
+            PaddingTop: =0
+            PressedBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =AppProfile.Color.State.Primary
+            SearchFields: =["Claims"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =AppProfile.Color.State.Secondary
+            Size: =AppProfile.TextSize.Small
+            TabIndex: =-1
+            Width: =330 *1
+            X: =336
+            Y: =420
+      - lblLarge_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =AppProfile.Color.Other.Black
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =AppProfile.Font
+            Height: =49
+            Size: =AppProfile.TextSize.Large
+            Text: =LookUp(EmployeeList,BusinessEmail = cmbCombo_1.Selected.Email).OrgStructureName
+            Tooltip: =Self.Text
+            Width: =378
+            Wrap: =false
+            X: =336
+            Y: =481
+      - lblLarge_2:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =AppProfile.Color.Other.Black
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =AppProfile.Font
+            Height: =52
+            Size: =AppProfile.TextSize.Large
+            Text: |-
+              =With(
+                  {
+                      Temp_OrgStructureID: LookUp(EmployeeList,BusinessEmail = cmbCombo_1.Selected.Email).OrgStructureID
+                  },
+                  With(
+                      {
+                          Temp_ManagerID: LookUp(OrgStructureList,CustomID = Temp_OrgStructureID).ManagerID
+                      },
+                      LookUp(EmployeeList,CustomID = Temp_ManagerID).BusinessEmail
+                  )
+              )
+            Tooltip: =Self.Text
+            Width: =435
+            Wrap: =false
+            X: =336
+            Y: =531
+      - lblLarge_3:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =AppProfile.Color.Other.Black
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =AppProfile.Font
+            Height: =49
+            Size: =AppProfile.TextSize.Large
+            Text: ="Department:"
+            Tooltip: =Self.Text
+            Width: =183
+            Wrap: =false
+            X: =153
+            Y: =481
+      - lblLarge_4:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =AppProfile.Color.Other.Black
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =AppProfile.Font
+            Height: =52
+            Size: =AppProfile.TextSize.Large
+            Text: ="Department Lead:"
+            Tooltip: =Self.Text
+            Width: =183
+            Wrap: =false
+            X: =153
+            Y: =531
+      - GallerySearchOrg:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            Default: =Last(Self.AllItems)//If(CountRows(Search(Self.AllItems,cb_filter_20.SearchText,"Title"))<10,Last(Self.AllItems))
+            Height: =212
+            Items: =OrgStructureList
+            TemplatePadding: =0
+            TemplateSize: =100
+            Width: =173
+      - GallerySearchEmployee:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            Default: =Last(Self.AllItems)//If(CountRows(Search(Self.AllItems,Var_Search.Text,"Title","field_10"))<10,Last(Self.AllItems))
+            Height: =200
+            Items: =//EmployeeList
+            TemplatePadding: =0
+            TemplateSize: =100
+            Width: =156
+            X: =303
+      - lb_Search:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(51, 51, 51, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =""
+            X: =548
+            Y: =32
+      - lb_count_Employee:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(51, 51, 51, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =GallerySearchEmployee.AllItemsCount
+            X: =548
+            Y: =122
+      - lb_countOrg:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(51, 51, 51, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =GallerySearchOrg.AllItemsCount
+            X: =3
+            Y: =226
+      - Gallery1:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            Items: =
+            X: =40
+            Y: =40
+      - Label5:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(51, 51, 51, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: |-
+              =
+
+
+                      Last(
+                      SortByColumns(
+                          Filter(
+                              HistoryFlow,
+                              RequestKey = "10eb8c4d-e0fb-4ee0-817a-0745c218ac6f"
+                          ),
+                          "Step",
+                          SortOrder.Ascending
+                      )
+                  ).ActionBy.DisplayName
+            X: =60
+            Y: =60

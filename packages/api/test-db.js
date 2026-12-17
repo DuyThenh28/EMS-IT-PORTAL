@@ -1,0 +1,1 @@
+const { PrismaClient } = require('@prisma/client'); const prisma = new PrismaClient(); prisma.request.findMany({ where: { source: 'PUBLIC' }, select: { id: true, lookupPhrase: true }, orderBy: { createdAt: 'desc' }, take: 5 }).then(console.log).finally(() => prisma.$disconnect());

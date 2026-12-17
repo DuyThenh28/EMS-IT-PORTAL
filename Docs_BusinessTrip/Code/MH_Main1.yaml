@@ -1,0 +1,2579 @@
+Screens:
+  Screen_Main_1:
+    Properties:
+      Fill: =AppProfile.Color.State.Secondary
+      LoadingSpinnerColor: =AppProfile.Color.State.Primary
+      OnHidden: |-
+        =Set(Var_Menu, Sidebar_6.Default);
+        Clear(Col_HideCard)
+      OnVisible: |
+        =UpdateContext(
+            {
+                Var_Loading: false,
+                Var_ShowDialog: false,
+                Var_ShowDialogQRcode: false,
+                Var_Filter: {
+                    Status: cb_filter_12.Selected.Value,
+                    RequestBy: cb_filter_13.Selected.Email,
+                    FromDate: cb_filter_18.Value,
+                    ToDate: cb_filter_25.Value + 1,
+                    Area: cb_filter_19.Selected.Value,
+                    Department: cb_filter_24.Selected.OrgStructureName
+                },
+                Var_CountRow: Max(
+                    Var_CountRow,
+                    1
+                )
+            }
+        );
+    Children:
+      - Sidebar_6:
+          Control: CanvasComponent
+          ComponentName: Sidebar
+          Properties:
+            Color: =Color.White
+            CurrentIndicatorColor: =AppProfile.Color.State.Primary
+            Default: =1
+            Fill: =AppProfile.Color.State.Secondary
+            Height: |-
+              =If(
+                  Self.VerticalHorizontal,
+                  App.Height,
+                  !Var_Expand,
+                  50,
+                  105
+              )
+            HoverFill: =RGBA(255,255,255,10%)
+            Items: =Var_TableMenu
+            Logo: =logo
+            ScreenLogOut: =
+            SelectedFill: =RGBA(255,255,255,10%)
+            VerticalHorizontal: =Screen_Main_1.Size > 2
+            Width: =If(!Self.VerticalHorizontal,App.Width,!Var_Expand,70,200)
+      - MainContent_6:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =AppProfile.Color.Text.Line
+            Height: =Parent.Height-If(Sidebar_6.VerticalHorizontal,20,Self.Y+10)
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =If(Sidebar_6.VerticalHorizontal,0,8)
+            RadiusTopLeft: =8
+            RadiusTopRight: =If(Sidebar_6.VerticalHorizontal,0,8)
+            Width: =Parent.Width - If(Sidebar_6.VerticalHorizontal,Sidebar_6.Width,Self.X*2)
+            X: =If(Sidebar_6.VerticalHorizontal,Sidebar_6.Width,10)
+            Y: =10 + If(Sidebar_6.VerticalHorizontal,0,Sidebar_6.Height)
+          Children:
+            - HeaderContainer_6:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =50
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =5
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                  Y: =10
+                Children:
+                  - icon_1:
+                      Control: Image@2.2.3
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =AppProfile.TextSize.Medium * 1.6
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Image: =LookUp(Var_TableMenu,Id=Sidebar_6.Default).IconSelected
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        OnSelect: =true
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =Self.Height
+                  - lb_text_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        AutoHeight: =true
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        Color: =AppProfile.Color.Text.Title
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        FillPortions: =1
+                        Font: =AppProfile.Font
+                        FontWeight: =FontWeight.Bold
+                        Height: =0
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =//If(Var_System = MyProfile.Mail;Set(Debug;!Debug))
+                        Size: =AppProfile.TextSize.Medium
+                        Text: =LookUp(Var_TableMenu,Id=Sidebar_6.Default).Value
+                        Width: =200
+                        Wrap: =false
+                  - Btn_ExportData:
+                      Control: CanvasComponent
+                      ComponentName: ButtonCustom
+                      Properties:
+                        Buttons: |-
+                          ={
+                              Title: "⬇️ Export Data",
+                              //Icon: ic_Plus,
+                              Radius: 8,
+                              Shadow: true,
+                              //Type: "Primary"
+                              Type: "Standard"
+                          }
+                        Description: =""
+                        DisabledNotify: ="Button disabled"
+                        EnableButton: =true//Text(1234,1;"#,#.#") = "1,234.1" || Debug
+                        Height: =45
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        OnButtonSelect: |-
+                          =UpdateContext(
+                              {
+                                  Var_ShowDialog: true,
+                                  Var_Action: {Value: "Export"}
+                              }
+                          );{}
+                        OnCloseSelect: =false
+                        Theme: =AppProfile
+                        Visible: =Var_UserRole.Role = "Administrative Office" || MyProfile.Mail = Var_System
+                        Width: =Self.ButtonWidth
+                  - Btn_AddNew_3:
+                      Control: CanvasComponent
+                      ComponentName: ButtonCustom
+                      Properties:
+                        Buttons: |-
+                          ={
+                              Title: "Add New",
+                              Icon: ic_Plus,
+                              Radius: 8,
+                              Shadow: true,
+                              Type: "Primary"
+                              //Type: "Standard"
+                          }
+                        Description: =""
+                        DisabledNotify: ="Button disabled"
+                        EnableButton: =true//Text(1234,1;"#,#.#") = "1,234.1" || Debug
+                        Height: =45
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        OnButtonSelect: |-
+                          =ResetForm(Form_Request);
+                          NewForm(Form_Request);
+                          Navigate(
+                              Screen_Form,
+                              ScreenTransition.Fade,
+                              {
+                                  Var_DataRequest: Blank(),
+                                  Var_Loading: true
+                              }
+                          );{}
+                        OnCloseSelect: =false
+                        Theme: =AppProfile
+                        Width: =Self.ButtonWidth
+            - FilterContainer_6:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =50 + If(Var_ViewFilter,FilterPlus_Container_4.Height)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinWidth: =0
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =Parent.Width
+                Children:
+                  - Search_Container_4:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =50
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - SearchText_6:
+                            Control: CanvasComponent
+                            ComponentName: SearchText
+                            Properties:
+                              FillPortions: =1
+                              Height: =35
+                              HintText: ="Search..."
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =50
+                              Theme: |-
+                                ={
+                                    Font: Font.'Segoe UI',
+                                    TextSize: {
+                                        Small: 10,
+                                        Medium: 12,
+                                        Large: 14,
+                                        ExtraLarge: 18
+                                    },
+                                    Color: {
+                                        Text: {
+                                            Title: ColorValue("#304261"),
+                                            Content:  ColorValue("#2E2E2E"),
+                                            LineInput: ColorValue("#F7F7F7"),
+                                            Line: ColorValue("#ECEEF7")
+                                        },
+                                        State: {
+                                            Primary: ColorValue("#0095DA"),
+                                            Secondary: ColorValue("#808285"),
+                                            Success:  ColorValue("#28C76F"),
+                                            Danger: ColorValue("#EA5455"),
+                                            Warning: ColorValue("#FF9F43"),
+                                            Info: ColorValue("#00CFE8"),
+                                            Backgroud: RGBA(0,0,0,0.1)
+                                        },
+                                        Other: {
+                                            Black: ColorValue("#000000"),
+                                            White:  ColorValue("#FFFFFF"),
+                                            Pink: ColorValue("#FF6D99"),
+                                            Yellow: ColorValue("#FCB017"),
+                                            Teal: ColorValue("#20C997"),
+                                            Purple: ColorValue("#7367F0"),
+                                            Indigo: ColorValue("#374FC7")
+                                        }
+                                    }
+                                }
+                              Width: =300
+                              X: =809
+                              Y: =40
+                        - Btn_Refresh_3:
+                            Control: CanvasComponent
+                            ComponentName: ButtonCustom
+                            Properties:
+                              Buttons: |-
+                                ={
+                                    Title: "Refresh",
+                                    Icon: ic_Refresh,
+                                    Radius: 8,
+                                    Shadow: true,
+                                    Type: "Standard"
+                                }
+                              Description: =""
+                              DisabledNotify: ="Please check box to confirm"
+                              EnableButton: =true
+                              Height: =45
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =Self.ButtonWidth
+                              OnButtonSelect: |-
+                                =UpdateContext({Var_Loading: true});
+                                Refresh(RequestList);
+                                UpdateContext({Var_Loading: false});{}
+                              OnCloseSelect: =false
+                              Theme: =AppProfile
+                              Width: =Self.ButtonWidth
+                        - Btn_Filter_3:
+                            Control: CanvasComponent
+                            ComponentName: ButtonCustom
+                            Properties:
+                              Buttons: |-
+                                ={
+                                    Title: "Filter",
+                                    Icon: ic_Filter,
+                                    Radius: 8,
+                                    Shadow: true,
+                                    Type: "Standard"
+                                }
+                              Description: =""
+                              DisabledNotify: ="Please check box to confirm"
+                              EnableButton: =true
+                              Height: =45
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =Self.ButtonWidth
+                              OnButtonSelect: |-
+                                =UpdateContext({Var_ViewFilter: !Var_ViewFilter});{}
+                              OnCloseSelect: =false
+                              Theme: =AppProfile
+                              Width: =Self.ButtonWidth
+                  - FilterPlus_Container_4:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Field_Container_21.Y + Field_Container_21.Height
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =5
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        LayoutWrap: =true
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =Var_ViewFilter
+                      Children:
+                        - Field_Container_19:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Height: =60
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =170
+                              PaddingBottom: =2
+                              PaddingLeft: =2
+                              PaddingRight: =2
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - lblSmall_19:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Color: =AppProfile.Color.Other.Black
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Font: =AppProfile.Font
+                                    Height: =25
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =35
+                                    LayoutMinWidth: =0
+                                    OnSelect: =
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Area"
+                                    Tooltip: =Self.Text
+                                    Width: =100
+                                    Wrap: =false
+                                    X: =617
+                                    Y: =210
+                              - cb_filter_19:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    BorderColor: =RGBA(166, 166, 166, 1)
+                                    BorderThickness: =1
+                                    ChevronBackground: =RGBA(255, 255, 255, 1)
+                                    ChevronDisabledBackground: =RGBA(244, 244, 244, 1)
+                                    ChevronDisabledFill: =RGBA(166, 166, 166, 1)
+                                    ChevronFill: =RGBA(33, 33, 33, 1)
+                                    ChevronHoverBackground: =RGBA(212, 212, 212, 1)
+                                    ChevronHoverFill: =RGBA(33, 33, 33, 1)
+                                    Color: =AppProfile.Color.Text.Content
+                                    DisabledBorderColor: =Self.BorderColor
+                                    DisabledColor: =Self.Color
+                                    DisabledFill: =Self.Fill
+                                    DisplayFields: =["Value"]
+                                    FillPortions: =1
+                                    FocusedBorderThickness: =2
+                                    Font: =AppProfile.Font
+                                    Height: =33
+                                    HoverBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    HoverColor: =RGBA(51, 51, 51, 1)
+                                    HoverFill: =RGBA(212, 212, 212, 1)
+                                    InputTextPlaceholder: ="Select " & lblSmall_19.Text
+                                    Items: =Choices(RequestList.'Departure Area')
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnChange: |-
+                                      =UpdateContext({
+                                          Var_reset: false,
+                                          Var_Filter: {
+                                              Status: cb_filter_12.Selected.Value,
+                                              RequestBy: cb_filter_13.Selected.Email,
+                                              FromDate: cb_filter_18.Value,
+                                              ToDate: cb_filter_25.Value+1,
+                                              Area: cb_filter_19.Selected.Value,
+                                              Department: cb_filter_24.Selected.OrgStructureName
+                                          }
+                                      })
+                                    OnSelect: =
+                                    PaddingBottom: =0
+                                    PaddingLeft: =10
+                                    PaddingRight: =10
+                                    PaddingTop: =0
+                                    PressedBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =AppProfile.Color.State.Primary
+                                    Reset: =Var_reset
+                                    SearchFields: =["Value"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =AppProfile.Color.State.Secondary
+                                    SelectionTagFill: =Color.Transparent
+                                    Size: =AppProfile.TextSize.Small
+                                    TabIndex: =-1
+                                    Tooltip: =lblSmall_19.Text
+                                    Width: =170
+                        - Field_Container_15:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Height: =60
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =170
+                              PaddingBottom: =2
+                              PaddingLeft: =2
+                              PaddingRight: =2
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - lblSmall_8:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Color: =AppProfile.Color.Other.Black
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Font: =AppProfile.Font
+                                    Height: =25
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =35
+                                    LayoutMinWidth: =0
+                                    OnSelect: =
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Status"
+                                    Tooltip: =Self.Text
+                                    Width: =100
+                                    Wrap: =false
+                                    X: =617
+                                    Y: =210
+                              - cb_filter_12:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    BorderColor: =RGBA(166, 166, 166, 1)
+                                    BorderThickness: =1
+                                    ChevronBackground: =RGBA(255, 255, 255, 1)
+                                    ChevronDisabledBackground: =RGBA(244, 244, 244, 1)
+                                    ChevronDisabledFill: =RGBA(166, 166, 166, 1)
+                                    ChevronFill: =RGBA(33, 33, 33, 1)
+                                    ChevronHoverBackground: =RGBA(212, 212, 212, 1)
+                                    ChevronHoverFill: =RGBA(33, 33, 33, 1)
+                                    Color: =AppProfile.Color.Text.Content
+                                    DisabledBorderColor: =Self.BorderColor
+                                    DisabledColor: =Self.Color
+                                    DisabledFill: =Self.Fill
+                                    DisplayFields: =["Value"]
+                                    FillPortions: =1
+                                    FocusedBorderThickness: =2
+                                    Font: =AppProfile.Font
+                                    Height: =33
+                                    HoverBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    HoverColor: =RGBA(51, 51, 51, 1)
+                                    HoverFill: =RGBA(212, 212, 212, 1)
+                                    InputTextPlaceholder: ="Select " & lblSmall_8.Text
+                                    Items: =Choices(RequestList.Status)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnChange: |-
+                                      =UpdateContext({
+                                          Var_reset: false,
+                                          Var_Filter: {
+                                              Status: cb_filter_12.Selected.Value,
+                                              RequestBy: cb_filter_13.Selected.Email,
+                                              FromDate: cb_filter_18.Value,
+                                              ToDate: cb_filter_25.Value+1,
+                                              Area: cb_filter_19.Selected.Value,
+                                              Department: cb_filter_24.Selected.OrgStructureName
+                                          }
+                                      })
+                                    OnSelect: =
+                                    PaddingBottom: =0
+                                    PaddingLeft: =10
+                                    PaddingRight: =10
+                                    PaddingTop: =0
+                                    PressedBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =AppProfile.Color.State.Primary
+                                    Reset: =Var_reset
+                                    SearchFields: =["Value"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =AppProfile.Color.State.Secondary
+                                    SelectionTagFill: =Color.Transparent
+                                    Size: =AppProfile.TextSize.Small
+                                    TabIndex: =-1
+                                    Tooltip: =lblSmall_8.Text
+                                    Width: =170
+                        - Field_Container_16:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Height: =60
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =170
+                              PaddingBottom: =2
+                              PaddingLeft: =2
+                              PaddingRight: =2
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - lblSmall_9:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Color: =AppProfile.Color.Other.Black
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Font: =AppProfile.Font
+                                    Height: =25
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =35
+                                    LayoutMinWidth: =0
+                                    OnSelect: =
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Request of"
+                                    Tooltip: =Self.Text
+                                    Width: =120
+                                    Wrap: =false
+                                    X: =617
+                                    Y: =210
+                              - cb_filter_13:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    BorderColor: =RGBA(166, 166, 166, 1)
+                                    BorderThickness: =1
+                                    ChevronBackground: =RGBA(255, 255, 255, 1)
+                                    ChevronDisabledBackground: =RGBA(244, 244, 244, 1)
+                                    ChevronDisabledFill: =RGBA(166, 166, 166, 1)
+                                    ChevronFill: =RGBA(33, 33, 33, 1)
+                                    ChevronHoverBackground: =RGBA(212, 212, 212, 1)
+                                    ChevronHoverFill: =RGBA(33, 33, 33, 1)
+                                    Color: =AppProfile.Color.Text.Content
+                                    DisabledBorderColor: =Self.BorderColor
+                                    DisabledColor: =Self.Color
+                                    DisabledFill: =Self.Fill
+                                    DisplayFields: =["DisplayName","Email","Picture"]
+                                    FillPortions: =1
+                                    FocusedBorderThickness: =2
+                                    Font: =AppProfile.Font
+                                    Height: =33
+                                    HoverBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    HoverColor: =RGBA(51, 51, 51, 1)
+                                    HoverFill: =RGBA(212, 212, 212, 1)
+                                    InputTextPlaceholder: ="Select " & lblSmall_9.Text
+                                    Items: =Choices(RequestList.RequestBy)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnChange: |-
+                                      =UpdateContext({
+                                          Var_reset: false,
+                                          Var_Filter: {
+                                              Status: cb_filter_12.Selected.Value,
+                                              RequestBy: cb_filter_13.Selected.Email,
+                                              FromDate: cb_filter_18.Value,
+                                              ToDate: cb_filter_25.Value+1,
+                                              Area: cb_filter_19.Selected.Value,
+                                              Department: cb_filter_24.Selected.OrgStructureName
+                                          }
+                                      })
+                                    OnSelect: =
+                                    PaddingBottom: =0
+                                    PaddingLeft: =10
+                                    PaddingRight: =10
+                                    PaddingTop: =0
+                                    PressedBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =AppProfile.Color.State.Primary
+                                    Reset: =Var_reset
+                                    SearchFields: =["Email"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =AppProfile.Color.State.Secondary
+                                    SelectionTagFill: =Color.Transparent
+                                    Size: =AppProfile.TextSize.Small
+                                    TabIndex: =-1
+                                    Tooltip: ="Loại chỉ tiêu"
+                                    Width: =170
+                        - Field_Container_17:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Height: =60
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =170
+                              PaddingBottom: =2
+                              PaddingLeft: =2
+                              PaddingRight: =2
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =280
+                            Children:
+                              - lblSmall_17:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Color: =AppProfile.Color.Other.Black
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Font: =AppProfile.Font
+                                    Height: =25
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =35
+                                    LayoutMinWidth: =0
+                                    OnSelect: =
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Department"
+                                    Tooltip: =Self.Text
+                                    Width: =100
+                                    Wrap: =false
+                                    X: =617
+                                    Y: =210
+                              - cb_filter_24:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    BorderColor: =RGBA(166, 166, 166, 1)
+                                    BorderThickness: =1
+                                    ChevronBackground: =RGBA(255, 255, 255, 1)
+                                    ChevronDisabledBackground: =RGBA(244, 244, 244, 1)
+                                    ChevronDisabledFill: =RGBA(166, 166, 166, 1)
+                                    ChevronFill: =RGBA(33, 33, 33, 1)
+                                    ChevronHoverBackground: =RGBA(212, 212, 212, 1)
+                                    ChevronHoverFill: =RGBA(33, 33, 33, 1)
+                                    Color: =AppProfile.Color.Text.Content
+                                    DisabledBorderColor: =Self.BorderColor
+                                    DisabledColor: =Self.Color
+                                    DisabledFill: =Self.Fill
+                                    DisplayFields: =["Title"]
+                                    FillPortions: =1
+                                    FocusedBorderThickness: =2
+                                    Font: =AppProfile.Font
+                                    Height: =33
+                                    HoverBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    HoverColor: =RGBA(51, 51, 51, 1)
+                                    HoverFill: =RGBA(212, 212, 212, 1)
+                                    InputTextPlaceholder: ="Select " & lblSmall_17.Text
+                                    Items: =FirstN(Search(GallerySearchOrg.AllItems,Self.SearchText,OrgStructureName),10)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnChange: |-
+                                      =UpdateContext({
+                                          Var_reset: false,
+                                          Var_Filter: {
+                                              Status: cb_filter_12.Selected.Value,
+                                              RequestBy: cb_filter_13.Selected.Email,
+                                              FromDate: cb_filter_18.Value,
+                                              ToDate: cb_filter_25.Value+1,
+                                              Area: cb_filter_19.Selected.Value,
+                                              Department: cb_filter_24.Selected.OrgStructureName
+                                          }
+                                      })
+                                    OnSelect: =
+                                    PaddingBottom: =0
+                                    PaddingLeft: =10
+                                    PaddingRight: =10
+                                    PaddingTop: =0
+                                    PressedBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =AppProfile.Color.State.Primary
+                                    Reset: =Var_reset
+                                    SearchFields: =["Title"]
+                                    SelectMultiple: =false
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =AppProfile.Color.State.Secondary
+                                    SelectionTagFill: =Color.Transparent
+                                    Size: =AppProfile.TextSize.Small
+                                    TabIndex: =-1
+                                    Tooltip: =lblSmall_17.Text
+                                    Width: =170
+                        - Field_Container_18:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Height: =60
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =170
+                              PaddingBottom: =2
+                              PaddingLeft: =2
+                              PaddingRight: =2
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - lblSmall_18:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Color: =AppProfile.Color.Other.Black
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Font: =AppProfile.Font
+                                    Height: =25
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =35
+                                    LayoutMinWidth: =0
+                                    OnSelect: =
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="From date"
+                                    Tooltip: =Self.Text
+                                    Width: =80
+                                    Wrap: =false
+                                    X: =577
+                                    Y: =210
+                              - cb_filter_18:
+                                  Control: FluentV8/DatePicker@1.5.9
+                                  Properties:
+                                    AllowTextInput: =false
+                                    FillColor: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =1
+                                    FirstWeekOfYear: ='DatePicker.FirstWeekOfYear'.FirstFullWeek
+                                    Font: =AppProfile.Font
+                                    FontSize: =AppProfile.TextSize.Small
+                                    Height: =33
+                                    IconFill: =RGBA(0, 0, 0, 1)
+                                    IconSize: =15
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnChange: |-
+                                      =UpdateContext({
+                                          Var_reset: false,
+                                          Var_Filter: {
+                                              Status: cb_filter_12.Selected.Value,
+                                              RequestBy: cb_filter_13.Selected.Email,
+                                              FromDate: cb_filter_18.Value,
+                                              ToDate: cb_filter_25.Value+1,
+                                              Area: cb_filter_19.Selected.Value,
+                                              Department: cb_filter_24.Selected.OrgStructureName
+                                          }
+                                      })
+                                    ShowGoToToday: =true
+                                    ShowWeekNumbers: =true
+                                    TextColor: =RGBA(0, 0, 0, 1)
+                                    Today: =Today()
+                                    Tooltip: =
+                                    Value: =//Date(Year(Today()),Month(Today()),1)
+                                    Width: =170
+                                    X: =40
+                                    Y: =404
+                        - Field_Container_21:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              DropShadow: =DropShadow.None
+                              Height: =60
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =170
+                              PaddingBottom: =2
+                              PaddingLeft: =2
+                              PaddingRight: =2
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - lblSmall_21:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Color: =AppProfile.Color.Other.Black
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Font: =AppProfile.Font
+                                    Height: =25
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =35
+                                    LayoutMinWidth: =0
+                                    OnSelect: =
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="To date"
+                                    Tooltip: =Self.Text
+                                    Width: =80
+                                    Wrap: =false
+                                    X: =537
+                                    Y: =210
+                              - cb_filter_25:
+                                  Control: FluentV8/DatePicker@1.5.9
+                                  Properties:
+                                    AllowTextInput: =false
+                                    FillColor: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =1
+                                    FirstWeekOfYear: ='DatePicker.FirstWeekOfYear'.FirstFullWeek
+                                    Font: =AppProfile.Font
+                                    FontSize: =AppProfile.TextSize.Small
+                                    Height: =33
+                                    IconFill: =RGBA(0, 0, 0, 1)
+                                    IconSize: =15
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnChange: |-
+                                      =UpdateContext({
+                                          Var_reset: false,
+                                          Var_Filter: {
+                                              Status: cb_filter_12.Selected.Value,
+                                              RequestBy: cb_filter_13.Selected.Email,
+                                              FromDate: cb_filter_18.Value,
+                                              ToDate: cb_filter_25.Value+1,
+                                              Area: cb_filter_19.Selected.Value,
+                                              Department: cb_filter_24.Selected.OrgStructureName
+                                          }
+                                      })
+                                    ShowGoToToday: =true
+                                    ShowWeekNumbers: =true
+                                    TextColor: =RGBA(0, 0, 0, 1)
+                                    Today: =Today()
+                                    Tooltip: =
+                                    Value: =//DateAdd(cb_filter_6.Value,1,Months)-1
+                                    Width: =170
+                                    X: =40
+                                    Y: =194
+                        - Icon4:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              BorderColor: =RGBA(166, 166, 166, 1)
+                              Color: =AppProfile.Color.State.Primary
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(220, 220, 220, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =40
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Reset
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnSelect: |-
+                                =UpdateContext(
+                                    {
+                                        Var_reset: true,
+                                        Var_Filter: {
+                                            Status: "",
+                                            RequestBy: "",
+                                            FromDate: Blank(),
+                                            ToDate: Blank(),
+                                            Area: "",
+                                            Department: ""
+                                        }
+                                    }
+                                );
+                                Reset(cb_filter_18);
+                                Reset(cb_filter_25)
+                              PaddingLeft: =5
+                              PaddingRight: =5
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =40
+            - Progress_4:
+                Control: Progress@1.1.34
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  Height: =5
+                  Indeterminate: =true
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  Visible: =GalleryRequestSearch_2.AllItemsCount<25 &&  Var_count1 <> Var_count2
+                  Width: =Parent.Width-50
+            - MainSectionContainer_6:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  Height: =
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  LayoutMinHeight: =320
+                  PaddingBottom: =10
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PaddingTop: =5
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =
+                Children:
+                  - Container_Table_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        BorderStyle: =BorderStyle.None
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Height: =
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =0
+                        LayoutOverflowX: =LayoutOverflow.Scroll
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Width: =
+                      Children:
+                        - TimerCheckSearch_2:
+                            Control: Timer@2.1.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              AutoStart: =true
+                              BorderColor: =RGBA(0, 120, 212, 1)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(255, 255, 255, 1)
+                              Duration: =3000
+                              Fill: =RGBA(0, 120, 212, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =0
+                              HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                              HoverColor: =RGBA(255, 255, 255, 1)
+                              HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              OnTimerEnd: |-
+                                =UpdateContext({Var_count2: If(Var_count1-1=GalleryRequestFIlter_2.AllItemsCount,Var_count1,GalleryRequestFIlter_2.AllItemsCount)})
+                              OnTimerStart: |-
+                                =UpdateContext({Var_count1: GalleryRequestFIlter_2.AllItemsCount+1})
+                              PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                              Repeat: =GalleryRequestSearch_2.AllItemsCount<25 && Var_count1-1 <> GalleryRequestFIlter_2.AllItemsCount
+                              Text: =//Text(Time(0, 0, Self.Value/1000), "ss") & " - " & Var_count1 & " - " & Var_count2
+                              Visible: =false
+                              Width: =0
+                              Y: =16
+                        - GalleryRequestFIlter_2:
+                            Control: Gallery@2.15.0
+                            Variant: Vertical
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              BorderColor: =RGBA(166, 166, 166, 1)
+                              Default: |-
+                                =If(
+                                    Or(
+                                        GalleryRequestSearch_2.AllItemsCount < 25,
+                                        (Var_CountRow * 25) >= Self.AllItemsCount
+                                    ),
+                                    Last(Self.AllItems)
+                                )
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =0
+                              Items: |-
+                                =Sort(
+                                    Filter(
+                                        RequestList,
+                                        Status.Value = Var_Filter.Status || IsBlank(Var_Filter.Status),
+                                        RequestBy.Email = Var_Filter.RequestBy || IsBlank(Var_Filter.RequestBy),
+                                        DepartmentBy = Var_Filter.Department || IsBlank(Var_Filter.Department),
+                                        Created >= Var_Filter.FromDate || IsBlank(Var_Filter.FromDate),
+                                        'Departure Area'.Value = Var_Filter.Area || IsBlank(Var_Filter.Area),
+                                        Created <= Var_Filter.ToDate || IsBlank(Var_Filter.ToDate)
+                                    ),
+                                    Modified,
+                                    SortOrder.Descending
+                                )
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              TemplateSize: =40
+                              Visible: =false
+                              Width: =0
+                        - ColumnName_3:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              BorderColor: =RGBA(219, 219, 219, 1)
+                              BorderStyle: =BorderStyle.None
+                              Fill: =AppProfile.Color.Text.LineInput
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =1250
+                              PaddingLeft: =40
+                              PaddingRight: =10
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Width: =1100
+                            Children:
+                              - ColumnFirst_11:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =150
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Request ID"
+                                    Width: =100
+                                    X: =1
+                                    Y: =1
+                              - ColumnFirst_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FillPortions: =2
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =150
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Title"
+                                    Width: =
+                                    X: =1
+                                    Y: =1
+                              - ColumnMid_18:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FillPortions: =3
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =150
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Description"
+                                    Width: =150
+                                    X: =1
+                                    Y: =1
+                              - ColumnMid_4:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FillPortions: =1
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =150
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Department by"
+                                    Width: =150
+                                    X: =1
+                                    Y: =1
+                              - ColumnMid_17:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FillPortions: =1
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =150
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Current Step"
+                                    Width: =150
+                                    X: =1
+                                    Y: =1
+                              - ColumnMid_10:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FillPortions: =1
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =180
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Status"
+                                    Width: =150
+                                    X: =1
+                                    Y: =1
+                              - ColumnMid_23:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FillPortions: =1
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =150
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Request of"
+                                    Width: =150
+                                    X: =1
+                                    Y: =1
+                              - ColumnMid_30:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderThickness: =1
+                                    Color: =AppProfile.Color.Text.Title
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =DisplayMode.View
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FillPortions: =1
+                                    FocusedBorderColor: =ColorFade(Self.Fill, -75%)
+                                    Font: =AppProfile.Font
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                                    LayoutMaxHeight: =
+                                    LayoutMaxWidth: =
+                                    LayoutMinWidth: =200
+                                    OnSelect: =
+                                    PaddingLeft: =10
+                                    PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -50%)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Size: =AppProfile.TextSize.Small
+                                    Text: ="Created"
+                                    Width: =150
+                                    X: =1
+                                    Y: =1
+                        - GalleryRequestSearch_2:
+                            Control: Gallery@2.15.0
+                            Variant: VariableHeight
+                            Properties:
+                              AlignInContainer: =AlignInContainer.SetByContainer
+                              BorderColor: =RGBA(166, 166, 166, 1)
+                              DelayItemLoading: =false
+                              Height: =
+                              Items: |-
+                                =With(
+                                    {
+                                        from: IfError(Value(lb_First_2.Text),0),
+                                        to: IfError(Value(lb_Last_2.Text),0)
+                                    },
+                                    LastN(
+                                        FirstN(
+                                            Filter(
+                                                GalleryRequestFIlter_2.AllItems,'Created By'.Email = User().Email,
+                                                Or(
+                                                    IsBlank(SearchText_6.Text),
+                                                    SearchText_6.Text in "BT-" & Text(ID,"0000"),
+                                                    SearchText_6.Text in Title
+                                                )
+                                            ),
+                                            to
+                                        ),
+                                        to - from
+                                    )
+                                )
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =ColumnName_3.Width
+                              LoadingSpinner: =LoadingSpinner.None
+                              OnSelect: |-
+                                =If(
+                                    ThisItem.ID in Col_ExpandText,
+                                    RemoveIf(
+                                        Col_ExpandText,
+                                        Value = ThisItem.ID
+                                    ),
+                                    Collect(
+                                        Col_ExpandText,
+                                        ThisItem.ID
+                                    )
+                                )
+                              TemplateFill: =Color.Transparent
+                              TemplatePadding: =0
+                              TemplateSize: =40
+                              Visible: =Self.AllItemsCount > 0
+                              Width: =Parent.Width
+                              Y: =40
+                            Children:
+                              - Item_3:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =RGBA(237, 237, 237, 1)
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =If(ThisItem.IsSelected,ColorFade(AppProfile.Color.State.Primary,95%),Color.Transparent)
+                                    Height: |-
+                                      =Max(
+                                          If(ThisItem.ID in Col_ExpandText,Max(lblSmall_item_27.Height,lblSmall_item_21.Height),0),
+                                          40
+                                      )
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    PaddingRight: =10
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - CommandBar3_8:
+                                        Control: CodeComponent
+                                        ComponentName: cat_PowerCAT.CommandBar
+                                        Properties:
+                                          Height: =30
+                                          ItemKey: ="ItemKey"
+                                          ItemVisible: =""
+                                          Items: |-
+                                            =Table(
+                                                {
+                                                    ItemKey: "view",
+                                                    ItemDisplayName: "View details",
+                                                    ItemIconName: "view",
+                                                    ItemEnabled:true,
+                                                    ItemOverflow: true,
+                                                    ItemVisible: Not(ThisItem.Status.Value in ["Request Update","Draft"])
+                                                },
+                                                {
+                                                    ItemKey: "edit",
+                                                    ItemDisplayName: "View details",
+                                                    ItemIconName: "view",
+                                                    ItemEnabled: true, //MyProfile.Mail in [ThisItem.'Created By'.Email,ThisItem.Leader.Email],
+                                                    ItemOverflow: true,
+                                                    ItemVisible: ThisItem.Status.Value in ["Request Update","Draft"]
+                                                },
+                                                {
+                                                    ItemKey: "qrcode",
+                                                    ItemDisplayName: "QR code",
+                                                    ItemIconName: "QRCode",
+                                                    ItemEnabled: true,//ThisItem.Status.Value in ["Coordinated","Completed"],
+                                                    ItemOverflow: true,
+                                                    ItemVisible: true
+                                                },
+                                                {
+                                                    ItemKey: "cancel",
+                                                    ItemDisplayName: "Cancel",
+                                                    ItemIconName: "cancel",
+                                                    ItemEnabled: Not(ThisItem.Status.Value in ["Cancel","Rejected","Completed"]),
+                                                    ItemOverflow: true,
+                                                    ItemVisible: false,
+                                                    ItemIconColor: "#ff0000"
+                                                },
+                                                {
+                                                    ItemKey: "delete",
+                                                    ItemDisplayName: "Delete",
+                                                    ItemIconName: "Delete",
+                                                    ItemEnabled: And(ThisItem.Status.Value in ["Draft"] || MyProfile.Mail in Var_System, MyProfile.Mail in ThisItem.'Created By'.Email),
+                                                    ItemOverflow: true,
+                                                    ItemVisible: true,
+                                                    ItemIconColor: "#ff0000"
+                                                }
+                                            )
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          LayoutMinHeight: =0
+                                          OnSelect: |-
+                                            =UpdateContext({Var_Loading: true,Var_RequestKey:ThisItem.RequestKey});
+                                            ResetForm(Form_Request);
+                                            Switch(
+                                                Self.Selected.ItemKey,
+                                                "view",
+                                                EditForm(Form_Request);
+                                                Navigate(Screen_Form,ScreenTransition.Fade,{Var_DataRequest: LookUp(RequestList,ID=ThisItem.ID),Var_Loading: true}),
+                                                "edit",
+                                                EditForm(Form_Request);
+                                                Navigate(Screen_Form,ScreenTransition.Fade,{Var_DataRequest: LookUp(RequestList,ID=ThisItem.ID),Var_Loading: true}),
+                                                "qrcode",
+                                                UpdateContext({Var_ShowDialogQRcode: true}),
+                                                "cancel",
+                                                UpdateContext({
+                                                    Var_ShowDialog: true,
+                                                    Var_Step: ThisItem.CurrentStep,
+                                                    Var_Action: First(Choices(HistoryFlow.Action,"Cancel")),
+                                                    Var_RequestStatus: First(Choices(RequestList.Status,"Cancel"))
+                                                }),
+                                                "delete",
+                                                UpdateContext({
+                                                    Var_ShowDialog: true,
+                                                    Var_Action: {Value: "Delete"}
+                                                }),
+                                                Notify(Self.Selected.ItemKey);
+                                            );
+                                            UpdateContext({Var_Loading: false});
+                                          Theme: =AppThemeJson
+                                          Tooltip: =""
+                                          Width: =40
+                                    - lblSmall_item_28:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =AppProfile.Color.Other.Black
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: ="BT-" & Text(ThisItem.ID,"0000")
+                                          Tooltip: =Self.Text
+                                          Width: =100
+                                          Wrap: =false
+                                          X: =617
+                                          Y: =210
+                                    - lblSmall_item_21:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          AlignInContainer: =If(ThisItem.ID in Col_ExpandText,AlignInContainer.Center,AlignInContainer.Stretch)
+                                          AutoHeight: =ThisItem.ID in Col_ExpandText
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =AppProfile.Color.Other.Black
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FillPortions: =2
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          Height: =0
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: =ThisItem.Title
+                                          Tooltip: =Self.Text
+                                          Width: =330
+                                          Wrap: =Self.AutoHeight
+                                          X: =617
+                                          Y: =210
+                                    - lblSmall_item_27:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          AlignInContainer: =If(ThisItem.ID in Col_ExpandText,AlignInContainer.Center,AlignInContainer.Stretch)
+                                          AutoHeight: =ThisItem.ID in Col_ExpandText
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =AppProfile.Color.Other.Black
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FillPortions: =3
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          Height: =0
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: =Substitute(ThisItem.Description,Char(10),If(Self.AutoHeight,Char(10),"¬"))
+                                          Tooltip: =Self.Text
+                                          Width: =330
+                                          Wrap: =Self.AutoHeight
+                                          X: =617
+                                          Y: =210
+                                    - lblSmall_item_23:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =AppProfile.Color.Other.Black
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FillPortions: =1
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: =ThisItem.DepartmentBy
+                                          Tooltip: =Self.Text
+                                          Wrap: =ThisItem.ID in Col_ExpandText
+                                          X: =617
+                                          Y: =210
+                                    - lblSmall_item_24:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =AppProfile.Color.Other.Black
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FillPortions: =1
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: |-
+                                            =//Coalesce(ThisItem.ChiefOfDepartment.DisplayName,"N/A")
+                                            If(ThisItem.Status.Value <> "Confirmed" && ThisItem.Status.Value <> "Waiting for Administrative",
+
+                                            Coalesce(
+                                                First(
+                                                    SortByColumns(
+                                                        Filter(
+                                                            HistoryFlow,
+                                                            RequestKey = ThisItem.RequestKey && Action.Value = Blank()
+                                                        ),
+                                                        "Step",
+                                                        SortOrder.Ascending
+                                                    )
+                                                ).ActionBy.DisplayName,
+                                                First(
+                                                    SortByColumns(
+                                                        Filter(
+                                                            HistoryFlow,
+                                                            RequestKey = ThisItem.RequestKey
+                                                        ),
+                                                        "Step",
+                                                        SortOrder.Descending
+                                                    )
+                                                ).ActionBy.DisplayName
+                                            ),"Administrator")
+                                          Tooltip: =Self.Text
+                                          Wrap: =false
+                                          X: =617
+                                          Y: =210
+                                    - lblSmall_item_51:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: |-
+                                            =Switch(
+                                                Self.Text,
+                                                "Waiting for Approval",
+                                                AppProfile.Color.State.Primary,
+                                                "Waiting for Administrative",
+                                                AppProfile.Color.Other.Purple,
+                                                "Confirmed",
+                                                AppProfile.Color.State.Success,
+                                                "Request Update",
+                                                AppProfile.Color.Other.Yellow,
+                                                "Rejected",
+                                                AppProfile.Color.State.Danger,
+                                                "Cancel",
+                                                AppProfile.Color.Other.Pink,
+                                                AppProfile.Color.Other.Black
+                                            )
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FillPortions: =1
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          FontWeight: =FontWeight.Semibold
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          LayoutMinWidth: =180
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: =Coalesce(LookUp(ChangeRequestList,RequestKey=ThisItem.RequestKey).Status.Value,ThisItem.Status.Value)
+                                          Tooltip: =Self.Text
+                                          Wrap: =false
+                                          X: =617
+                                          Y: =210
+                                    - lblSmall_item_25:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =AppProfile.Color.Other.Black
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FillPortions: =1
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: =ThisItem.RequestBy.DisplayName
+                                          Tooltip: =Self.Text
+                                          Wrap: =false
+                                          X: =617
+                                          Y: =210
+                                    - lblSmall_item_26:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =AppProfile.Color.Other.Black
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          FillPortions: =1
+                                          FocusedBorderThickness: =4
+                                          Font: =AppProfile.Font
+                                          LayoutMaxHeight: =
+                                          LayoutMaxWidth: =
+                                          LayoutMinWidth: =200
+                                          OnSelect: =Select(GalleryRequestSearch_2)
+                                          PaddingLeft: =10
+                                          Size: =AppProfile.TextSize.Small
+                                          Text: =Text(ThisItem.Created,"dd mmmm yyy - hh:mm AM/PM","en-US")
+                                          Tooltip: =Self.Text
+                                          Wrap: =false
+                                          X: =617
+                                          Y: =210
+                        - lb_NoData_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =AppProfile.Color.Text.Content
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =1
+                              Font: =AppProfile.Font
+                              Height: =25
+                              Italic: =true
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =//If(Var_System = MyProfile.Mail;Set(Debug;!Debug))
+                              PaddingBottom: =2
+                              PaddingTop: =2
+                              Size: =AppProfile.TextSize.Small
+                              Text: ="No data found"
+                              Visible: =GalleryRequestSearch_2.AllItemsCount=0
+                              Width: =130
+                              Wrap: =false
+                  - Container7_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        Fill: =AppProfile.Color.Text.LineInput
+                        FillPortions: =0
+                        Height: =40
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                      Children:
+                        - lb_First_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(51, 51, 51, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              Height: =30
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              Text: |-
+                                =Max(
+                                    0,
+                                    Min(
+                                        Var_CountRow-1,
+                                        RoundDown(
+                                            CountIf(
+                                                GalleryRequestFIlter_2.AllItems,
+                                                Or(
+                                                    IsBlank(SearchText_6.Text),
+                                                    SearchText_6.Text in "BT-" & Text(
+                                                        ID,
+                                                        "0000"
+                                                    ),
+                                                    SearchText_6.Text in Title
+                                                )
+                                            )/25,
+                                            0
+                                        )
+                                    ) * 25
+                                )
+                              Visible: =false
+                              Width: =50
+                        - lb_Last_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(51, 51, 51, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              Height: =30
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              Text: |-
+                                =Min(
+                                    CountIf(
+                                        GalleryRequestFIlter_2.AllItems,
+                                        Or(
+                                            IsBlank(SearchText_6.Text),
+                                            SearchText_6.Text in "BT-" & Text(
+                                                ID,
+                                                "0000"
+                                            ),
+                                            SearchText_6.Text in Title
+                                        )
+                                    ),
+                                    Var_CountRow * 25
+                                )
+                              Visible: =false
+                              Width: =50
+                        - lb_textRange_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =AppProfile.Color.Text.Content
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =1
+                              Font: =AppProfile.Font
+                              Height: =25
+                              Italic: =true
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =100
+                              OnSelect: =//If(Var_System = MyProfile.Mail;Set(Debug;!Debug))
+                              PaddingBottom: =2
+                              PaddingLeft: =15
+                              PaddingTop: =2
+                              Size: =AppProfile.TextSize.Small
+                              Text: |-
+                                =If(lb_Last_2.Text="0",0,lb_First_2.Text+1) & " - " & lb_Last_2.Text & "  of " & With(
+                                    {
+                                        Temp_Count: CountIf(
+                                            GalleryRequestFIlter_2.AllItems,
+                                            Or(
+                                                IsBlank(SearchText_6.Text),
+                                                SearchText_6.Text in "BT-" & Text(
+                                                    ID,
+                                                    "0000"
+                                                ),
+                                                SearchText_6.Text in Title
+                                            )
+                                        )
+                                    },
+                                    Temp_Count & If(
+                                        Mod(
+                                            GalleryRequestFIlter_2.AllItemsCount,
+                                            100
+                                        ) > 0 || Temp_Count = 0,
+                                        "",
+                                        "+"
+                                    )
+                                )
+                              Width: =130
+                              Wrap: =false
+                        - icon_57:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =40
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Image: =ic_Down
+                              ImagePosition: =ImagePosition.Center
+                              ImageRotation: =ImageRotation.Rotate90
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnSelect: |-
+                                =UpdateContext(
+                                    {
+                                        Var_CountRow: Max(
+                                            1,
+                                            Min(
+                                                Var_CountRow,
+                                                RoundUp(
+                                                    CountIf(
+                                                        GalleryRequestFIlter_2.AllItems,
+                                                        Or(
+                                                            IsBlank(SearchText_6.Text),
+                                                            SearchText_6.Text in "BT-" & Text(
+                                                                ID,
+                                                                "0000"
+                                                            ),
+                                                            SearchText_6.Text in Title
+                                                        )
+                                                    ) / 25,
+                                                    0
+                                                )
+                                            ) - 1
+                                        )
+                                    }
+                                )
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =Self.Height
+                        - lb_textpage_2:
+                            Control: CodeComponent
+                            ComponentName: cat_PowerCAT.AutoWidthLabel
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              FillColor: =
+                              FontColor: =AppTheme.palette.neutralPrimary
+                              FontName: =AppProfile.Font
+                              FontSize: =AppProfile.TextSize.Small
+                              FontSizeUnits: ='PowerCAT.AutoWidthLabel.FontSizeUnits'.Pt
+                              FontWeight: ="normal"
+                              Height: =20
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnChange: =
+                              Text: |-
+                                ="Page " & Min(
+                                    Var_CountRow,
+                                    RoundUp(
+                                        CountIf(
+                                            GalleryRequestFIlter_2.AllItems,
+                                            Or(
+                                                IsBlank(SearchText_6.Text),
+                                                SearchText_6.Text in "BT-" & Text(
+                                                    ID,
+                                                    "0000"
+                                                ),
+                                                SearchText_6.Text in Title
+                                            )
+                                        ) / 25,
+                                        0
+                                    )
+                                )
+                              Tooltip: =Self.Text
+                              Width: =Self.AutoWidth
+                              X: =724
+                              Y: =216
+                        - icon_58:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =40
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Image: =ic_Up
+                              ImagePosition: =ImagePosition.Center
+                              ImageRotation: =ImageRotation.Rotate90
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              OnSelect: |-
+                                =UpdateContext(
+                                    {
+                                        Var_CountRow: Min(
+                                            Var_CountRow + 1,
+                                            RoundUp(
+                                                CountIf(
+                                                    GalleryRequestFIlter_2.AllItems,
+                                                    Or(
+                                                        IsBlank(SearchText_6.Text),
+                                                        SearchText_6.Text in "BT-" & Text(
+                                                            ID,
+                                                            "0000"
+                                                        ),
+                                                        SearchText_6.Text in Title
+                                                    )
+                                                ) / 25,
+                                                0
+                                            )
+                                        )
+                                    }
+                                )
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =Self.Height
+      - ContainerShowQRCode:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            Visible: =Var_ShowDialogQRcode
+            Width: =Parent.Width
+          Children:
+            - DialogContent_3:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  BorderColor: =RGBA(237, 237, 237, 1)
+                  DropShadow: =DropShadow.ExtraBold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =Action_3.Y+Action_3.Height
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Visible: =Parent.Visible
+                  Width: =Min(450,Parent.Width  - 50)
+                  X: =(Parent.Width - Self.Width)/2
+                  Y: =(Parent.Height - Self.Height)/2
+                Children:
+                  - Header_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =40
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =5
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - ic_header_3:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =AppProfile.TextSize.Medium * 1.6
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Image: =ic_Alert
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              OnSelect: =true
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =Self.Height
+                        - lb_Header_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              AutoHeight: =true
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =AppProfile.Color.Text.Title
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =1
+                              Font: =AppProfile.Font
+                              FontWeight: =FontWeight.Bold
+                              Height: =0
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =true
+                              Size: =AppProfile.TextSize.Medium
+                              Text: ="Information"
+                              Width: =200
+                              Wrap: =false
+                        - ic_header_6:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =30
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Image: =If(Var_Copy = Var_RequestKey,ic_ClipboardDone,ic_ClipboardText)
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              OnSelect: |-
+                                =Copy(LookUp(ListApplication,AppID = Var_AppID).WebAppLink & "?RequestKey=" & Var_RequestKey);
+                                UpdateContext({Var_Copy: Var_RequestKey});
+                                Notify("Copied to clipboard",NotificationType.Success,3000)
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =Self.Height
+                  - Image1:
+                      Control: Image@2.2.3
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =250
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Image: |-
+                          =Concatenate(
+                              "https://qrcode.tec-it.com/API/QRCode?backcolor=%23ffffff&data=",
+                              LookUp(ListApplication,AppID = Var_AppID).WebAppLink , "%3FRequestKey%3D" , Var_RequestKey
+                          )
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =50
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                  - Action_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        FillPortions: =0
+                        Height: =50
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - btn_DialogClose_3:
+                            Control: CanvasComponent
+                            ComponentName: ButtonCustom
+                            Properties:
+                              Buttons: |-
+                                ={
+                                    Title: " Close ",
+                                    Icon: ic_close2,
+                                    Radius: 8,
+                                    Shadow: true,
+                                    Type: "Primary"
+                                }
+                              Description: =""
+                              DisabledNotify: =""
+                              EnableButton: =true
+                              FillPortions: =1
+                              Height: =45
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              OnButtonSelect: |-
+                                =UpdateContext(
+                                    {
+                                        Var_ShowDialogQRcode: false
+                                    }
+                                );{}
+                              OnCloseSelect: =false
+                              Theme: =AppProfile
+                              Width: =Self.ButtonWidth
+      - ContainerDialogCancel:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutJustifyContent: =LayoutJustifyContent.Center
+            Visible: =Var_ShowDialog
+            Width: =Parent.Width
+          Children:
+            - DialogContent_5:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  BorderColor: =RGBA(237, 237, 237, 1)
+                  DropShadow: =DropShadow.ExtraBold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =Action_5.Y+Action_5.Height
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMaxHeight: =
+                  LayoutMaxWidth: =
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Visible: =Parent.Visible
+                  Width: =Min(450,Parent.Width  - 50)
+                  X: =(Parent.Width - Self.Width)/2
+                  Y: =(Parent.Height - Self.Height)/2
+                Children:
+                  - Header_5:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =40
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =5
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - ic_header_5:
+                            Control: Image@2.2.3
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Height: =AppProfile.TextSize.Medium * 1.6
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Image: =ic_Alert
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              OnSelect: =true
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Width: =Self.Height
+                        - lb_Header_5:
+                            Control: Label@2.5.1
+                            Properties:
+                              AutoHeight: =true
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              Color: =AppProfile.Color.Text.Title
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =1
+                              Font: =AppProfile.Font
+                              FontWeight: =FontWeight.Bold
+                              Height: =0
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: =true
+                              Size: =AppProfile.TextSize.Medium
+                              Text: ="Confirm " & Var_Action.Value
+                              Width: =200
+                              Wrap: =false
+                  - Content_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =chkCheckbox_5.Y + chkCheckbox_5.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =5
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinHeight: =50
+                        LayoutMinWidth: =50
+                        PaddingLeft: =20
+                        PaddingRight: =20
+                        PaddingTop: =1
+                        Visible: =Parent.Visible
+                      Children:
+                        - DataCardValue_43:
+                            Control: Classic/TextInput@2.3.2
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(166, 166, 166, 1)
+                              BorderThickness: =1
+                              Color: =AppProfile.Color.Text.Content
+                              Default: =
+                              DelayOutput: =true
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =2
+                              Font: =AppProfile.Font
+                              Height: =100
+                              HintText: ="Enter comments" & If(Var_Action.Value in ["Return Manager","Request Update","Rejected","Cancel"]," (required)")
+                              HoverBorderColor: =ColorFade(AppProfile.Color.State.Primary, -30%)
+                              HoverColor: =Self.Color
+                              HoverFill: =RGBA(255, 255, 255, 1)
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              MaxLength: =255
+                              Mode: =TextMode.MultiLine
+                              OnChange: =
+                              PaddingLeft: =5
+                              PressedBorderColor: =ColorFade(AppProfile.Color.State.Primary, 10%)
+                              PressedFill: =RGBA(255, 255, 255, 1)
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Reset: =Parent.Visible
+                              Size: =AppProfile.TextSize.Small
+                              TabIndex: =If(Parent.DisplayMode=DisplayMode.Edit,0,-1)
+                              Tooltip: ="Comments"
+                              Visible: =Var_Action.Value in ["Return Manager","Request Update","Approved","Rejected","Cancel"]
+                              Width: =Parent.Width - 60
+                              X: =10
+                              Y: =
+                        - lblSmall_item_191:
+                            Control: Label@2.5.1
+                            Properties:
+                              AutoHeight: =true
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =AppProfile.Color.Other.Pink
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              Font: =AppProfile.Font
+                              FontWeight: =FontWeight.Semibold
+                              Italic: =true
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LineHeight: =1.3
+                              OnSelect: =
+                              PaddingBottom: =0
+                              PaddingLeft: =20
+                              PaddingRight: =20
+                              PaddingTop: =0
+                              Size: =AppProfile.TextSize.Small
+                              Text: =If(Var_Action.Value = "Export","Confirmation means the system will download the data you have filtered","Confirmation means that the system will write data to the database")
+                              Tooltip: =Self.Text
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =100
+                              X: =577
+                              Y: =210
+                        - chkCheckbox_5:
+                            Control: Classic/CheckBox@2.1.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              CheckboxBackgroundFill: =AppProfile.Color.Other.White
+                              CheckboxBorderColor: =AppProfile.Color.State.Primary
+                              CheckboxSize: =30
+                              CheckmarkFill: =AppProfile.Color.State.Success
+                              Color: =AppProfile.Color.Other.Black
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(166, 166, 166, 1)
+                              DisabledFill: =RGBA(244, 244, 244, 1)
+                              FocusedBorderThickness: =4
+                              Font: =AppProfile.Font
+                              Height: =35
+                              HoverBorderColor: =Self.BorderColor
+                              HoverColor: =Self.Color
+                              HoverFill: =Self.Fill
+                              Italic: =true
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinHeight: =40
+                              PaddingLeft: =10
+                              PaddingRight: =10
+                              PressedBorderColor: =Self.BorderColor
+                              PressedColor: =Self.Color
+                              PressedFill: =Self.Fill
+                              Reset: =Parent.Visible
+                              Size: =AppProfile.TextSize.Small
+                              Text: ="Check here to confirm"
+                              Tooltip: =Self.Text
+                              Width: =150*1
+                              X: =40
+                              Y: =29
+                  - Action_5:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        FillPortions: =0
+                        Height: =50
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMaxHeight: =
+                        LayoutMaxWidth: =
+                        LayoutMinWidth: =0
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - Btn_DialogYes_4:
+                            Control: CanvasComponent
+                            ComponentName: ButtonCustom
+                            Properties:
+                              Buttons: |-
+                                ={
+                                    Title: " Confirm ",
+                                    Icon: ic_Send,
+                                    Radius: 8,
+                                    Shadow: true,
+                                    Type: "Primary"
+                                }
+                              Description: =""
+                              DisabledNotify: =If(chkCheckbox_5.Value,"Please enter comments","Please check box to confirm")
+                              EnableButton: =chkCheckbox_5.Value && If(Var_Action.Value in ["Return Manager","Request Update","Rejected","Cancel"],DataCardValue_43.Text <> Blank(),true)
+                              Height: =45
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              OnButtonSelect: |-
+                                =UpdateContext({Var_Loading: true});
+                                Switch(
+                                    Var_Action.Value,
+                                    "Delete",
+                                    Remove(RequestList,LookUp(RequestList,RequestKey = Var_RequestKey));
+                                    RemoveIf(HistoryFlow,RequestKey = Var_RequestKey);
+                                    RemoveIf(RequestList_1,BusinessTripKey=Var_RequestKey);
+                                    RemoveIf(DestinationList,RequestKey = Var_RequestKey);
+                                    RemoveIf(StayList,RequestKey = Var_RequestKey);
+                                    RemoveIf(PassengerList,RequestKey = Var_RequestKey),
+                                    "Cancel",
+                                    Patch(
+                                        RequestList,LookUp(RequestList,RequestKey = Var_RequestKey),
+                                        {
+                                            Status: Var_RequestStatus,
+                                            CurrentStep: Var_Step
+                                        }
+                                    );
+                                    Patch(
+                                        HistoryFlow,
+                                        LookUp(
+                                            HistoryFlow,
+                                            And(
+                                                RequestKey = Var_RequestKey,
+                                                Step = 1
+                                            )
+                                        ),
+                                        {
+                                            Action: Var_Action,
+                                            ActionBy: First(Choices(HistoryFlow.ActionBy,MyProfile.Mail)),
+                                            RecordTime: Now(),
+                                            Comment: DataCardValue_43.Text
+                                        }
+                                    ),
+                                    "Export",
+                                    With(
+                                        BusinessTrip_ExportData.Run({text: 
+                                        With(
+                                            Var_Filter,
+                                            With(
+                                                {
+                                                    temp_Query: Table(
+                                                        If(!IsBlank(FromDate),{Value:"(Created ge '"& Text(FromDate,"yyyy-mm-dd") &"')"}),
+                                                        If(!IsBlank(ToDate),{Value:"(Created lt '"& Text(ToDate,"yyyy-mm-dd") &"')"}),
+                                                        If(!IsBlank(Status),{Value:"(Status eq '"& Status &"')"}),
+                                                        If(!IsBlank(RequestBy),{Value:"(RequestBy/EMail eq '"& RequestBy &"')"}),
+                                                        If(!IsBlank(Department),{Value:"(DepartmentBy eq '"& Department &"')"})
+                                                    )
+                                                },
+                                                If(CountIf(temp_Query,!IsBlank(Value))>0," and " &Concat(Filter(temp_Query,!IsBlank(Value)),Value," and ")," ")
+                                            )
+                                        )
+                                        }),
+                                        Notify(Coalesce(message,"System overload, please try again in a few minutes"),NotificationType.Information,3000);
+                                        Launch(sharinglink,{},LaunchTarget.New)
+                                    );
+                                );
+                                UpdateContext(
+                                    {
+                                        Var_Action: Blank(),
+                                        Var_ShowDialog: false,
+                                        Var_Loading: false
+                                    }
+                                );{}
+                              OnCloseSelect: =SetFocus(DataCardValue_43)
+                              Theme: =AppProfile
+                              Width: =Self.ButtonWidth
+                        - Btn_DialogYes_5:
+                            Control: CanvasComponent
+                            ComponentName: ButtonCustom
+                            Properties:
+                              Buttons: |-
+                                ={
+                                    Title: " Close ",
+                                    Icon: ic_Circle,
+                                    Radius: 8,
+                                    Shadow: true,
+                                    Type: "Standard"
+                                }
+                              Description: =""
+                              DisabledNotify: =""
+                              EnableButton: =true
+                              Height: =45
+                              LayoutMaxHeight: =
+                              LayoutMaxWidth: =
+                              LayoutMinWidth: =0
+                              OnButtonSelect: |-
+                                =UpdateContext(
+                                    {
+                                        Var_ShowDialog: false,
+                                        Var_RequestStatus: Blank(),
+                                        Var_Action: Blank(),
+                                        Var_RequestKey: Blank()
+                                    }
+                                );{}
+                              OnCloseSelect: =false
+                              Theme: =AppProfile
+                              Width: =Self.ButtonWidth
+      - Spinner_6:
+          Control: CodeComponent
+          ComponentName: cat_PowerCAT.Spinner
+          Properties:
+            AccessibilityLabel: ="#000000"
+            BackgroundColor: ="rgba(0,0,0,0.1)"
+            Height: =Parent.Height
+            Label: ="Loading..."
+            SpinnerAlignment: ='PowerCAT.Spinner.SpinnerAlignment'.Center
+            SpinnerSize: ='PowerCAT.Spinner.SpinnerSize'.Large
+            Theme: =AppThemeJson
+            Tooltip: =""
+            Visible: =Var_Loading = true
+            Width: =Parent.Width

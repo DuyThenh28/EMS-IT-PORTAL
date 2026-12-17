@@ -1,0 +1,287 @@
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+  redis_password:
+    file: ./secrets/redis_password.txt
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
+    secrets: [postgres_password]
+    environment:
+      POSTGRES_DB: ems_db
+      POSTGRES_USER: ems_app
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      TZ: "Asia/Ho_Chi_Minh"
+    ports:
+      - "${POSTGRES_PORT_BINDING:-127.0.0.1:5435:5432}"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ems_app -d ems_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+
+  postgres-backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [DAC_OVERRIDE]
+    secrets: [postgres_password]
+    entrypoint: >
+      sh -c "
+        set -eu;
+        while true; do
+          until pg_isready -h postgres -U ems_app -d ems_db >/dev/null 2>&1; do
+            echo '[backup] Waiting for postgres...';
+            sleep 3;
+          done;
+          timestamp=$$(date +%Y%m%d_%H%M%S);
+          dump=/backups/ems_$${timestamp}.sql.tmp;
+          tmp=/backups/ems_$${timestamp}.sql.gz.tmp;
+          final=/backups/ems_$${timestamp}.sql.gz;
+          if PGPASSWORD=$$(cat /run/secrets/postgres_password) pg_dump -h postgres -U ems_app ems_db > \"$${dump}\" && gzip -c \"$${dump}\" > \"$${tmp}\"; then
+            mv \"$${tmp}\" \"$${final}\";
+            rm -f \"$${dump}\";
+            date +%s > /backups/.last_success;
+            find /backups -name '*.sql.gz' -mtime +7 -delete;
+            echo '[backup] Done at '$(date);
+            sleep 86400;
+          else
+            rm -f \"$${dump}\" \"$${tmp}\";
+            echo '[backup] Failed at '$(date) >&2;
+            sleep 60;
+          fi;
+        done
+      "
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /backups/.last_success && [ $$(($$(date +%s) - $$(cat /backups/.last_success))) -le 90000 ]"]
+      interval: 1h
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+    volumes:
+      - ./backups:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ems_db
+      DB_USER: ems_app
+      DB_PASSWORD: "${PGBOUNCER_DB_PASSWORD:?set PGBOUNCER_DB_PASSWORD in local environment}"
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 1000
+      DEFAULT_POOL_SIZE: 30
+      MIN_POOL_SIZE: 5
+      RESERVE_POOL_SIZE: 5
+      AUTH_TYPE: plain
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -p 5432 -U ems_app -d ems_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    user: "999:999"  # redis uid in alpine image
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    secrets: [redis_password]
+    command: ["sh", "/usr/local/bin/redis-entrypoint.sh"]
+    # Port NOT exposed — internal network only
+    volumes:
+      - redis-data:/data
+      - ./ops/redis-entrypoint.sh:/usr/local/bin/redis-entrypoint.sh:ro
+      - ./ops/redis-healthcheck.sh:/usr/local/bin/redis-healthcheck.sh:ro
+    healthcheck:
+      test: ["CMD", "sh", "/usr/local/bin/redis-healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
+    environment:
+      CLAMD_CONF_StreamMaxLength: 20M
+    volumes:
+      - clamav-data:/var/lib/clamav
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
+      interval: 60s
+      timeout: 30s
+      retries: 3
+      start_period: 120s  # ClamAV needs time to load virus DB
+    networks: [internal]
+
+  api:
+    build:
+      context: .
+      dockerfile: packages/api/Dockerfile
+    restart: unless-stopped
+    user: "1001:1001"
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+    env_file:
+      - packages/api/.env.production
+    environment:
+      TZ: "Asia/Ho_Chi_Minh"
+      NODE_ENV: production
+      APP_ENV: "${APP_ENV:-production}"
+      UPLOAD_DIR: "/app/uploads"
+      NODE_OPTIONS: "--max-old-space-size=1536"
+    ports:
+      - "${API_PORT_BINDING:-127.0.0.1:3001:3001}"
+    volumes:
+      - uploads-data:/app/uploads
+    depends_on:
+      pgbouncer:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3001/api/health',(r)=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks: [internal, external]
+
+  web:
+    build:
+      context: .
+      dockerfile: packages/web/Dockerfile
+      args:
+        NEXT_PUBLIC_ENABLE_TEST_AUTH: "${NEXT_PUBLIC_ENABLE_TEST_AUTH:-false}"
+    restart: unless-stopped
+    user: "1001:1001"
+    read_only: false
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+    env_file:
+      - packages/web/.env.production
+    environment:
+      # NEXTAUTH_URL intentionally NOT set here — env_file above already has
+      # the correct production value; `environment:` always wins over
+      # `env_file:` for the same key, so redefining it here with a
+      # localhost fallback silently overrode the real domain/IP.
+      - BACKEND_URL=http://api:3001
+      - TZ=Asia/Ho_Chi_Minh
+      - NODE_OPTIONS=--max-old-space-size=1536
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3000/api/health',(r)=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks: [internal, external]
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_add: [CHOWN, NET_BIND_SERVICE, SETUID, SETGID]
+    cap_drop: [ALL]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+        reservations:
+          cpus: "0.1"
+          memory: 32M
+    ports:
+      - "${NGINX_PORT_3003:-3033}:3003"
+      - "${NGINX_PORT_80:-8085}:80"
+      - "${NGINX_PORT_443:-8445}:443"
+    volumes:
+      - ./nginx/nginx-dev.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks: [internal, external]
+
+  ems-runner:
+    image: gitea/runner:nightly
+    container_name: ems-runner
+    restart: unless-stopped
+    environment:
+      - CONFIG_FILE=/config.yaml
+      - GITEA_INSTANCE_URL=${GITEA_INSTANCE_URL:-https://gitea.coteccons.vn}
+      - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_REGISTRATION_TOKEN}
+      - GITEA_RUNNER_NAME=${GITEA_RUNNER_NAME:-ems-runner}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./ops/runner-config.yaml:/config.yaml:ro
+      - runner-data:/data
+    networks: [external]
+
+networks:
+  internal:
+    driver: bridge
+    internal: true   # blocks external ingress/routing for this Docker network; use host firewall/policy for strict egress control
+  external:
+    driver: bridge
+
+volumes:
+  pg-data:
+  redis-data:
+  uploads-data:
+  clamav-data:
+  runner-data:
+

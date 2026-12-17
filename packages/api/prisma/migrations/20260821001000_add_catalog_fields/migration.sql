@@ -1,0 +1,9 @@
+-- AlterTable
+ALTER TABLE "service_catalog_items" 
+ADD COLUMN "serviceCatalog" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "approvedBy" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "serviceLine" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "serviceOwner" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "customer" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "sla" TEXT NOT NULL DEFAULT '',
+ADD COLUMN "modified" TEXT NOT NULL DEFAULT '';
